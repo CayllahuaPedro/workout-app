@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Workout",
+    "slug": "workout",
+    "scheme": "workout",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.peter.workout"
+    },
+    "plugins": ["expo-router", "expo-sqlite", "expo-notifications", "expo-secure-store"]
+  }
+}

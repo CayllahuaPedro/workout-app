@@ -2,7 +2,6 @@
   "name": "workout-app",
   "private": true,
   "workspaces": ["apps/*", "packages/*"],
-  "trustedDependencies": ["better-sqlite3"],
   "scripts": {
     "test": "bun run --filter './packages/*' --filter './apps/*' test",
     "typecheck": "bun run --filter './packages/*' --filter './apps/*' typecheck"
