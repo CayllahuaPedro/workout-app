@@ -51,7 +51,7 @@ workout-app/
 │   │                expo-secure-store (auth session)
 │   │                @tanstack/charts/react-native + react-native-svg 15.15.4
 │   └── web/         Vite + React + TanStack Router + TanStack Query
-│                    @tanstack/react-charts, Supabase JS (read-only)
+│                    @tanstack/charts (/react entry), Supabase JS (read-only)
 ├── packages/
 │   └── domain/      Pure TypeScript: entity types, record calculations,
 │                    chart series builders, sync engine with ports
@@ -82,7 +82,7 @@ Identical tables in SQLite (phone) and Postgres (cloud). Postgres adds
 | `routine_exercises` | `id`, `routine_id` → routines, `exercise_id` → exercises, `position`, `target_sets`, `rest_seconds` |
 | `workouts` | `id`, `routine_id` → routines (nullable), `name`, `started_at`, `finished_at` (nullable), `notes` |
 | `workout_exercises` | `id`, `workout_id` → workouts, `exercise_id` → exercises, `position`, `rest_seconds` |
-| `sets` | `id`, `workout_exercise_id` → workout_exercises, `position`, `weight_kg`, `reps`, `type` (`normal` \| `warmup` \| `drop` \| `failure`), `completed_at` (nullable) |
+| `sets` | `id`, `workout_exercise_id` → workout_exercises, `position`, `weight_kg` (nullable until completed), `reps` (nullable until completed), `type` (`normal` \| `warmup` \| `drop` \| `failure`), `completed_at` (nullable) |
 
 Every table also has `created_at`, `updated_at`, `deleted_at` (nullable).
 
