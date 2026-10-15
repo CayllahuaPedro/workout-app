@@ -1,0 +1,143 @@
+import type { PreviousSet } from '@workout/domain';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { Alert, KeyboardAvoidingView, StyleSheet } from 'react-native';
+import { attemptMutation } from '../../src/db/attempt-mutation';
+import { useQuery } from '../../src/db/use-query';
+import { ExercisePickerModal } from '../../src/features/exercises/components/exercise-picker-modal';
+import { getPreviousSets } from '../../src/features/exercises/exercise-history';
+import { listExercises } from '../../src/features/exercises/exercise-repository';
+import { useRestTimer } from '../../src/features/rest-timer/use-rest-timer';
+import { getDefaultRestSeconds } from '../../src/features/settings/settings-repository';
+import { ElapsedTime } from '../../src/features/workouts/components/elapsed-time';
+import { RestTimerBar } from '../../src/features/workouts/components/rest-timer-bar';
+import { WorkoutEditor } from '../../src/features/workouts/components/workout-editor';
+import type { SetDraft } from '../../src/features/workouts/set-input';
+import {
+  addExerciseToWorkout,
+  addSet,
+  completeSet,
+  deleteWorkout,
+  finishWorkout,
+  getWorkoutDetail,
+  removeSet,
+  removeWorkoutExercise,
+  uncompleteSet,
+  updateSet,
+  type SetRow,
+  type WorkoutExerciseDetail,
+} from '../../src/features/workouts/workout-repository';
+import { Button } from '../../src/ui/button';
+import { EmptyState } from '../../src/ui/empty-state';
+import { showError } from '../../src/ui/show-error';
+
+export default function WorkoutScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const workout = useQuery((ctx) => getWorkoutDetail(ctx, id), [id]);
+  const exercises = useQuery((ctx) => listExercises(ctx), []);
+  const defaultRestSeconds = useQuery(getDefaultRestSeconds, []);
+  const previousByExercise = useQuery(
+    (ctx) =>
+      new Map<string, PreviousSet[]>(
+        (workout?.exercises ?? []).map((exercise) => [
+          exercise.exerciseId,
+          getPreviousSets(ctx, exercise.exerciseId, { workoutId: workout!.id, startedAt: workout!.startedAt }),
+        ]),
+      ),
+    [workout],
+  );
+  const restTimer = useRestTimer();
+  const [pickerOpen, setPickerOpen] = useState(false);
+
+  if (!workout) return <EmptyState message="Workout not found." />;
+
+  const workoutId = workout.id;
+  const isActive = workout.finishedAt === null;
+
+  function toggleSet(exercise: WorkoutExerciseDetail, set: SetRow, draft: SetDraft, previous: PreviousSet | undefined) {
+    if (set.completedAt !== null) {
+      attemptMutation((ctx) => uncompleteSet(ctx, set.id));
+      return;
+    }
+    const completed = attemptMutation((ctx) => {
+      updateSet(ctx, set.id, draft);
+      return completeSet(ctx, set.id, previous);
+    });
+    if (completed === false) showError(new Error('Enter reps before checking the set.'));
+    if (completed && isActive) void restTimer.start(exercise.restSeconds ?? defaultRestSeconds);
+  }
+
+  function finish() {
+    Alert.alert('Finish workout?', 'Sets that are not checked will be removed.', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Finish',
+        onPress: () => {
+          attemptMutation((ctx) => finishWorkout(ctx, workoutId));
+          void restTimer.skip();
+          router.replace(`/workout/summary/${workoutId}`);
+        },
+      },
+    ]);
+  }
+
+  function remove(title: string) {
+    Alert.alert(title, 'This workout will be deleted.', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: () => {
+          router.back();
+          attemptMutation((ctx) => deleteWorkout(ctx, workoutId));
+          if (isActive) void restTimer.skip();
+        },
+      },
+    ]);
+  }
+
+  return (
+    <KeyboardAvoidingView style={styles.container} behavior="padding">
+      <Stack.Screen
+        options={{ title: workout.name, headerRight: isActive ? () => <ElapsedTime startedAt={workout.startedAt} /> : undefined }}
+      />
+      <WorkoutEditor
+        workout={workout}
+        previousByExercise={previousByExercise}
+        onUpdateSet={(setId, patch) => attemptMutation((ctx) => updateSet(ctx, setId, patch))}
+        onToggleSet={toggleSet}
+        onAddSet={(workoutExerciseId) => attemptMutation((ctx) => addSet(ctx, workoutExerciseId))}
+        onRemoveSet={(setId) => attemptMutation((ctx) => removeSet(ctx, setId))}
+        onRemoveExercise={(workoutExerciseId) => attemptMutation((ctx) => removeWorkoutExercise(ctx, workoutExerciseId))}
+        onAddExercise={() => setPickerOpen(true)}
+        footer={
+          isActive ? (
+            <>
+              <Button label="Discard" variant="danger" onPress={() => remove('Discard workout?')} />
+              <Button label="Finish" onPress={finish} />
+            </>
+          ) : (
+            <Button label="Delete workout" variant="danger" onPress={() => remove('Delete workout?')} />
+          )
+        }
+      />
+      {isActive && restTimer.timer && (
+        <RestTimerBar remainingSeconds={restTimer.remaining} onAdjust={restTimer.adjust} onSkip={restTimer.skip} />
+      )}
+      <ExercisePickerModal
+        visible={pickerOpen}
+        exercises={exercises}
+        excludeIds={workout.exercises.map((exercise) => exercise.exerciseId)}
+        onPick={(exerciseId) => {
+          attemptMutation((ctx) => addExerciseToWorkout(ctx, workout.id, exerciseId));
+          setPickerOpen(false);
+        }}
+        onClose={() => setPickerOpen(false)}
+      />
+    </KeyboardAvoidingView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+});

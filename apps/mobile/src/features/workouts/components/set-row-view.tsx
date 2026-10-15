@@ -1,0 +1,89 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import type { PreviousSet } from '@workout/domain';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { colors, spacing } from '../../../ui/theme';
+import { formatInput, nextSetType, parseReps, parseWeight, type SetDraft } from '../set-input';
+import type { SetPatch, SetRow } from '../workout-repository';
+
+interface SetRowViewProps {
+  label: string;
+  set: SetRow;
+  previous: PreviousSet | undefined;
+  onChange(patch: SetPatch): void;
+  onToggle(draft: SetDraft): void;
+  onRemove(): void;
+}
+
+export function SetRowView({ label, set, previous, onChange, onToggle, onRemove }: SetRowViewProps) {
+  const [weight, setWeight] = useState(formatInput(set.weightKg));
+  const [reps, setReps] = useState(formatInput(set.reps));
+
+  useEffect(() => {
+    setWeight(formatInput(set.weightKg));
+    setReps(formatInput(set.reps));
+  }, [set.updatedAt]);
+
+  const done = set.completedAt !== null;
+
+  return (
+    <View style={[columnStyles.row, done && styles.done]}>
+      <Pressable
+        style={columnStyles.set}
+        onPress={() => onChange({ type: nextSetType(set.type) })}
+        onLongPress={onRemove}
+        accessibilityLabel="Change set type, long press to remove"
+      >
+        <Text style={[styles.label, set.type !== 'normal' && styles.special]}>{label}</Text>
+      </Pressable>
+      <Text style={[columnStyles.previous, styles.previous]}>{previous ? `${previous.weightKg} × ${previous.reps}` : '—'}</Text>
+      <TextInput
+        style={[columnStyles.input, styles.input]}
+        value={weight}
+        onChangeText={setWeight}
+        onEndEditing={() => onChange({ weightKg: parseWeight(weight) })}
+        keyboardType="decimal-pad"
+        placeholder={previous ? String(previous.weightKg) : ''}
+        placeholderTextColor={colors.textMuted}
+        selectTextOnFocus
+        accessibilityLabel="Weight in kilograms"
+      />
+      <TextInput
+        style={[columnStyles.input, styles.input]}
+        value={reps}
+        onChangeText={setReps}
+        onEndEditing={() => onChange({ reps: parseReps(reps) })}
+        keyboardType="number-pad"
+        placeholder={previous ? String(previous.reps) : ''}
+        placeholderTextColor={colors.textMuted}
+        selectTextOnFocus
+        accessibilityLabel="Reps"
+      />
+      <Pressable
+        style={[columnStyles.check, styles.check, done && styles.checkDone]}
+        onPress={() => onToggle({ weightKg: parseWeight(weight), reps: parseReps(reps) })}
+        accessibilityLabel={done ? 'Mark set as not done' : 'Mark set as done'}
+      >
+        <Ionicons name="checkmark" size={18} color={colors.text} />
+      </Pressable>
+    </View>
+  );
+}
+
+export const columnStyles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xs, paddingHorizontal: spacing.xs },
+  set: { flex: 0.6, alignItems: 'center' },
+  previous: { flex: 1.4, textAlign: 'center' },
+  input: { flex: 1 },
+  check: { width: 40, height: 36, alignItems: 'center', justifyContent: 'center' },
+});
+
+const styles = StyleSheet.create({
+  done: { backgroundColor: 'rgba(34, 197, 94, 0.15)', borderRadius: 8 },
+  label: { color: colors.text, fontWeight: '700' },
+  special: { color: colors.warning },
+  previous: { color: colors.textMuted, fontSize: 13 },
+  input: { backgroundColor: colors.surfaceAlt, color: colors.text, borderRadius: 8, paddingVertical: spacing.xs, textAlign: 'center', fontSize: 16 },
+  check: { borderRadius: 8, backgroundColor: colors.surfaceAlt },
+  checkDone: { backgroundColor: colors.success },
+});
