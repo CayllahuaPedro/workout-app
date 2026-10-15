@@ -1,0 +1,145 @@
+import { and, asc, eq, isNull, max } from 'drizzle-orm';
+import type { Db, RepoContext } from '../../db/context';
+import { exercises, routineExercises, routines } from '../../db/schema';
+
+export interface RoutineExerciseInput {
+  exerciseId: string;
+  targetSets: number;
+  restSeconds: number | null;
+}
+
+export interface SaveRoutineInput {
+  id?: string;
+  name: string;
+  notes: string | null;
+  exercises: RoutineExerciseInput[];
+}
+
+export interface RoutineSummary {
+  id: string;
+  name: string;
+  exerciseNames: string[];
+}
+
+export interface RoutineExerciseDetail {
+  id: string;
+  exerciseId: string;
+  exerciseName: string;
+  position: number;
+  targetSets: number;
+  restSeconds: number | null;
+}
+
+export interface RoutineDetail {
+  id: string;
+  name: string;
+  notes: string | null;
+  exercises: RoutineExerciseDetail[];
+}
+
+function validate(input: SaveRoutineInput): string {
+  const name = input.name.trim();
+  if (!name) throw new Error('Routine name is required');
+  const ids = input.exercises.map((item) => item.exerciseId);
+  if (new Set(ids).size !== ids.length) throw new Error('A routine cannot repeat an exercise');
+  if (input.exercises.some((item) => !Number.isInteger(item.targetSets) || item.targetSets < 1)) {
+    throw new Error('Target sets must be at least 1');
+  }
+  return name;
+}
+
+function nextRoutinePosition(db: Db): number {
+  const current = db.select({ value: max(routines.position) }).from(routines).get()?.value ?? -1;
+  return current + 1;
+}
+
+export function saveRoutine(ctx: RepoContext, input: SaveRoutineInput): string {
+  const name = validate(input);
+  const now = ctx.now();
+  const routineId = input.id ?? ctx.newId();
+
+  ctx.db.transaction((tx) => {
+    if (input.id) {
+      tx.update(routines).set({ name, notes: input.notes, updatedAt: now }).where(eq(routines.id, routineId)).run();
+      tx.update(routineExercises)
+        .set({ deletedAt: now, updatedAt: now })
+        .where(and(eq(routineExercises.routineId, routineId), isNull(routineExercises.deletedAt)))
+        .run();
+    } else {
+      tx.insert(routines)
+        .values({ id: routineId, name, notes: input.notes, position: nextRoutinePosition(tx), createdAt: now, updatedAt: now })
+        .run();
+    }
+
+    if (input.exercises.length > 0) {
+      tx.insert(routineExercises)
+        .values(
+          input.exercises.map((item, position) => ({
+            id: ctx.newId(),
+            routineId,
+            exerciseId: item.exerciseId,
+            position,
+            targetSets: item.targetSets,
+            restSeconds: item.restSeconds,
+            createdAt: now,
+            updatedAt: now,
+          })),
+        )
+        .run();
+    }
+  });
+
+  return routineId;
+}
+
+export function listRoutines({ db }: RepoContext): RoutineSummary[] {
+  const rows = db
+    .select({ id: routines.id, name: routines.name, exerciseName: exercises.name })
+    .from(routines)
+    .leftJoin(routineExercises, and(eq(routineExercises.routineId, routines.id), isNull(routineExercises.deletedAt)))
+    .leftJoin(exercises, eq(exercises.id, routineExercises.exerciseId))
+    .where(isNull(routines.deletedAt))
+    .orderBy(asc(routines.position), asc(routineExercises.position))
+    .all();
+
+  const byId = new Map<string, RoutineSummary>();
+  for (const row of rows) {
+    const summary = byId.get(row.id) ?? { id: row.id, name: row.name, exerciseNames: [] };
+    if (row.exerciseName) summary.exerciseNames.push(row.exerciseName);
+    byId.set(row.id, summary);
+  }
+  return [...byId.values()];
+}
+
+export function getRoutineDetail({ db }: RepoContext, id: string): RoutineDetail | undefined {
+  const routine = db.select().from(routines).where(and(eq(routines.id, id), isNull(routines.deletedAt))).get();
+  if (!routine) return undefined;
+
+  const items = db
+    .select({
+      id: routineExercises.id,
+      exerciseId: routineExercises.exerciseId,
+      exerciseName: exercises.name,
+      position: routineExercises.position,
+      targetSets: routineExercises.targetSets,
+      restSeconds: routineExercises.restSeconds,
+    })
+    .from(routineExercises)
+    .innerJoin(exercises, eq(exercises.id, routineExercises.exerciseId))
+    .where(and(eq(routineExercises.routineId, id), isNull(routineExercises.deletedAt)))
+    .orderBy(asc(routineExercises.position))
+    .all();
+
+  return { id: routine.id, name: routine.name, notes: routine.notes, exercises: items };
+}
+
+export function deleteRoutine(ctx: RepoContext, id: string): void {
+  const now = ctx.now();
+  ctx.db.transaction((tx) => {
+    tx.update(routineExercises)
+      .set({ deletedAt: now, updatedAt: now })
+      .where(and(eq(routineExercises.routineId, id), isNull(routineExercises.deletedAt)))
+      .run();
+    tx.update(routines).set({ deletedAt: now, updatedAt: now }).where(eq(routines.id, id)).run();
+  });
+}
