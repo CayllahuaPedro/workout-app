@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { formatClock } from '../../../ui/format';
 import { colors, spacing } from '../../../ui/theme';
 
@@ -10,8 +11,10 @@ interface RestTimerBarProps {
 }
 
 export function RestTimerBar({ remainingSeconds, onAdjust, onSkip }: RestTimerBarProps) {
+  const insets = useSafeAreaInsets();
+
   return (
-    <View style={styles.bar}>
+    <View style={[styles.bar, { bottom: spacing.lg + insets.bottom }]}>
       <Ionicons name="timer-outline" size={22} color={colors.text} />
       <Text style={styles.time}>{formatClock(remainingSeconds)}</Text>
       <Pressable style={styles.chip} onPress={() => onAdjust(-15)} accessibilityLabel="Subtract 15 seconds">
@@ -32,7 +35,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: spacing.md,
     right: spacing.md,
-    bottom: spacing.lg,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,

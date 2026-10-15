@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../../../ui/button';
 import { formatClock } from '../../../ui/format';
 import { Stepper } from '../../../ui/stepper';
@@ -31,6 +32,7 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
     initial?.exercises.map(({ exerciseId, targetSets, restSeconds }) => ({ exerciseId, targetSets, restSeconds })) ?? [],
   );
   const [pickerOpen, setPickerOpen] = useState(false);
+  const insets = useSafeAreaInsets();
   const namesById = useMemo(() => new Map(exercises.map((exercise) => [exercise.id, exercise.name])), [exercises]);
 
   function update(index: number, patch: Partial<RoutineExerciseInput>) {
@@ -84,7 +86,7 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
         <Button label="Add exercise" variant="secondary" onPress={() => setPickerOpen(true)} />
         {onDelete && <Button label="Delete routine" variant="danger" onPress={onDelete} />}
       </ScrollView>
-      <View style={styles.footer}>
+      <View style={[styles.footer, { paddingBottom: spacing.lg + insets.bottom }]}>
         <Button label="Save" onPress={() => onSave({ name, notes: initial?.notes ?? null, exercises: items })} />
       </View>
       <ExercisePickerModal

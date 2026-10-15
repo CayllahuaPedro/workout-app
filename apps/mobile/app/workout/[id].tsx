@@ -12,11 +12,12 @@ import { getDefaultRestSeconds } from '../../src/features/settings/settings-repo
 import { ElapsedTime } from '../../src/features/workouts/components/elapsed-time';
 import { RestTimerBar } from '../../src/features/workouts/components/rest-timer-bar';
 import { WorkoutEditor } from '../../src/features/workouts/components/workout-editor';
+import { needsRemovalConfirmation } from '../../src/features/workouts/exercise-removal';
 import type { SetDraft } from '../../src/features/workouts/set-input';
 import {
   addExerciseToWorkout,
   addSet,
-  completeSet,
+  checkSet,
   deleteWorkout,
   finishWorkout,
   getWorkoutDetail,
@@ -59,12 +60,22 @@ export default function WorkoutScreen() {
       attemptMutation((ctx) => uncompleteSet(ctx, set.id));
       return;
     }
-    const completed = attemptMutation((ctx) => {
-      updateSet(ctx, set.id, draft);
-      return completeSet(ctx, set.id, previous);
-    });
+    const completed = attemptMutation((ctx) => checkSet(ctx, set.id, draft, previous));
     if (completed === false) showError(new Error('Enter reps before checking the set.'));
     if (completed && isActive) void restTimer.start(exercise.restSeconds ?? defaultRestSeconds);
+  }
+
+  function removeExercise(workoutExerciseId: string) {
+    const exercise = workout?.exercises.find((item) => item.id === workoutExerciseId);
+    const remove = () => attemptMutation((ctx) => removeWorkoutExercise(ctx, workoutExerciseId));
+    if (!exercise || !needsRemovalConfirmation(exercise)) {
+      remove();
+      return;
+    }
+    Alert.alert(`Remove ${exercise.exerciseName}?`, 'Its checked sets will be deleted from this workout.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Remove', style: 'destructive', onPress: remove },
+    ]);
   }
 
   function finish() {
@@ -108,7 +119,7 @@ export default function WorkoutScreen() {
         onToggleSet={toggleSet}
         onAddSet={(workoutExerciseId) => attemptMutation((ctx) => addSet(ctx, workoutExerciseId))}
         onRemoveSet={(setId) => attemptMutation((ctx) => removeSet(ctx, setId))}
-        onRemoveExercise={(workoutExerciseId) => attemptMutation((ctx) => removeWorkoutExercise(ctx, workoutExerciseId))}
+        onRemoveExercise={removeExercise}
         onAddExercise={() => setPickerOpen(true)}
         footer={
           isActive ? (

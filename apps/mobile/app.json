@@ -7,7 +7,8 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "android": {
-      "package": "com.peter.workout"
+      "package": "com.peter.workout",
+      "permissions": ["android.permission.USE_EXACT_ALARM", "android.permission.SCHEDULE_EXACT_ALARM"]
     },
     "plugins": ["expo-router", "expo-sqlite", "expo-notifications", "expo-secure-store"]
   }

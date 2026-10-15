@@ -242,7 +242,22 @@ export function addSet(ctx: RepoContext, workoutExerciseId: string): string {
 
 export function updateSet(ctx: RepoContext, setId: string, patch: SetPatch): void {
   validatePatch(patch);
-  ctx.db.update(sets).set({ ...patch, updatedAt: ctx.now() }).where(eq(sets.id, setId)).run();
+  const set = ctx.db.select({ completedAt: sets.completedAt }).from(sets).where(eq(sets.id, setId)).get();
+  if (!set) throw new Error('Set not found');
+  const next = { ...patch };
+  if (set.completedAt !== null) {
+    if (next.weightKg === null) next.weightKg = 0;
+    if (next.reps !== undefined && (next.reps === null || next.reps < 1)) throw new Error('A checked set needs at least 1 rep');
+  }
+  ctx.db.update(sets).set({ ...next, updatedAt: ctx.now() }).where(eq(sets.id, setId)).run();
+}
+
+export function checkSet(ctx: RepoContext, setId: string, draft: Pick<SetPatch, 'weightKg' | 'reps'>, fallback?: SetFallback): boolean {
+  return ctx.db.transaction((tx) => {
+    const txContext = { ...ctx, db: tx };
+    updateSet(txContext, setId, draft);
+    return completeSet(txContext, setId, fallback);
+  });
 }
 
 export function completeSet(ctx: RepoContext, setId: string, fallback?: SetFallback): boolean {
