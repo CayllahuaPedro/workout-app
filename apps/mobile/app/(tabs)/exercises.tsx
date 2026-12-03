@@ -1,25 +1,46 @@
-import { router } from 'expo-router';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, Tabs } from 'expo-router';
 import { useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
-import type { Equipment } from '../../src/db/schema';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import type { Equipment, MuscleGroup } from '../../src/db/schema';
 import { useQuery } from '../../src/db/use-query';
 import { EquipmentChips } from '../../src/features/exercises/components/equipment-chips';
 import { ExerciseRow } from '../../src/features/exercises/components/exercise-row';
+import { MuscleGroupChips } from '../../src/features/exercises/components/muscle-group-chips';
 import { listExercises } from '../../src/features/exercises/exercise-repository';
-import { Button } from '../../src/ui/button';
 import { EmptyState } from '../../src/ui/empty-state';
 import { TextField } from '../../src/ui/text-field';
-import { spacing } from '../../src/ui/theme';
+import { colors, spacing } from '../../src/ui/theme';
+
+function CreateExerciseButton() {
+  return (
+    <Pressable
+      onPress={() => router.push('/exercise/new')}
+      accessibilityRole="button"
+      accessibilityLabel="Create exercise"
+      hitSlop={spacing.sm}
+      style={styles.headerButton}
+    >
+      <Ionicons name="add" size={26} color={colors.primary} />
+    </Pressable>
+  );
+}
 
 export default function ExercisesScreen() {
   const [search, setSearch] = useState('');
+  const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | undefined>();
   const [equipment, setEquipment] = useState<Equipment | undefined>();
-  const items = useQuery((ctx) => listExercises(ctx, { search, equipment }), [search, equipment]);
+  const items = useQuery(
+    (ctx) => listExercises(ctx, { search, muscleGroup, equipment }),
+    [search, muscleGroup, equipment],
+  );
 
   return (
     <View style={styles.container}>
+      <Tabs.Screen options={{ headerRight: CreateExerciseButton }} />
       <View style={styles.filters}>
         <TextField placeholder="Search exercises" value={search} onChangeText={setSearch} />
+        <MuscleGroupChips value={muscleGroup} onChange={setMuscleGroup} allowAll />
         <EquipmentChips value={equipment} onChange={setEquipment} allowAll />
       </View>
       <FlatList
@@ -28,11 +49,6 @@ export default function ExercisesScreen() {
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => <ExerciseRow exercise={item} onPress={() => router.push(`/exercise/${item.id}`)} />}
         ListEmptyComponent={<EmptyState message="No exercises match." />}
-        ListFooterComponent={
-          <View style={styles.footer}>
-            <Button label="Create exercise" variant="secondary" onPress={() => router.push('/exercise/new')} />
-          </View>
-        }
       />
     </View>
   );
@@ -40,6 +56,6 @@ export default function ExercisesScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  filters: { paddingHorizontal: spacing.lg, paddingTop: spacing.md },
-  footer: { padding: spacing.lg },
+  filters: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.xs },
+  headerButton: { paddingHorizontal: spacing.lg },
 });

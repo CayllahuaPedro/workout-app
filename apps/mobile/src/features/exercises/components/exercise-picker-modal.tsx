@@ -1,10 +1,15 @@
 import { useMemo, useState } from 'react';
-import { FlatList, Modal, StyleSheet, View } from 'react-native';
+import { FlatList, Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import type { Equipment, MuscleGroup } from '../../../db/schema';
 import { Button } from '../../../ui/button';
 import { TextField } from '../../../ui/text-field';
 import { colors, spacing } from '../../../ui/theme';
+import { filterExercises } from '../exercise-filter';
 import type { Exercise } from '../exercise-repository';
+import { EquipmentChips } from './equipment-chips';
+import { ExerciseForm } from './exercise-form';
 import { ExerciseRow } from './exercise-row';
+import { MuscleGroupChips } from './muscle-group-chips';
 
 interface ExercisePickerModalProps {
   visible: boolean;
@@ -14,35 +19,73 @@ interface ExercisePickerModalProps {
   onClose(): void;
 }
 
+type PickerView = 'list' | 'create';
+
 export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, onClose }: ExercisePickerModalProps) {
+  const [view, setView] = useState<PickerView>('list');
   const [search, setSearch] = useState('');
-  const options = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    const excluded = new Set(excludeIds);
-    return exercises.filter((exercise) => !excluded.has(exercise.id) && exercise.name.toLowerCase().includes(query));
-  }, [exercises, excludeIds, search]);
+  const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | undefined>();
+  const [equipment, setEquipment] = useState<Equipment | undefined>();
+  const options = useMemo(
+    () => filterExercises(exercises, { search, muscleGroup, equipment, excludeIds }),
+    [exercises, search, muscleGroup, equipment, excludeIds],
+  );
+
+  function reset() {
+    setView('list');
+    setSearch('');
+    setMuscleGroup(undefined);
+    setEquipment(undefined);
+  }
+
+  function pick(exerciseId: string) {
+    reset();
+    onPick(exerciseId);
+  }
+
+  function close() {
+    reset();
+    onClose();
+  }
 
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} animationType="slide" onRequestClose={view === 'create' ? () => setView('list') : close}>
       <View style={styles.container}>
-        <View style={styles.header}>
-          <TextField autoFocus placeholder="Search exercises" value={search} onChangeText={setSearch} style={styles.search} />
-          <Button label="Close" variant="secondary" onPress={onClose} />
-        </View>
-        <FlatList
-          data={options}
-          keyExtractor={(exercise) => exercise.id}
-          keyboardShouldPersistTaps="handled"
-          renderItem={({ item }) => (
-            <ExerciseRow
-              exercise={item}
-              onPress={() => {
-                setSearch('');
-                onPick(item.id);
-              }}
+        {view === 'create' ? (
+          <ScrollView contentContainerStyle={styles.createContent} keyboardShouldPersistTaps="handled">
+            <View style={styles.header}>
+              <Text style={styles.title}>New exercise</Text>
+              <Button label="Back" variant="secondary" onPress={() => setView('list')} />
+            </View>
+            <View style={styles.form}>
+              <ExerciseForm initialName={search.trim()} onSaved={(created) => pick(created.id)} />
+            </View>
+          </ScrollView>
+        ) : (
+          <>
+            <View style={styles.header}>
+              <TextField placeholder="Search exercises" value={search} onChangeText={setSearch} style={styles.search} />
+              <Button label="New" variant="secondary" onPress={() => setView('create')} />
+              <Button label="Close" variant="secondary" onPress={close} />
+            </View>
+            <View style={styles.filters}>
+              <MuscleGroupChips value={muscleGroup} onChange={setMuscleGroup} allowAll />
+              <EquipmentChips value={equipment} onChange={setEquipment} allowAll />
+            </View>
+            <FlatList
+              data={options}
+              keyExtractor={(exercise) => exercise.id}
+              keyboardShouldPersistTaps="handled"
+              renderItem={({ item }) => <ExerciseRow exercise={item} onPress={() => pick(item.id)} />}
+              ListEmptyComponent={
+                <View style={styles.empty}>
+                  <Text style={styles.emptyText}>No exercises match.</Text>
+                  <Button label="New exercise" variant="secondary" onPress={() => setView('create')} />
+                </View>
+              }
             />
-          )}
-        />
+          </>
+        )}
       </View>
     </Modal>
   );
@@ -50,6 +93,12 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background, paddingTop: spacing.xl },
-  header: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.md },
+  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
   search: { flex: 1 },
+  title: { flex: 1, color: colors.text, fontSize: 20, fontWeight: '700' },
+  filters: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
+  createContent: { paddingBottom: spacing.xl, gap: spacing.md },
+  empty: { padding: spacing.xl, gap: spacing.md, alignItems: 'center' },
+  emptyText: { color: colors.textMuted },
+  form: { paddingHorizontal: spacing.lg },
 });

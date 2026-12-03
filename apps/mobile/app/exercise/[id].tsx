@@ -1,8 +1,9 @@
 import { computeExerciseRecords } from '@workout/domain';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { useQuery } from '../../src/db/use-query';
+import { getExerciseImage } from '../../src/features/exercises/catalog/exercise-images';
 import { ExerciseCharts } from '../../src/features/exercises/components/exercise-charts';
 import { ExerciseRecordsView } from '../../src/features/exercises/components/exercise-records-view';
 import { ExerciseSessionList } from '../../src/features/exercises/components/exercise-session-list';
@@ -32,10 +33,12 @@ export default function ExerciseDetailScreen() {
   );
 
   if (!exercise) return <EmptyState message="Exercise not found." />;
+  const image = getExerciseImage(exercise.imageKey);
 
   return (
     <View style={styles.container}>
       <Stack.Screen options={{ title: exercise.name }} />
+      {image && <Image source={image} style={styles.image} resizeMode="contain" accessibilityLabel={exercise.name} />}
       <SegmentedControl<Tab> options={TABS} value={tab} onChange={setTab} />
       {tab === 'records' && <ExerciseRecordsView records={records} />}
       {tab === 'charts' && <ExerciseCharts sessions={sessions} />}
@@ -46,4 +49,5 @@ export default function ExerciseDetailScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: spacing.lg, gap: spacing.md },
+  image: { width: '100%', height: 200, borderRadius: 12, backgroundColor: '#ffffff' },
 });
