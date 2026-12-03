@@ -5,8 +5,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import migrations from '../drizzle/migrations';
 import { appContext, db } from '../src/db/client';
-import { seedExercises } from '../src/features/exercises/exercise-repository';
-import { EXERCISE_CATALOG } from '../src/features/exercises/catalog/exercise-catalog';
+import { prepareExerciseLibrary } from '../src/features/exercises/catalog/prepare-exercise-library';
 import { setupRestTimerNotifications } from '../src/features/rest-timer/rest-timer-notifications';
 import { restTimerStore } from '../src/features/rest-timer/rest-timer-store';
 import { colors, spacing } from '../src/ui/theme';
@@ -14,19 +13,26 @@ import { colors, spacing } from '../src/ui/theme';
 export default function RootLayout() {
   const { success, error } = useMigrations(db, migrations);
   const [ready, setReady] = useState(false);
+  const [startupError, setStartupError] = useState<Error | null>(null);
 
   useEffect(() => {
     if (!success) return;
-    seedExercises(appContext, EXERCISE_CATALOG, new Set());
+    try {
+      prepareExerciseLibrary(appContext);
+    } catch (caught) {
+      setStartupError(caught instanceof Error ? caught : new Error(String(caught)));
+      return;
+    }
     restTimerStore.hydrate();
     void setupRestTimerNotifications();
     setReady(true);
   }, [success]);
 
-  if (error) {
+  const failure = error ?? startupError;
+  if (failure) {
     return (
       <View style={styles.center}>
-        <Text style={styles.error}>Database error: {error.message}</Text>
+        <Text style={styles.error}>Database error: {failure.message}</Text>
       </View>
     );
   }

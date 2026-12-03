@@ -49,24 +49,18 @@ export function createExercise(ctx: RepoContext, input: NewExercise): Exercise {
   return row;
 }
 
-export function seedExercises(
-  ctx: RepoContext,
-  catalog: readonly CatalogExercise[],
-  claimedDatasetIds: ReadonlySet<string>,
-): void {
+export function seedExercises(ctx: RepoContext, catalog: readonly CatalogExercise[]): void {
   const now = ctx.now();
-  const rows = catalog
-    .filter((entry) => !claimedDatasetIds.has(entry.datasetId))
-    .map((entry) => ({
-      id: entry.id,
-      name: entry.name,
-      equipment: entry.equipment,
-      muscleGroup: entry.muscleGroup,
-      imageKey: entry.slug,
-      isCustom: false,
-      createdAt: now,
-      updatedAt: now,
-    }));
+  const rows = catalog.map((entry) => ({
+    id: entry.id,
+    name: entry.name,
+    equipment: entry.equipment,
+    muscleGroup: entry.muscleGroup,
+    imageKey: entry.slug,
+    isCustom: false,
+    createdAt: now,
+    updatedAt: now,
+  }));
   if (rows.length === 0) return;
   ctx.db.insert(exercises).values(rows).onConflictDoNothing().run();
 }

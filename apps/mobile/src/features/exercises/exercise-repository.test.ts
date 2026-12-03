@@ -20,19 +20,14 @@ describe('exercise repository', () => {
   });
 
   it('seeds the catalog once with image keys', () => {
-    seedExercises(ctx, CATALOG, new Set());
-    seedExercises(ctx, CATALOG, new Set());
+    seedExercises(ctx, CATALOG);
+    seedExercises(ctx, CATALOG);
     const listed = listExercises(ctx);
     expect(listed.map((exercise) => [exercise.id, exercise.imageKey, exercise.isCustom])).toEqual([
       ['cat-bench', 'bench', false],
       ['cat-row', 'row', false],
       ['cat-curl', 'curl', false],
     ]);
-  });
-
-  it('skips catalog entries claimed by legacy seeds', () => {
-    seedExercises(ctx, CATALOG, new Set(['Row']));
-    expect(listExercises(ctx).map((exercise) => exercise.id)).toEqual(['cat-bench', 'cat-curl']);
   });
 
   it('lists exercises alphabetically', () => {
@@ -54,12 +49,12 @@ describe('exercise repository', () => {
   });
 
   it('filters by muscle group', () => {
-    seedExercises(ctx, CATALOG, new Set());
+    seedExercises(ctx, CATALOG);
     expect(listExercises(ctx, { muscleGroup: 'back' }).map((exercise) => exercise.name)).toEqual(['Cable Row']);
   });
 
   it('combines search, equipment and muscle group', () => {
-    seedExercises(ctx, CATALOG, new Set());
+    seedExercises(ctx, CATALOG);
     addExercise(ctx, 'Barbell Curl', 'barbell', 'biceps');
     addExercise(ctx, 'Reverse Barbell Curl', 'barbell', 'forearms');
     expect(listExercises(ctx, { search: 'curl', equipment: 'barbell', muscleGroup: 'biceps' }).map((e) => e.name)).toEqual([
