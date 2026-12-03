@@ -30,6 +30,7 @@
     "@types/sql.js": "^1.4.11",
     "babel-plugin-inline-import": "^3.0.0",
     "drizzle-kit": "^0.31.11",
+    "sharp": "^0.35.6",
     "sql.js": "^1.15.0",
     "typescript": "~6.0.3",
     "vitest": "^5.0.4"
@@ -38,7 +39,8 @@
     "start": "expo start --dev-client",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "catalog:build": "bun scripts/build-exercise-catalog.ts"
   },
   "private": true
 }

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "Pullups",
+    "name": "Pullups",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "category": "strength",
+    "images": [
+      "Pullups/0.jpg",
+      "Pullups/1.jpg"
+    ]
+  },
+  {
+    "id": "Barbell_Bench_Press_-_Medium_Grip",
+    "name": "Barbell Bench Press - Medium Grip",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "category": "strength",
+    "images": [
+      "Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+      "Barbell_Bench_Press_-_Medium_Grip/1.jpg"
+    ]
+  },
+  {
+    "id": "Barbell_Glute_Bridge",
+    "name": "Barbell Glute Bridge",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "category": "powerlifting",
+    "images": [
+      "Barbell_Glute_Bridge/0.jpg",
+      "Barbell_Glute_Bridge/1.jpg"
+    ]
+  },
+  {
+    "id": "Bodyweight_Flyes",
+    "name": "Bodyweight Flyes",
+    "equipment": "e-z curl bar",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "category": "strength",
+    "images": [
+      "Bodyweight_Flyes/0.jpg",
+      "Bodyweight_Flyes/1.jpg"
+    ]
+  },
+  {
+    "id": "90_90_Hamstring",
+    "name": "90/90 Hamstring",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "hamstrings"
+    ],
+    "category": "stretching",
+    "images": [
+      "90_90_Hamstring/0.jpg",
+      "90_90_Hamstring/1.jpg"
+    ]
+  },
+  {
+    "id": "Adductor",
+    "name": "Adductor",
+    "equipment": "foam roll",
+    "primaryMuscles": [
+      "adductors"
+    ],
+    "category": "strength",
+    "images": [
+      "Adductor/0.jpg",
+      "Adductor/1.jpg"
+    ]
+  },
+  {
+    "id": "Isometric_Neck_Exercise_-_Front_And_Back",
+    "name": "Isometric Neck Exercise - Front And Back",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "neck"
+    ],
+    "category": "strength",
+    "images": [
+      "Isometric_Neck_Exercise_-_Front_And_Back/0.jpg",
+      "Isometric_Neck_Exercise_-_Front_And_Back/1.jpg"
+    ]
+  },
+  {
+    "id": "No_Image_Row",
+    "name": "No Image Row",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "category": "strength",
+    "images": []
+  }
+]
