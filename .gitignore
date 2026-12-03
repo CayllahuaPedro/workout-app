@@ -5,3 +5,4 @@ android/
 ios/
 *.tsbuildinfo
 .env*
+.superpowers/
