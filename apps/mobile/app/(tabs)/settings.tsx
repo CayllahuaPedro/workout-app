@@ -9,7 +9,7 @@ import {
 } from '../../src/features/settings/settings-repository';
 import { formatClock } from '../../src/ui/format';
 import { Stepper } from '../../src/ui/stepper';
-import { colors, spacing } from '../../src/ui/theme';
+import { colors, fonts, radii, spacing } from '../../src/ui/theme';
 
 export default function SettingsScreen() {
   const restSeconds = useQuery(getDefaultRestSeconds, []);
@@ -34,6 +34,6 @@ export default function SettingsScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: spacing.lg, gap: spacing.md },
-  section: { color: colors.textMuted, fontSize: 13, fontWeight: '600', textTransform: 'uppercase' },
-  card: { backgroundColor: colors.surface, borderRadius: 12, padding: spacing.lg },
+  section: { color: colors.textMuted, fontFamily: fonts.displaySemi, fontSize: 12, letterSpacing: 1.5, textTransform: 'uppercase' },
+  card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radii.lg, padding: spacing.lg },
 });

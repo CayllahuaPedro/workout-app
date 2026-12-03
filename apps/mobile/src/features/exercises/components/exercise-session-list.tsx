@@ -2,7 +2,7 @@ import type { ExerciseSession } from '@workout/domain';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { EmptyState } from '../../../ui/empty-state';
 import { formatDate } from '../../../ui/format';
-import { colors, spacing } from '../../../ui/theme';
+import { colors, fonts, radii, spacing } from '../../../ui/theme';
 
 export function ExerciseSessionList({ sessions }: { sessions: ExerciseSession[] }) {
   return (
@@ -30,7 +30,7 @@ export function ExerciseSessionList({ sessions }: { sessions: ExerciseSession[] 
 
 const styles = StyleSheet.create({
   content: { gap: spacing.md, paddingBottom: spacing.xl },
-  card: { backgroundColor: colors.surface, borderRadius: 12, padding: spacing.md, gap: spacing.xs },
-  date: { color: colors.textMuted, fontSize: 13, fontWeight: '600' },
-  set: { color: colors.text, fontSize: 15 },
+  card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radii.lg, padding: spacing.md, gap: spacing.xs },
+  date: { color: colors.textMuted, fontFamily: fonts.displaySemi, fontSize: 12, letterSpacing: 1.5, textTransform: 'uppercase' },
+  set: { color: colors.text, fontSize: 15, fontWeight: '700', fontVariant: ['tabular-nums'] },
 });

@@ -5,7 +5,7 @@ import type { ProgressionPoint } from '@workout/domain';
 import { scaleUtc } from 'd3-scale';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, spacing } from '../../../ui/theme';
+import { colors, fonts, radii, spacing } from '../../../ui/theme';
 
 interface ProgressionChartProps {
   title: string;
@@ -32,14 +32,14 @@ export function ProgressionChart({ title, unit, points }: ProgressionChartProps)
       {points.length < 2 ? (
         <Text style={styles.empty}>Log at least two workouts to see progress.</Text>
       ) : (
-        <Chart definition={definition} height={200} color={colors.text} accessibilityLabel={`${title} over time`} />
+        <Chart definition={definition} height={200} color={colors.accent} accessibilityLabel={`${title} over time`} />
       )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface, borderRadius: 12, padding: spacing.md, gap: spacing.sm },
-  title: { color: colors.text, fontSize: 16, fontWeight: '700' },
+  card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radii.lg, padding: spacing.md, gap: spacing.sm },
+  title: { color: colors.text, fontFamily: fonts.display, fontSize: 18, textTransform: 'uppercase' },
   empty: { color: colors.textMuted, paddingVertical: spacing.lg, textAlign: 'center' },
 });

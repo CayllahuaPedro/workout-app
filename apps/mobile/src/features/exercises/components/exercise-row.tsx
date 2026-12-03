@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, spacing } from '../../../ui/theme';
+import { colors, fonts, radii, spacing } from '../../../ui/theme';
 import type { Exercise } from '../exercise-repository';
 import { formatMuscleGroup } from '../vocabulary';
 import { ExerciseThumbnail } from './exercise-thumbnail';
@@ -32,11 +32,11 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.lg,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
   pressed: { backgroundColor: colors.surfaceAlt },
   text: { flex: 1 },
-  name: { color: colors.text, fontSize: 16, fontWeight: '600' },
-  meta: { color: colors.textMuted, fontSize: 13, marginTop: 2, textTransform: 'capitalize' },
+  name: { color: colors.text, fontSize: 16, fontWeight: '700' },
+  meta: { color: colors.textMuted, fontFamily: fonts.displaySemi, fontSize: 12, letterSpacing: 1.2, marginTop: 2, textTransform: 'uppercase' },
 });

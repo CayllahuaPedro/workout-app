@@ -11,7 +11,7 @@ import { getExerciseSessions } from '../../src/features/exercises/exercise-histo
 import { getExercise } from '../../src/features/exercises/exercise-repository';
 import { EmptyState } from '../../src/ui/empty-state';
 import { SegmentedControl } from '../../src/ui/segmented-control';
-import { spacing } from '../../src/ui/theme';
+import { radii, spacing } from '../../src/ui/theme';
 
 type Tab = 'records' | 'charts' | 'history';
 
@@ -49,5 +49,5 @@ export default function ExerciseDetailScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: spacing.lg, gap: spacing.md },
-  image: { width: '100%', height: 200, borderRadius: 12, backgroundColor: '#ffffff' },
+  image: { width: '100%', height: 220, borderRadius: radii.lg, backgroundColor: '#ffffff' },
 });
