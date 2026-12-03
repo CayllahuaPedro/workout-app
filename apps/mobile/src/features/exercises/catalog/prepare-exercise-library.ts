@@ -26,7 +26,7 @@ function migrateLegacyLibrary(
       const entry = catalogByDatasetId.get(mapping.datasetId);
       if (!entry) throw new Error(`Legacy seed ${mapping.legacyId} maps to unknown catalog entry ${mapping.datasetId}`);
       tx.update(exercises)
-        .set({ name: entry.name, equipment: entry.equipment, muscleGroup: entry.muscleGroup, imageKey: entry.slug, updatedAt })
+        .set({ equipment: entry.equipment, muscleGroup: entry.muscleGroup, imageKey: entry.slug, updatedAt })
         .where(and(eq(exercises.id, mapping.legacyId), isNull(exercises.deletedAt)))
         .run();
     }
@@ -46,11 +46,14 @@ export function prepareExerciseLibrary(
   const catalogByDatasetId = new Map(catalog.map((entry) => [entry.datasetId, entry]));
   if (getSetting(ctx, MIGRATION_FLAG) === undefined) migrateLegacyLibrary(ctx, catalogByDatasetId, legacyMap);
 
-  const legacyIdByDatasetId = new Map(
-    legacyMap.flatMap((mapping) => (mapping.datasetId ? [[mapping.datasetId, mapping.legacyId] as const] : [])),
+  const legacyByDatasetId = new Map(
+    legacyMap.flatMap((mapping) => (mapping.datasetId ? [[mapping.datasetId, mapping] as const] : [])),
   );
   seedExercises(
     ctx,
-    catalog.map((entry) => ({ ...entry, id: legacyIdByDatasetId.get(entry.datasetId) ?? entry.id })),
+    catalog.map((entry) => {
+      const legacy = legacyByDatasetId.get(entry.datasetId);
+      return legacy ? { ...entry, id: legacy.legacyId, name: legacy.name } : entry;
+    }),
   );
 }

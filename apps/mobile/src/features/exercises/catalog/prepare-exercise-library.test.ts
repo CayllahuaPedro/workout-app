@@ -78,12 +78,13 @@ describe('prepareExerciseLibrary', () => {
       ctx.advance();
     });
 
-    it('rewrites legacy seeds in place from the catalog', () => {
+    it('rewrites legacy seeds in place from the catalog but keeps their names', () => {
       prepareExerciseLibrary(ctx);
       const mapping = LEGACY_SEED_MAP.find((entry) => entry.legacyId === BENCH_PRESS_ID)!;
       const entry = catalogEntry(mapping.datasetId!);
+      expect(entry.name).not.toBe('Bench Press');
       expect(getExercise(ctx, BENCH_PRESS_ID)).toMatchObject({
-        name: entry.name,
+        name: 'Bench Press',
         equipment: entry.equipment,
         muscleGroup: entry.muscleGroup,
         imageKey: entry.slug,
@@ -160,7 +161,7 @@ describe('prepareExerciseLibrary', () => {
     });
 
     it('rolls back on failure', () => {
-      const broken = [{ legacyId: BENCH_PRESS_ID, datasetId: 'Missing_From_Catalog', muscleGroup: 'chest' as const }];
+      const broken = [{ legacyId: BENCH_PRESS_ID, name: 'Bench Press', datasetId: 'Missing_From_Catalog', muscleGroup: 'chest' as const }];
       const before = ctx.db.select().from(exercises).all();
       expect(() => prepareExerciseLibrary(ctx, EXERCISE_CATALOG, broken)).toThrow('Missing_From_Catalog');
       expect(ctx.db.select().from(exercises).all()).toEqual(before);
@@ -176,5 +177,13 @@ describe('prepareExerciseLibrary', () => {
       if (mapping.datasetId) expect(ids.has(mapping.legacyId)).toBe(true);
     }
     expect(getExercise(ctx, BENCH_PRESS_ID)?.imageKey).not.toBeNull();
+  });
+
+  it('fresh install uses the familiar legacy names', () => {
+    prepareExerciseLibrary(ctx);
+    for (const seed of LEGACY_SEEDS) {
+      const mapping = LEGACY_SEED_MAP.find((entry) => entry.legacyId === seed.id)!;
+      if (mapping.datasetId) expect(getExercise(ctx, seed.id)?.name).toBe(seed.name);
+    }
   });
 });

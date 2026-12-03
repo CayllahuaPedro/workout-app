@@ -118,9 +118,10 @@ New Drizzle migration `0001_…`:
 
 Data migration (runs once, in the migration or at startup before seeding):
 1. **The 40 existing seed exercises keep their IDs.** A hand-written mapping
-   table `legacySeedId → catalog dataset id` updates each one: name, equipment,
-   muscle group and `image_key` from the catalog entry. Routines and workouts
-   that reference them keep working.
+   table `legacySeedId → catalog dataset id` updates each one: equipment,
+   muscle group and `image_key` from the catalog entry. The owner's familiar
+   name is kept (owner decision, 2026-12-03), and fresh installs use the
+   legacy names too. Routines and workouts that reference them keep working.
    - The matching catalog entry is then **not inserted again** (the legacy ID
      stands in for it), so there are no duplicates.
    - If a legacy seed has no good catalog match, it keeps its name, gets a
