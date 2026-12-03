@@ -136,7 +136,7 @@ export default function WorkoutScreen() {
         }
       />
       {isActive && restTimer.timer && (
-        <RestTimerBar remainingSeconds={restTimer.remaining} onAdjust={restTimer.adjust} onSkip={restTimer.skip} />
+        <RestTimerBar timer={restTimer.timer} remainingSeconds={restTimer.remaining} onAdjust={restTimer.adjust} onSkip={restTimer.skip} />
       )}
       <ExercisePickerModal
         visible={pickerOpen}

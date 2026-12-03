@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { haptics } from '../../ui/haptics';
-import { remainingSeconds } from './rest-timer';
+import { endedJustNow, remainingSeconds } from './rest-timer';
 import { restTimerStore } from './rest-timer-store';
 
 export function useRestTimer() {
@@ -18,7 +18,7 @@ export function useRestTimer() {
 
   useEffect(() => {
     if (timer && remaining === 0) {
-      haptics.timerEnd();
+      if (endedJustNow(timer, Date.now())) haptics.timerEnd();
       restTimerStore.finish();
     }
   }, [timer, remaining]);

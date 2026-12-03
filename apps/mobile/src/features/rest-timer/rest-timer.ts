@@ -17,3 +17,14 @@ export function adjustRestTimer(timer: RestTimer, deltaSeconds: number, now: num
   if (endsAt <= now) return null;
   return { endsAt, durationSeconds: Math.max(1, timer.durationSeconds + deltaSeconds) };
 }
+
+export function remainingFraction(timer: RestTimer, now: number): number {
+  return Math.min(1, Math.max(0, (timer.endsAt - now) / (timer.durationSeconds * 1_000)));
+}
+
+const END_HAPTIC_WINDOW_MS = 1_500;
+
+export function endedJustNow(timer: RestTimer, now: number): boolean {
+  const sinceEnd = now - timer.endsAt;
+  return sinceEnd >= 0 && sinceEnd < END_HAPTIC_WINDOW_MS;
+}

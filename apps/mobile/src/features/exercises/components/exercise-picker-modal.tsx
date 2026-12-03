@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { FlatList, Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import type { Equipment, MuscleGroup } from '../../../db/schema';
 import { Button } from '../../../ui/button';
+import { useEntrance } from '../../../ui/motion/use-entrance';
 import { TextField } from '../../../ui/text-field';
 import { colors, fonts, radii, spacing } from '../../../ui/theme';
 import { emptyDraft, resumeDraft, type ExerciseDraft } from '../exercise-draft';
@@ -80,22 +82,33 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
               <MuscleGroupChips value={muscleGroup} onChange={setMuscleGroup} allowAll />
               <EquipmentChips value={equipment} onChange={setEquipment} allowAll />
             </View>
-            <FlatList
-              data={options}
-              keyExtractor={(exercise) => exercise.id}
-              keyboardShouldPersistTaps="handled"
-              renderItem={({ item }) => <ExerciseRow exercise={item} onPress={() => pick(item.id)} />}
-              ListEmptyComponent={
-                <View style={styles.empty}>
-                  <Text style={styles.emptyText}>No exercises match.</Text>
-                  <Button label="New exercise" variant="secondary" onPress={openCreate} />
-                </View>
-              }
-            />
+            <ExerciseOptionList options={options} onPick={pick} onCreate={openCreate} />
           </>
         )}
       </View>
     </Modal>
+  );
+}
+
+function ExerciseOptionList({ options, onPick, onCreate }: { options: Exercise[]; onPick(id: string): void; onCreate(): void }) {
+  const entrance = useEntrance(false);
+  return (
+    <FlatList
+      data={options}
+      keyExtractor={(exercise) => exercise.id}
+      keyboardShouldPersistTaps="handled"
+      renderItem={({ item, index }) => (
+        <Animated.View entering={entrance(index)}>
+          <ExerciseRow exercise={item} onPress={() => onPick(item.id)} />
+        </Animated.View>
+      )}
+      ListEmptyComponent={
+        <View style={styles.empty}>
+          <Text style={styles.emptyText}>No exercises match.</Text>
+          <Button label="New exercise" variant="secondary" onPress={onCreate} />
+        </View>
+      }
+    />
   );
 }
 

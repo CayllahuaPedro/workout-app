@@ -42,7 +42,7 @@ export function Button({ label, variant = 'primary', disabled, onPressIn, onPres
       style={[styles.base, styles[variant], disabled && styles.disabled, animatedStyle]}
       {...rest}
     >
-      <Text style={[styles.label, variant === 'primary' && styles.onAccent]}>{label}</Text>
+      <Text style={[styles.label, variant === 'primary' && styles.onAccent, variant === 'danger' && styles.onDanger]}>{label}</Text>
     </AnimatedPressable>
   );
 }
@@ -52,6 +52,7 @@ const styles = StyleSheet.create({
   primary: { backgroundColor: colors.accent },
   secondary: { backgroundColor: 'transparent', borderColor: colors.border },
   danger: { backgroundColor: colors.danger },
+  onDanger: { color: colors.onAccent },
   disabled: { opacity: 0.4 },
   label: { color: colors.text, fontFamily: fonts.display, fontSize: 16, letterSpacing: 1, textTransform: 'uppercase' },
   onAccent: { color: colors.onAccent },

@@ -11,7 +11,7 @@ describe('entranceFor', () => {
     expect(entranceFor({ index: 10, msSinceMount: 0, animateNew: true })).toBeNull();
   });
 
-  it('settles the whole cascade within 400 ms', () => {
+  it('starts the last cascaded row within 400 ms', () => {
     const last = entranceFor({ index: MOTION.maxCascadeItems - 1, msSinceMount: 0, animateNew: true });
     expect(last).toEqual({ kind: 'cascade', delayMs: 360 });
   });
