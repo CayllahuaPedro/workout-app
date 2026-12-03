@@ -8,8 +8,22 @@
     "userInterfaceStyle": "dark",
     "android": {
       "package": "com.peter.workout",
-      "permissions": ["android.permission.USE_EXACT_ALARM", "android.permission.SCHEDULE_EXACT_ALARM"]
+      "permissions": [
+        "android.permission.USE_EXACT_ALARM",
+        "android.permission.SCHEDULE_EXACT_ALARM"
+      ]
     },
-    "plugins": ["expo-router", "expo-sqlite", "expo-notifications", "expo-secure-store"]
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-notifications",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "e74cd5b9-ded9-4ff9-b74e-34d4d6ce95a8"
+      }
+    }
   }
 }
