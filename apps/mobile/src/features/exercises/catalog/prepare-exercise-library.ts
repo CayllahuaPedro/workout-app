@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import type { RepoContext } from '../../../db/context';
 import { exercises } from '../../../db/schema';
 import { getSetting, setSetting } from '../../settings/settings-repository';
@@ -20,17 +20,17 @@ function migrateLegacyLibrary(
     const updatedAt = ctx.now();
     for (const mapping of legacyMap) {
       if (mapping.datasetId === null) {
-        tx.update(exercises).set({ muscleGroup: mapping.muscleGroup, updatedAt }).where(eq(exercises.id, mapping.legacyId)).run();
+        tx.update(exercises).set({ muscleGroup: mapping.muscleGroup, updatedAt }).where(and(eq(exercises.id, mapping.legacyId), isNull(exercises.deletedAt))).run();
         continue;
       }
       const entry = catalogByDatasetId.get(mapping.datasetId);
       if (!entry) throw new Error(`Legacy seed ${mapping.legacyId} maps to unknown catalog entry ${mapping.datasetId}`);
       tx.update(exercises)
         .set({ name: entry.name, equipment: entry.equipment, muscleGroup: entry.muscleGroup, imageKey: entry.slug, updatedAt })
-        .where(eq(exercises.id, mapping.legacyId))
+        .where(and(eq(exercises.id, mapping.legacyId), isNull(exercises.deletedAt)))
         .run();
     }
-    const customs = tx.select({ id: exercises.id, muscleGroup: exercises.muscleGroup }).from(exercises).where(eq(exercises.isCustom, true)).all();
+    const customs = tx.select({ id: exercises.id, muscleGroup: exercises.muscleGroup }).from(exercises).where(and(eq(exercises.isCustom, true), isNull(exercises.deletedAt))).all();
     for (const custom of customs) {
       tx.update(exercises).set({ muscleGroup: normalizeMuscleGroup(custom.muscleGroup) }).where(eq(exercises.id, custom.id)).run();
     }

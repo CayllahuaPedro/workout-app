@@ -133,6 +133,16 @@ describe('prepareExerciseLibrary', () => {
       expect(getExercise(ctx, catalogEntry(mapping.datasetId!).id)).toBeUndefined();
     });
 
+    it('leaves soft-deleted legacy seeds and customs untouched', () => {
+      insertLegacyCustom(ctx, 'custom-deleted', 'Legs');
+      ctx.db.update(exercises).set({ deletedAt: ctx.now() }).where(eq(exercises.id, BENCH_PRESS_ID)).run();
+      ctx.db.update(exercises).set({ deletedAt: ctx.now() }).where(eq(exercises.id, 'custom-deleted')).run();
+      const before = [getExercise(ctx, BENCH_PRESS_ID), getExercise(ctx, 'custom-deleted')];
+      ctx.advance();
+      prepareExerciseLibrary(ctx);
+      expect([getExercise(ctx, BENCH_PRESS_ID), getExercise(ctx, 'custom-deleted')]).toEqual(before);
+    });
+
     it('normalizes custom muscle groups', () => {
       insertLegacyCustom(ctx, 'custom-legs', 'Legs');
       insertLegacyCustom(ctx, 'custom-neck', 'Neck');
