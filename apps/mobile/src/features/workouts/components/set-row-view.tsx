@@ -3,6 +3,7 @@ import type { PreviousSet } from '@workout/domain';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors, radii, spacing } from '../../../ui/theme';
+import { CheckPop } from '../../../ui/check-pop';
 import { formatInput, nextSetType, parseReps, parseWeight, type SetDraft } from '../set-input';
 import type { SetPatch, SetRow } from '../workout-repository';
 
@@ -64,7 +65,9 @@ export function SetRowView({ label, set, previous, onChange, onToggle, onRemove 
         onPress={() => onToggle({ weightKg: parseWeight(weight), reps: parseReps(reps) })}
         accessibilityLabel={done ? 'Mark set as not done' : 'Mark set as done'}
       >
-        <Ionicons name="checkmark" size={18} color={done ? colors.onAccent : colors.textMuted} />
+        <CheckPop active={done}>
+          <Ionicons name="checkmark" size={18} color={done ? colors.onAccent : colors.textMuted} />
+        </CheckPop>
       </Pressable>
     </View>
   );

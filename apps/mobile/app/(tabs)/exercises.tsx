@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Tabs } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import type { Equipment, MuscleGroup } from '../../src/db/schema';
 import { useQuery } from '../../src/db/use-query';
 import { EquipmentChips } from '../../src/features/exercises/components/equipment-chips';
@@ -9,6 +10,7 @@ import { ExerciseRow } from '../../src/features/exercises/components/exercise-ro
 import { MuscleGroupChips } from '../../src/features/exercises/components/muscle-group-chips';
 import { listExercises } from '../../src/features/exercises/exercise-repository';
 import { EmptyState } from '../../src/ui/empty-state';
+import { useEntrance } from '../../src/ui/motion/use-entrance';
 import { TextField } from '../../src/ui/text-field';
 import { colors, spacing } from '../../src/ui/theme';
 
@@ -29,6 +31,7 @@ function CreateExerciseButton() {
 export default function ExercisesScreen() {
   const [search, setSearch] = useState('');
   const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | undefined>();
+  const entrance = useEntrance(false);
   const [equipment, setEquipment] = useState<Equipment | undefined>();
   const items = useQuery(
     (ctx) => listExercises(ctx, { search, muscleGroup, equipment }),
@@ -47,7 +50,11 @@ export default function ExercisesScreen() {
         data={items}
         keyExtractor={(exercise) => exercise.id}
         keyboardShouldPersistTaps="handled"
-        renderItem={({ item }) => <ExerciseRow exercise={item} onPress={() => router.push(`/exercise/${item.id}`)} />}
+        renderItem={({ item, index }) => (
+          <Animated.View entering={entrance(index)}>
+            <ExerciseRow exercise={item} onPress={() => router.push(`/exercise/${item.id}`)} />
+          </Animated.View>
+        )}
         ListEmptyComponent={<EmptyState message="No exercises match." />}
       />
     </View>

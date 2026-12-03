@@ -1,4 +1,7 @@
-import { Pressable, StyleSheet, Text, type PressableProps } from 'react-native';
+import { Pressable, StyleSheet, Text, type GestureResponderEvent, type PressableProps } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import { haptics } from './haptics';
+import { SPRING } from './motion/presets';
 import { colors, fonts, radii, spacing } from './theme';
 
 type Variant = 'primary' | 'secondary' | 'danger';
@@ -8,16 +11,39 @@ interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   variant?: Variant;
 }
 
-export function Button({ label, variant = 'primary', disabled, ...rest }: ButtonProps) {
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+export function Button({ label, variant = 'primary', disabled, onPressIn, onPressOut, onPress, ...rest }: ButtonProps) {
+  const scale = useSharedValue(1);
+  const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+
+  function pressIn(event: GestureResponderEvent) {
+    scale.value = withSpring(0.96, SPRING);
+    onPressIn?.(event);
+  }
+
+  function pressOut(event: GestureResponderEvent) {
+    scale.value = withSpring(1, SPRING);
+    onPressOut?.(event);
+  }
+
+  function press(event: GestureResponderEvent) {
+    if (variant === 'primary') haptics.light();
+    onPress?.(event);
+  }
+
   return (
-    <Pressable
+    <AnimatedPressable
       accessibilityRole="button"
       disabled={disabled}
-      style={({ pressed }) => [styles.base, styles[variant], pressed && styles.pressed, disabled && styles.disabled]}
+      onPressIn={pressIn}
+      onPressOut={pressOut}
+      onPress={press}
+      style={[styles.base, styles[variant], disabled && styles.disabled, animatedStyle]}
       {...rest}
     >
       <Text style={[styles.label, variant === 'primary' && styles.onAccent]}>{label}</Text>
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 
@@ -26,7 +52,6 @@ const styles = StyleSheet.create({
   primary: { backgroundColor: colors.accent },
   secondary: { backgroundColor: 'transparent', borderColor: colors.border },
   danger: { backgroundColor: colors.danger },
-  pressed: { opacity: 0.8 },
   disabled: { opacity: 0.4 },
   label: { color: colors.text, fontFamily: fonts.display, fontSize: 16, letterSpacing: 1, textTransform: 'uppercase' },
   onAccent: { color: colors.onAccent },

@@ -30,6 +30,7 @@ import {
 } from '../../src/features/workouts/workout-repository';
 import { Button } from '../../src/ui/button';
 import { EmptyState } from '../../src/ui/empty-state';
+import { haptics } from '../../src/ui/haptics';
 import { showError } from '../../src/ui/show-error';
 
 export default function WorkoutScreen() {
@@ -62,6 +63,7 @@ export default function WorkoutScreen() {
     }
     const completed = attemptMutation((ctx) => checkSet(ctx, set.id, draft, previous));
     if (completed === false) showError(new Error('Enter reps before checking the set.'));
+    if (completed) haptics.success();
     if (completed && isActive) void restTimer.start(exercise.restSeconds ?? defaultRestSeconds);
   }
 
@@ -85,6 +87,7 @@ export default function WorkoutScreen() {
         text: 'Finish',
         onPress: () => {
           attemptMutation((ctx) => finishWorkout(ctx, workoutId));
+          haptics.success();
           void restTimer.skip();
           router.replace(`/workout/summary/${workoutId}`);
         },

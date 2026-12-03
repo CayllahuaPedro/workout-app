@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery } from '../../src/db/use-query';
 import { RoutineCard } from '../../src/features/routines/components/routine-card';
@@ -8,6 +9,8 @@ import { getActiveWorkoutId, startWorkout } from '../../src/features/workouts/wo
 import { AppText } from '../../src/ui/app-text';
 import { Button } from '../../src/ui/button';
 import { EmptyState } from '../../src/ui/empty-state';
+import { fadeOut, layoutSpring } from '../../src/ui/motion/presets';
+import { useEntrance } from '../../src/ui/motion/use-entrance';
 import { colors, spacing } from '../../src/ui/theme';
 
 const WEEKDAY = new Intl.DateTimeFormat('en-US', { weekday: 'long' });
@@ -15,6 +18,7 @@ const WEEKDAY = new Intl.DateTimeFormat('en-US', { weekday: 'long' });
 export default function TrainScreen() {
   const activeWorkoutId = useQuery(getActiveWorkoutId, []);
   const routines = useQuery(listRoutines, []);
+  const entrance = useEntrance(true);
 
   function start(routineId?: string) {
     const id = attemptMutation((ctx) => startWorkout(ctx, { routineId }));
@@ -39,14 +43,15 @@ export default function TrainScreen() {
         <Button label="New" variant="secondary" onPress={() => router.push('/routine/new')} />
       </View>
       {routines.length === 0 && <EmptyState message="No routines yet." />}
-      {routines.map((routine) => (
-        <RoutineCard
-          key={routine.id}
-          routine={routine}
-          startDisabled={Boolean(activeWorkoutId)}
-          onStart={() => start(routine.id)}
-          onEdit={() => router.push(`/routine/${routine.id}`)}
-        />
+      {routines.map((routine, index) => (
+        <Animated.View key={routine.id} entering={entrance(index)} exiting={fadeOut} layout={layoutSpring}>
+          <RoutineCard
+            routine={routine}
+            startDisabled={Boolean(activeWorkoutId)}
+            onStart={() => start(routine.id)}
+            onEdit={() => router.push(`/routine/${routine.id}`)}
+          />
+        </Animated.View>
       ))}
     </ScrollView>
   );

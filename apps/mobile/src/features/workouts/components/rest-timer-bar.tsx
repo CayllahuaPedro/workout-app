@@ -1,7 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { formatClock } from '../../../ui/format';
+import { fadeOut, springIn } from '../../../ui/motion/presets';
 import { colors, fonts, radii, spacing } from '../../../ui/theme';
 
 interface RestTimerBarProps {
@@ -14,7 +16,7 @@ export function RestTimerBar({ remainingSeconds, onAdjust, onSkip }: RestTimerBa
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.bar, { bottom: spacing.lg + insets.bottom }]}>
+    <Animated.View entering={springIn()} exiting={fadeOut} style={[styles.bar, { bottom: spacing.lg + insets.bottom }]}>
       <Ionicons name="timer-outline" size={22} color={colors.onAccent} />
       <Text style={styles.time}>{formatClock(remainingSeconds)}</Text>
       <Pressable style={styles.chip} onPress={() => onAdjust(-15)} accessibilityLabel="Subtract 15 seconds">
@@ -26,7 +28,7 @@ export function RestTimerBar({ remainingSeconds, onAdjust, onSkip }: RestTimerBa
       <Pressable style={styles.chip} onPress={onSkip} accessibilityLabel="Skip rest">
         <Text style={styles.chipText}>Skip</Text>
       </Pressable>
-    </View>
+    </Animated.View>
   );
 }
 

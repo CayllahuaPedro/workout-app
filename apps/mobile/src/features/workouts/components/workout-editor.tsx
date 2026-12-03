@@ -1,7 +1,10 @@
 import type { PreviousSet } from '@workout/domain';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { Button } from '../../../ui/button';
+import { fadeOut, layoutSpring } from '../../../ui/motion/presets';
+import { useEntrance } from '../../../ui/motion/use-entrance';
 import { spacing } from '../../../ui/theme';
 import type { SetDraft } from '../set-input';
 import type { SetPatch, SetRow, WorkoutDetail, WorkoutExerciseDetail } from '../workout-repository';
@@ -30,22 +33,28 @@ export function WorkoutEditor({
   onAddExercise,
   footer,
 }: WorkoutEditorProps) {
+  const entrance = useEntrance(true);
   return (
     <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-      {workout.exercises.map((exercise) => (
-        <WorkoutExerciseCard
-          key={exercise.id}
-          exercise={exercise}
-          previous={previousByExercise.get(exercise.exerciseId) ?? []}
-          onUpdateSet={onUpdateSet}
-          onToggleSet={(set, draft, previous) => onToggleSet(exercise, set, draft, previous)}
-          onAddSet={() => onAddSet(exercise.id)}
-          onRemoveSet={onRemoveSet}
-          onRemove={() => onRemoveExercise(exercise.id)}
-        />
+      {workout.exercises.map((exercise, index) => (
+        <Animated.View key={exercise.id} entering={entrance(index)} exiting={fadeOut} layout={layoutSpring}>
+          <WorkoutExerciseCard
+            exercise={exercise}
+            previous={previousByExercise.get(exercise.exerciseId) ?? []}
+            onUpdateSet={onUpdateSet}
+            onToggleSet={(set, draft, previous) => onToggleSet(exercise, set, draft, previous)}
+            onAddSet={() => onAddSet(exercise.id)}
+            onRemoveSet={onRemoveSet}
+            onRemove={() => onRemoveExercise(exercise.id)}
+          />
+        </Animated.View>
       ))}
-      <Button label="Add exercise" variant="secondary" onPress={onAddExercise} />
-      <View style={styles.footer}>{footer}</View>
+      <Animated.View layout={layoutSpring}>
+        <Button label="Add exercise" variant="secondary" onPress={onAddExercise} />
+      </Animated.View>
+      <Animated.View layout={layoutSpring} style={styles.footer}>
+        {footer}
+      </Animated.View>
     </ScrollView>
   );
 }
