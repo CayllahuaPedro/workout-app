@@ -55,7 +55,7 @@ export function WorkoutExerciseCard({ exercise, previous, onUpdateSet, onToggleS
 const styles = StyleSheet.create({
   card: { backgroundColor: colors.surface, borderRadius: 12, padding: spacing.md, gap: spacing.xs },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xs, marginBottom: spacing.xs },
-  title: { color: colors.primary, fontSize: 17, fontWeight: '700' },
+  title: { color: colors.accent, fontSize: 17, fontWeight: '700' },
   column: { color: colors.textMuted, fontSize: 11, fontWeight: '700', textAlign: 'center' },
   addSet: { paddingVertical: spacing.sm, alignItems: 'center', backgroundColor: colors.surfaceAlt, borderRadius: 8, marginTop: spacing.xs },
   addSetText: { color: colors.text, fontWeight: '600' },

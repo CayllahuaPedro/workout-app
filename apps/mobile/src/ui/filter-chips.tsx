@@ -43,6 +43,6 @@ export function FilterChips<T extends string>({ options, value, onChange, allowA
 const styles = StyleSheet.create({
   container: { gap: spacing.sm, paddingVertical: spacing.xs },
   chip: { paddingHorizontal: spacing.md, paddingVertical: spacing.xs + 2, borderRadius: 16, backgroundColor: colors.surfaceAlt },
-  selected: { backgroundColor: colors.primary },
+  selected: { backgroundColor: colors.accent },
   label: { color: colors.text, textTransform: 'capitalize' },
 });

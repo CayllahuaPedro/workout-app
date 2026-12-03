@@ -28,6 +28,6 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
 const styles = StyleSheet.create({
   container: { flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: 10, padding: spacing.xs, gap: spacing.xs },
   segment: { flex: 1, paddingVertical: spacing.sm, borderRadius: 8, alignItems: 'center' },
-  selected: { backgroundColor: colors.primary },
+  selected: { backgroundColor: colors.accent },
   label: { color: colors.text, fontWeight: '600' },
 });

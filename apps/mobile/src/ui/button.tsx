@@ -23,7 +23,7 @@ export function Button({ label, variant = 'primary', disabled, ...rest }: Button
 
 const styles = StyleSheet.create({
   base: { paddingVertical: spacing.md, paddingHorizontal: spacing.lg, borderRadius: 10, alignItems: 'center' },
-  primary: { backgroundColor: colors.primary },
+  primary: { backgroundColor: colors.accent },
   secondary: { backgroundColor: colors.surfaceAlt },
   danger: { backgroundColor: colors.danger },
   dimmed: { opacity: 0.6 },

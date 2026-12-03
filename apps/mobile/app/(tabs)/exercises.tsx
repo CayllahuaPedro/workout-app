@@ -21,7 +21,7 @@ function CreateExerciseButton() {
       hitSlop={spacing.sm}
       style={styles.headerButton}
     >
-      <Ionicons name="add" size={26} color={colors.primary} />
+      <Ionicons name="add" size={26} color={colors.accent} />
     </Pressable>
   );
 }

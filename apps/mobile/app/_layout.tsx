@@ -1,3 +1,4 @@
+import { BarlowCondensed_600SemiBold, BarlowCondensed_800ExtraBold, useFonts } from '@expo-google-fonts/barlow-condensed';
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -12,6 +13,7 @@ import { colors, spacing } from '../src/ui/theme';
 
 export default function RootLayout() {
   const { success, error } = useMigrations(db, migrations);
+  const [fontsLoaded, fontError] = useFonts({ BarlowCondensed_600SemiBold, BarlowCondensed_800ExtraBold });
   const [ready, setReady] = useState(false);
   const [startupError, setStartupError] = useState<Error | null>(null);
 
@@ -37,10 +39,10 @@ export default function RootLayout() {
     );
   }
 
-  if (!ready) {
+  if (!ready || !(fontsLoaded || fontError)) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator color={colors.primary} />
+        <ActivityIndicator color={colors.accent} />
       </View>
     );
   }
