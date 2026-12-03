@@ -4,6 +4,22 @@ import { integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 export const EQUIPMENT = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight', 'other'] as const;
 export type Equipment = (typeof EQUIPMENT)[number];
 
+export const MUSCLE_GROUPS = [
+  'chest',
+  'back',
+  'shoulders',
+  'biceps',
+  'triceps',
+  'forearms',
+  'quads',
+  'hamstrings',
+  'glutes',
+  'calves',
+  'core',
+  'other',
+] as const;
+export type MuscleGroup = (typeof MUSCLE_GROUPS)[number];
+
 const timestamps = {
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
