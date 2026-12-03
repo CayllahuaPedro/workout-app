@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { PreviousSet } from '@workout/domain';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, spacing } from '../../../ui/theme';
+import { colors, radii, spacing } from '../../../ui/theme';
 import { formatInput, nextSetType, parseReps, parseWeight, type SetDraft } from '../set-input';
 import type { SetPatch, SetRow } from '../workout-repository';
 
@@ -64,7 +64,7 @@ export function SetRowView({ label, set, previous, onChange, onToggle, onRemove 
         onPress={() => onToggle({ weightKg: parseWeight(weight), reps: parseReps(reps) })}
         accessibilityLabel={done ? 'Mark set as not done' : 'Mark set as done'}
       >
-        <Ionicons name="checkmark" size={18} color={colors.text} />
+        <Ionicons name="checkmark" size={18} color={done ? colors.onAccent : colors.textMuted} />
       </Pressable>
     </View>
   );
@@ -75,15 +75,15 @@ export const columnStyles = StyleSheet.create({
   set: { flex: 0.6, alignItems: 'center' },
   previous: { flex: 1.4, textAlign: 'center' },
   input: { flex: 1 },
-  check: { width: 40, height: 36, alignItems: 'center', justifyContent: 'center' },
+  check: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
 });
 
 const styles = StyleSheet.create({
-  done: { backgroundColor: 'rgba(34, 197, 94, 0.15)', borderRadius: 8 },
-  label: { color: colors.text, fontWeight: '700' },
+  done: { backgroundColor: colors.accentTint, borderRadius: radii.sm },
+  label: { color: colors.accent, fontWeight: '900', fontSize: 16, fontVariant: ['tabular-nums'] },
   special: { color: colors.warning },
   previous: { color: colors.textMuted, fontSize: 13 },
-  input: { backgroundColor: colors.surfaceAlt, color: colors.text, borderRadius: 8, paddingVertical: spacing.xs, textAlign: 'center', fontSize: 16 },
-  check: { borderRadius: 8, backgroundColor: colors.surfaceAlt },
-  checkDone: { backgroundColor: colors.success },
+  input: { backgroundColor: colors.surfaceAlt, color: colors.text, borderRadius: radii.sm, paddingVertical: spacing.sm, textAlign: 'center', fontSize: 17, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  check: { borderRadius: radii.sm, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },
+  checkDone: { backgroundColor: colors.accent, borderColor: colors.accent },
 });

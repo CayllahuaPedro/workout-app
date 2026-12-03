@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { formatClock } from '../../../ui/format';
-import { colors, spacing } from '../../../ui/theme';
+import { colors, fonts, radii, spacing } from '../../../ui/theme';
 
 interface RestTimerBarProps {
   remainingSeconds: number;
@@ -15,7 +15,7 @@ export function RestTimerBar({ remainingSeconds, onAdjust, onSkip }: RestTimerBa
 
   return (
     <View style={[styles.bar, { bottom: spacing.lg + insets.bottom }]}>
-      <Ionicons name="timer-outline" size={22} color={colors.text} />
+      <Ionicons name="timer-outline" size={22} color={colors.onAccent} />
       <Text style={styles.time}>{formatClock(remainingSeconds)}</Text>
       <Pressable style={styles.chip} onPress={() => onAdjust(-15)} accessibilityLabel="Subtract 15 seconds">
         <Text style={styles.chipText}>−15</Text>
@@ -39,10 +39,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.sm,
     backgroundColor: colors.accent,
-    borderRadius: 14,
+    borderRadius: radii.lg,
     padding: spacing.md,
   },
-  time: { flex: 1, color: colors.text, fontSize: 22, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  chip: { backgroundColor: 'rgba(0, 0, 0, 0.25)', borderRadius: 8, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
-  chipText: { color: colors.text, fontWeight: '600' },
+  time: { flex: 1, color: colors.onAccent, fontSize: 26, fontWeight: '900', fontVariant: ['tabular-nums'] },
+  chip: { backgroundColor: colors.onAccent, borderRadius: radii.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
+  chipText: { color: colors.accent, fontFamily: fonts.display, fontSize: 15, letterSpacing: 0.5, textTransform: 'uppercase' },
 });

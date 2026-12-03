@@ -1,7 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { PreviousSet } from '@workout/domain';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, spacing } from '../../../ui/theme';
+import { AppText } from '../../../ui/app-text';
+import { Card } from '../../../ui/card';
+import { colors, fonts, radii, spacing } from '../../../ui/theme';
 import { setLabels, type SetDraft } from '../set-input';
 import type { SetPatch, SetRow, WorkoutExerciseDetail } from '../workout-repository';
 import { columnStyles, SetRowView } from './set-row-view';
@@ -20,9 +22,11 @@ export function WorkoutExerciseCard({ exercise, previous, onUpdateSet, onToggleS
   const labels = setLabels(exercise.sets);
 
   return (
-    <View style={styles.card}>
+    <Card style={styles.card}>
       <View style={styles.header}>
-        <Text style={styles.title}>{exercise.exerciseName}</Text>
+        <AppText variant="title" style={styles.title} numberOfLines={1}>
+          {exercise.exerciseName}
+        </AppText>
         <Pressable accessibilityLabel={`Remove ${exercise.exerciseName}`} onPress={onRemove} hitSlop={8}>
           <Ionicons name="trash-outline" size={20} color={colors.textMuted} />
         </Pressable>
@@ -48,15 +52,15 @@ export function WorkoutExerciseCard({ exercise, previous, onUpdateSet, onToggleS
       <Pressable onPress={onAddSet} style={styles.addSet} accessibilityRole="button">
         <Text style={styles.addSetText}>+ Add set</Text>
       </Pressable>
-    </View>
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface, borderRadius: 12, padding: spacing.md, gap: spacing.xs },
+  card: { gap: spacing.xs },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xs, marginBottom: spacing.xs },
-  title: { color: colors.accent, fontSize: 17, fontWeight: '700' },
-  column: { color: colors.textMuted, fontSize: 11, fontWeight: '700', textAlign: 'center' },
-  addSet: { paddingVertical: spacing.sm, alignItems: 'center', backgroundColor: colors.surfaceAlt, borderRadius: 8, marginTop: spacing.xs },
-  addSetText: { color: colors.text, fontWeight: '600' },
+  title: { flex: 1 },
+  column: { color: colors.textMuted, fontFamily: fonts.displaySemi, fontSize: 11, letterSpacing: 1.2, textAlign: 'center' },
+  addSet: { paddingVertical: spacing.sm, alignItems: 'center', borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border, borderRadius: radii.md, marginTop: spacing.xs },
+  addSetText: { color: colors.accent, fontFamily: fonts.display, fontSize: 14, letterSpacing: 1, textTransform: 'uppercase' },
 });

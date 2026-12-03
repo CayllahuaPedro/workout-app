@@ -15,5 +15,5 @@ export function ElapsedTime({ startedAt }: { startedAt: number }) {
 }
 
 const styles = StyleSheet.create({
-  text: { color: colors.textMuted, fontSize: 16, fontVariant: ['tabular-nums'] },
+  text: { color: colors.accent, fontSize: 16, fontWeight: '800', fontVariant: ['tabular-nums'] },
 });
