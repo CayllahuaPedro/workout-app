@@ -30,7 +30,8 @@ export const exercises = sqliteTable('exercises', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),
   equipment: text('equipment', { enum: EQUIPMENT }).notNull(),
-  muscleGroup: text('muscle_group').notNull(),
+  muscleGroup: text('muscle_group', { enum: MUSCLE_GROUPS }).notNull(),
+  imageKey: text('image_key'),
   isCustom: integer('is_custom', { mode: 'boolean' }).notNull(),
   ...timestamps,
 });

@@ -6,7 +6,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import migrations from '../drizzle/migrations';
 import { appContext, db } from '../src/db/client';
 import { seedExercises } from '../src/features/exercises/exercise-repository';
-import { SEED_EXERCISES } from '../src/features/exercises/seed-exercises';
+import { EXERCISE_CATALOG } from '../src/features/exercises/catalog/exercise-catalog';
 import { setupRestTimerNotifications } from '../src/features/rest-timer/rest-timer-notifications';
 import { restTimerStore } from '../src/features/rest-timer/rest-timer-store';
 import { colors, spacing } from '../src/ui/theme';
@@ -17,7 +17,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (!success) return;
-    seedExercises(appContext, SEED_EXERCISES);
+    seedExercises(appContext, EXERCISE_CATALOG, new Set());
     restTimerStore.hydrate();
     void setupRestTimerNotifications();
     setReady(true);

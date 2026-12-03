@@ -5,6 +5,7 @@ import { attemptMutation } from '../../src/db/attempt-mutation';
 import type { Equipment } from '../../src/db/schema';
 import { EquipmentChips } from '../../src/features/exercises/components/equipment-chips';
 import { createExercise } from '../../src/features/exercises/exercise-repository';
+import { normalizeMuscleGroup } from '../../src/features/exercises/vocabulary';
 import { Button } from '../../src/ui/button';
 import { TextField } from '../../src/ui/text-field';
 import { colors, spacing } from '../../src/ui/theme';
@@ -15,7 +16,7 @@ export default function NewExerciseScreen() {
   const [equipment, setEquipment] = useState<Equipment>('barbell');
 
   function save() {
-    const created = attemptMutation((ctx) => createExercise(ctx, { name, equipment, muscleGroup }));
+    const created = attemptMutation((ctx) => createExercise(ctx, { name, equipment, muscleGroup: normalizeMuscleGroup(muscleGroup) }));
     if (created) router.back();
   }
 

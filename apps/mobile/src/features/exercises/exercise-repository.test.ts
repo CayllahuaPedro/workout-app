@@ -3,8 +3,14 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { createTestContext, type TestContext } from '../../../test/test-context';
 import { addExercise } from '../../../test/fixtures';
 import { exercises } from '../../db/schema';
+import type { CatalogExercise } from './catalog/catalog-types';
 import { createExercise, getExercise, listExercises, seedExercises } from './exercise-repository';
-import { SEED_EXERCISES } from './seed-exercises';
+
+const CATALOG: readonly CatalogExercise[] = [
+  { id: 'cat-bench', datasetId: 'Bench', slug: 'bench', name: 'Bench Press', equipment: 'barbell', muscleGroup: 'chest' },
+  { id: 'cat-row', datasetId: 'Row', slug: 'row', name: 'Cable Row', equipment: 'cable', muscleGroup: 'back' },
+  { id: 'cat-curl', datasetId: 'Curl', slug: 'curl', name: 'Dumbbell Curl', equipment: 'dumbbell', muscleGroup: 'biceps' },
+];
 
 describe('exercise repository', () => {
   let ctx: TestContext;
@@ -13,16 +19,20 @@ describe('exercise repository', () => {
     ctx = createTestContext();
   });
 
-  it('ships seed exercises with unique ids', () => {
-    expect(new Set(SEED_EXERCISES.map((exercise) => exercise.id)).size).toBe(SEED_EXERCISES.length);
+  it('seeds the catalog once with image keys', () => {
+    seedExercises(ctx, CATALOG, new Set());
+    seedExercises(ctx, CATALOG, new Set());
+    const listed = listExercises(ctx);
+    expect(listed.map((exercise) => [exercise.id, exercise.imageKey, exercise.isCustom])).toEqual([
+      ['cat-bench', 'bench', false],
+      ['cat-row', 'row', false],
+      ['cat-curl', 'curl', false],
+    ]);
   });
 
-  it('seeds the library only once', () => {
-    seedExercises(ctx, SEED_EXERCISES);
-    seedExercises(ctx, SEED_EXERCISES);
-    const listed = listExercises(ctx);
-    expect(listed).toHaveLength(SEED_EXERCISES.length);
-    expect(listed.every((exercise) => !exercise.isCustom)).toBe(true);
+  it('skips catalog entries claimed by legacy seeds', () => {
+    seedExercises(ctx, CATALOG, new Set(['Row']));
+    expect(listExercises(ctx).map((exercise) => exercise.id)).toEqual(['cat-bench', 'cat-curl']);
   });
 
   it('lists exercises alphabetically', () => {
@@ -43,19 +53,35 @@ describe('exercise repository', () => {
     expect(listExercises(ctx, { equipment: 'dumbbell' }).map((exercise) => exercise.name)).toEqual(['Dumbbell Curl']);
   });
 
+  it('filters by muscle group', () => {
+    seedExercises(ctx, CATALOG, new Set());
+    expect(listExercises(ctx, { muscleGroup: 'back' }).map((exercise) => exercise.name)).toEqual(['Cable Row']);
+  });
+
+  it('combines search, equipment and muscle group', () => {
+    seedExercises(ctx, CATALOG, new Set());
+    addExercise(ctx, 'Barbell Curl', 'barbell', 'biceps');
+    addExercise(ctx, 'Reverse Barbell Curl', 'barbell', 'forearms');
+    expect(listExercises(ctx, { search: 'curl', equipment: 'barbell', muscleGroup: 'biceps' }).map((e) => e.name)).toEqual([
+      'Barbell Curl',
+    ]);
+    expect(listExercises(ctx, { search: 'curl', equipment: 'cable', muscleGroup: 'biceps' })).toEqual([]);
+  });
+
   it('hides soft-deleted exercises', () => {
     const id = addExercise(ctx, 'Bench Press');
     ctx.db.update(exercises).set({ deletedAt: ctx.now() }).where(eq(exercises.id, id)).run();
     expect(listExercises(ctx)).toEqual([]);
   });
 
-  it('creates a custom exercise with a trimmed name and timestamps', () => {
-    const created = createExercise(ctx, { name: '  Cable Fly ', equipment: 'cable', muscleGroup: ' Chest ' });
+  it('creates custom exercises without image', () => {
+    const created = createExercise(ctx, { name: '  Cable Fly ', equipment: 'cable', muscleGroup: 'chest' });
     expect(getExercise(ctx, created.id)).toEqual({
       id: created.id,
       name: 'Cable Fly',
       equipment: 'cable',
-      muscleGroup: 'Chest',
+      muscleGroup: 'chest',
+      imageKey: null,
       isCustom: true,
       createdAt: ctx.now(),
       updatedAt: ctx.now(),
@@ -64,6 +90,6 @@ describe('exercise repository', () => {
   });
 
   it('rejects a blank name', () => {
-    expect(() => createExercise(ctx, { name: '   ', equipment: 'other', muscleGroup: '' })).toThrow('Exercise name is required');
+    expect(() => createExercise(ctx, { name: '   ', equipment: 'other', muscleGroup: 'other' })).toThrow('Exercise name is required');
   });
 });

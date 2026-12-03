@@ -1,6 +1,6 @@
 import type { SetType } from '@workout/domain';
 import type { RepoContext } from '../src/db/context';
-import type { Equipment } from '../src/db/schema';
+import type { Equipment, MuscleGroup } from '../src/db/schema';
 import { createExercise } from '../src/features/exercises/exercise-repository';
 import {
   addExerciseToWorkout,
@@ -18,8 +18,13 @@ export interface LoggedEntry {
   sets: { weightKg: number; reps: number; type?: SetType }[];
 }
 
-export function addExercise(ctx: RepoContext, name: string, equipment: Equipment = 'barbell'): string {
-  return createExercise(ctx, { name, equipment, muscleGroup: 'Test' }).id;
+export function addExercise(
+  ctx: RepoContext,
+  name: string,
+  equipment: Equipment = 'barbell',
+  muscleGroup: MuscleGroup = 'other',
+): string {
+  return createExercise(ctx, { name, equipment, muscleGroup }).id;
 }
 
 export function logWorkout(ctx: TestContext, entries: LoggedEntry[]): string {

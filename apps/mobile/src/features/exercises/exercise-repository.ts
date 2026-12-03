@@ -1,22 +1,20 @@
 import { and, asc, eq, isNull, like, type SQL } from 'drizzle-orm';
 import type { RepoContext } from '../../db/context';
-import { exercises, type Equipment } from '../../db/schema';
+import { exercises, type Equipment, type MuscleGroup } from '../../db/schema';
+import type { CatalogExercise } from './catalog/catalog-types';
 
 export type Exercise = typeof exercises.$inferSelect;
 
 export interface ExerciseFilter {
   search?: string;
   equipment?: Equipment;
+  muscleGroup?: MuscleGroup;
 }
 
 export interface NewExercise {
   name: string;
   equipment: Equipment;
-  muscleGroup: string;
-}
-
-export interface SeedExercise extends NewExercise {
-  id: string;
+  muscleGroup: MuscleGroup;
 }
 
 export function listExercises({ db }: RepoContext, filter: ExerciseFilter = {}): Exercise[] {
@@ -24,6 +22,7 @@ export function listExercises({ db }: RepoContext, filter: ExerciseFilter = {}):
   const search = filter.search?.trim();
   if (search) conditions.push(like(exercises.name, `%${search}%`));
   if (filter.equipment) conditions.push(eq(exercises.equipment, filter.equipment));
+  if (filter.muscleGroup) conditions.push(eq(exercises.muscleGroup, filter.muscleGroup));
   return db.select().from(exercises).where(and(...conditions)).orderBy(asc(exercises.name)).all();
 }
 
@@ -39,7 +38,8 @@ export function createExercise(ctx: RepoContext, input: NewExercise): Exercise {
     id: ctx.newId(),
     name,
     equipment: input.equipment,
-    muscleGroup: input.muscleGroup.trim(),
+    muscleGroup: input.muscleGroup,
+    imageKey: null,
     isCustom: true,
     createdAt: now,
     updatedAt: now,
@@ -49,11 +49,24 @@ export function createExercise(ctx: RepoContext, input: NewExercise): Exercise {
   return row;
 }
 
-export function seedExercises(ctx: RepoContext, seeds: readonly SeedExercise[]): void {
+export function seedExercises(
+  ctx: RepoContext,
+  catalog: readonly CatalogExercise[],
+  claimedDatasetIds: ReadonlySet<string>,
+): void {
   const now = ctx.now();
-  ctx.db
-    .insert(exercises)
-    .values(seeds.map((seed) => ({ ...seed, isCustom: false, createdAt: now, updatedAt: now })))
-    .onConflictDoNothing()
-    .run();
+  const rows = catalog
+    .filter((entry) => !claimedDatasetIds.has(entry.datasetId))
+    .map((entry) => ({
+      id: entry.id,
+      name: entry.name,
+      equipment: entry.equipment,
+      muscleGroup: entry.muscleGroup,
+      imageKey: entry.slug,
+      isCustom: false,
+      createdAt: now,
+      updatedAt: now,
+    }));
+  if (rows.length === 0) return;
+  ctx.db.insert(exercises).values(rows).onConflictDoNothing().run();
 }
