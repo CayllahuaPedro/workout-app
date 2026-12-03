@@ -4,6 +4,7 @@ import type { Equipment, MuscleGroup } from '../../../db/schema';
 import { Button } from '../../../ui/button';
 import { TextField } from '../../../ui/text-field';
 import { colors, spacing } from '../../../ui/theme';
+import { emptyDraft, resumeDraft, type ExerciseDraft } from '../exercise-draft';
 import { filterExercises } from '../exercise-filter';
 import type { Exercise } from '../exercise-repository';
 import { EquipmentChips } from './equipment-chips';
@@ -25,6 +26,7 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
   const [view, setView] = useState<PickerView>('list');
   const [search, setSearch] = useState('');
   const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | undefined>();
+  const [draft, setDraft] = useState<ExerciseDraft | undefined>();
   const [equipment, setEquipment] = useState<Equipment | undefined>();
   const options = useMemo(
     () => filterExercises(exercises, { search, muscleGroup, equipment, excludeIds }),
@@ -36,6 +38,12 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
     setSearch('');
     setMuscleGroup(undefined);
     setEquipment(undefined);
+    setDraft(undefined);
+  }
+
+  function openCreate() {
+    setDraft(resumeDraft(draft, search));
+    setView('create');
   }
 
   function pick(exerciseId: string) {
@@ -58,14 +66,14 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
               <Button label="Back" variant="secondary" onPress={() => setView('list')} />
             </View>
             <View style={styles.form}>
-              <ExerciseForm initialName={search.trim()} onSaved={(created) => pick(created.id)} />
+              <ExerciseForm draft={draft ?? emptyDraft(search.trim())} onDraftChange={setDraft} onSaved={(created) => pick(created.id)} />
             </View>
           </ScrollView>
         ) : (
           <>
             <View style={styles.header}>
               <TextField placeholder="Search exercises" value={search} onChangeText={setSearch} style={styles.search} />
-              <Button label="New" variant="secondary" onPress={() => setView('create')} />
+              <Button label="New" variant="secondary" onPress={openCreate} />
               <Button label="Close" variant="secondary" onPress={close} />
             </View>
             <View style={styles.filters}>
@@ -80,7 +88,7 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
               ListEmptyComponent={
                 <View style={styles.empty}>
                   <Text style={styles.emptyText}>No exercises match.</Text>
-                  <Button label="New exercise" variant="secondary" onPress={() => setView('create')} />
+                  <Button label="New exercise" variant="secondary" onPress={openCreate} />
                 </View>
               }
             />

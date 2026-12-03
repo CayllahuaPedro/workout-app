@@ -1,25 +1,23 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { attemptMutation } from '../../../db/attempt-mutation';
-import type { Equipment, MuscleGroup } from '../../../db/schema';
+import { AppText } from '../../../ui/app-text';
 import { Button } from '../../../ui/button';
 import { TextField } from '../../../ui/text-field';
-import { colors, spacing } from '../../../ui/theme';
+import { spacing } from '../../../ui/theme';
+import { canSaveDraft, type ExerciseDraft } from '../exercise-draft';
 import { createExercise, type Exercise } from '../exercise-repository';
 import { EquipmentChips } from './equipment-chips';
 import { MuscleGroupChips } from './muscle-group-chips';
 
 interface ExerciseFormProps {
-  initialName?: string;
+  draft: ExerciseDraft;
+  onDraftChange(draft: ExerciseDraft): void;
   onSaved(exercise: Exercise): void;
 }
 
-export function ExerciseForm({ initialName = '', onSaved }: ExerciseFormProps) {
-  const [name, setName] = useState(initialName);
-  const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | undefined>();
-  const [equipment, setEquipment] = useState<Equipment>('barbell');
-
+export function ExerciseForm({ draft, onDraftChange, onSaved }: ExerciseFormProps) {
   function save() {
+    const { name, muscleGroup, equipment } = draft;
     if (!muscleGroup) return;
     const created = attemptMutation((ctx) => createExercise(ctx, { name, equipment, muscleGroup }));
     if (created) onSaved(created);
@@ -27,17 +25,20 @@ export function ExerciseForm({ initialName = '', onSaved }: ExerciseFormProps) {
 
   return (
     <View style={styles.container}>
-      <TextField placeholder="Name" value={name} onChangeText={setName} autoFocus />
-      <Text style={styles.label}>Muscle group</Text>
-      <MuscleGroupChips value={muscleGroup} onChange={setMuscleGroup} allowAll={false} />
-      <Text style={styles.label}>Equipment</Text>
-      <EquipmentChips value={equipment} onChange={(value) => value && setEquipment(value)} allowAll={false} />
-      <Button label="Save" onPress={save} disabled={!name.trim() || !muscleGroup} />
+      <TextField placeholder="Name" value={draft.name} onChangeText={(name) => onDraftChange({ ...draft, name })} autoFocus />
+      <AppText variant="label">Muscle group</AppText>
+      <MuscleGroupChips value={draft.muscleGroup} onChange={(muscleGroup) => onDraftChange({ ...draft, muscleGroup })} allowAll={false} />
+      <AppText variant="label">Equipment</AppText>
+      <EquipmentChips
+        value={draft.equipment}
+        onChange={(equipment) => equipment && onDraftChange({ ...draft, equipment })}
+        allowAll={false}
+      />
+      <Button label="Save" onPress={save} disabled={!canSaveDraft(draft)} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { gap: spacing.md },
-  label: { color: colors.textMuted, fontSize: 13 },
 });
