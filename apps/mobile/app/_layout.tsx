@@ -9,7 +9,7 @@ import { appContext, db } from '../src/db/client';
 import { prepareExerciseLibrary } from '../src/features/exercises/catalog/prepare-exercise-library';
 import { setupRestTimerNotifications } from '../src/features/rest-timer/rest-timer-notifications';
 import { restTimerStore } from '../src/features/rest-timer/rest-timer-store';
-import { colors, spacing } from '../src/ui/theme';
+import { colors, fonts, spacing } from '../src/ui/theme';
 
 export default function RootLayout() {
   const { success, error } = useMigrations(db, migrations);
@@ -52,8 +52,10 @@ export default function RootLayout() {
       <StatusBar style="light" />
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: colors.surface },
+          headerStyle: { backgroundColor: colors.background },
+          headerShadowVisible: false,
           headerTintColor: colors.text,
+          headerTitleStyle: { fontFamily: fonts.display, fontSize: 22 },
           contentStyle: { backgroundColor: colors.background },
         }}
       >

@@ -1,12 +1,15 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppText } from '../../../ui/app-text';
 import { Button } from '../../../ui/button';
+import { Card } from '../../../ui/card';
 import { formatClock } from '../../../ui/format';
 import { Stepper } from '../../../ui/stepper';
 import { TextField } from '../../../ui/text-field';
 import { colors, spacing } from '../../../ui/theme';
+import { ExerciseThumbnail } from '../../exercises/components/exercise-thumbnail';
 import { ExercisePickerModal } from '../../exercises/components/exercise-picker-modal';
 import type { Exercise } from '../../exercises/exercise-repository';
 import { MAX_REST_SECONDS, MIN_REST_SECONDS } from '../../settings/settings-repository';
@@ -33,7 +36,7 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
   );
   const [pickerOpen, setPickerOpen] = useState(false);
   const insets = useSafeAreaInsets();
-  const namesById = useMemo(() => new Map(exercises.map((exercise) => [exercise.id, exercise.name])), [exercises]);
+  const exercisesById = useMemo(() => new Map(exercises.map((exercise) => [exercise.id, exercise])), [exercises]);
 
   function update(index: number, patch: Partial<RoutineExerciseInput>) {
     setItems((current) => current.map((item, i) => (i === index ? { ...item, ...patch } : item)));
@@ -53,36 +56,42 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <TextField placeholder="Routine name" value={name} onChangeText={setName} />
-        {items.map((item, index) => (
-          <View key={item.exerciseId} style={styles.card}>
-            <View style={styles.cardHeader}>
-              <Text style={styles.exerciseName}>{namesById.get(item.exerciseId) ?? 'Unknown exercise'}</Text>
-              <Pressable accessibilityLabel="Move up" onPress={() => move(index, -1)} hitSlop={8}>
-                <Ionicons name="chevron-up" size={20} color={colors.textMuted} />
-              </Pressable>
-              <Pressable accessibilityLabel="Move down" onPress={() => move(index, 1)} hitSlop={8}>
-                <Ionicons name="chevron-down" size={20} color={colors.textMuted} />
-              </Pressable>
-              <Pressable
-                accessibilityLabel="Remove exercise"
-                onPress={() => setItems((current) => current.filter((_, i) => i !== index))}
-                hitSlop={8}
-              >
-                <Ionicons name="trash-outline" size={20} color={colors.danger} />
-              </Pressable>
-            </View>
-            <Stepper label="Sets" value={item.targetSets} min={1} max={20} onChange={(targetSets) => update(index, { targetSets })} />
-            <Stepper
-              label="Rest"
-              value={item.restSeconds ?? defaultRestSeconds}
-              step={15}
-              min={MIN_REST_SECONDS}
-              max={MAX_REST_SECONDS}
-              format={formatClock}
-              onChange={(restSeconds) => update(index, { restSeconds })}
-            />
-          </View>
-        ))}
+        {items.map((item, index) => {
+          const exercise = exercisesById.get(item.exerciseId);
+          return (
+            <Card key={item.exerciseId} style={styles.card}>
+              <View style={styles.cardHeader}>
+                {exercise && <ExerciseThumbnail exercise={exercise} size={40} />}
+                <AppText style={styles.exerciseName} numberOfLines={1}>
+                  {exercise?.name ?? 'Unknown exercise'}
+                </AppText>
+                <Pressable accessibilityLabel="Move up" onPress={() => move(index, -1)} hitSlop={8}>
+                  <Ionicons name="chevron-up" size={20} color={colors.textMuted} />
+                </Pressable>
+                <Pressable accessibilityLabel="Move down" onPress={() => move(index, 1)} hitSlop={8}>
+                  <Ionicons name="chevron-down" size={20} color={colors.textMuted} />
+                </Pressable>
+                <Pressable
+                  accessibilityLabel="Remove exercise"
+                  onPress={() => setItems((current) => current.filter((_, i) => i !== index))}
+                  hitSlop={8}
+                >
+                  <Ionicons name="trash-outline" size={20} color={colors.danger} />
+                </Pressable>
+              </View>
+              <Stepper label="Sets" value={item.targetSets} min={1} max={20} onChange={(targetSets) => update(index, { targetSets })} />
+              <Stepper
+                label="Rest"
+                value={item.restSeconds ?? defaultRestSeconds}
+                step={15}
+                min={MIN_REST_SECONDS}
+                max={MAX_REST_SECONDS}
+                format={formatClock}
+                onChange={(restSeconds) => update(index, { restSeconds })}
+              />
+            </Card>
+          );
+        })}
         <Button label="Add exercise" variant="secondary" onPress={() => setPickerOpen(true)} />
         {onDelete && <Button label="Delete routine" variant="danger" onPress={onDelete} />}
       </ScrollView>
@@ -106,8 +115,8 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
 const styles = StyleSheet.create({
   container: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.md },
-  card: { backgroundColor: colors.surface, borderRadius: 12, padding: spacing.lg, gap: spacing.sm },
+  card: { gap: spacing.sm },
   cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  exerciseName: { flex: 1, color: colors.text, fontSize: 16, fontWeight: '600' },
-  footer: { padding: spacing.lg, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  exerciseName: { flex: 1, fontWeight: '700' },
+  footer: { padding: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.background },
 });

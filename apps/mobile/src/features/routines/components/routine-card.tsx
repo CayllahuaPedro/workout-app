@@ -1,6 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { AppText } from '../../../ui/app-text';
 import { Button } from '../../../ui/button';
-import { colors, spacing } from '../../../ui/theme';
+import { Card } from '../../../ui/card';
+import { spacing } from '../../../ui/theme';
 import type { RoutineSummary } from '../routine-repository';
 
 interface RoutineCardProps {
@@ -10,23 +12,28 @@ interface RoutineCardProps {
   onEdit(): void;
 }
 
+function exerciseCountLabel(count: number): string {
+  return count === 1 ? '1 exercise' : `${count} exercises`;
+}
+
 export function RoutineCard({ routine, startDisabled, onStart, onEdit }: RoutineCardProps) {
   return (
-    <View style={styles.card}>
-      <Pressable style={styles.info} onPress={onEdit} accessibilityLabel={`Edit ${routine.name}`}>
-        <Text style={styles.name}>{routine.name}</Text>
-        <Text style={styles.exercises} numberOfLines={2}>
-          {routine.exerciseNames.join(', ') || 'No exercises'}
-        </Text>
-      </Pressable>
+    <Card onPress={onEdit} accessibilityLabel={`Edit ${routine.name}`} style={styles.card}>
+      <View style={styles.info}>
+        <AppText variant="title" numberOfLines={1}>
+          {routine.name}
+        </AppText>
+        <AppText variant="label">{exerciseCountLabel(routine.exerciseNames.length)}</AppText>
+        <AppText variant="muted" numberOfLines={2}>
+          {routine.exerciseNames.join(' · ') || 'No exercises'}
+        </AppText>
+      </View>
       <Button label="Start" onPress={onStart} disabled={startDisabled} />
-    </View>
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.surface, borderRadius: 12, padding: spacing.lg },
-  info: { flex: 1 },
-  name: { color: colors.text, fontSize: 17, fontWeight: '700' },
-  exercises: { color: colors.textMuted, fontSize: 13, marginTop: spacing.xs },
+  card: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg },
+  info: { flex: 1, gap: spacing.xs },
 });
