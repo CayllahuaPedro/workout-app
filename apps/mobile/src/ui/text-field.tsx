@@ -1,5 +1,5 @@
 import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
-import { colors, spacing } from './theme';
+import { colors, radii, spacing } from './theme';
 
 export function TextField({ style, ...rest }: TextInputProps) {
   return <TextInput placeholderTextColor={colors.textMuted} style={[styles.input, style]} {...rest} />;
@@ -7,11 +7,13 @@ export function TextField({ style, ...rest }: TextInputProps) {
 
 const styles = StyleSheet.create({
   input: {
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
     color: colors.text,
-    borderRadius: 10,
+    borderRadius: radii.md,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingVertical: spacing.md,
     fontSize: 16,
   },
 });

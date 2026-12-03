@@ -10,6 +10,6 @@ export function EmptyState({ message }: { message: string }) {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: spacing.xl, alignItems: 'center' },
-  message: { color: colors.textMuted, fontSize: 15, textAlign: 'center' },
+  container: { padding: spacing.xl * 2, alignItems: 'center' },
+  message: { color: colors.textMuted, fontSize: 15, textAlign: 'center', lineHeight: 22 },
 });

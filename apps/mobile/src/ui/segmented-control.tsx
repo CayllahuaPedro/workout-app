@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, spacing } from './theme';
+import { colors, fonts, radii, spacing } from './theme';
 
 interface SegmentedControlProps<T extends string> {
   options: readonly { value: T; label: string }[];
@@ -18,7 +18,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
           onPress={() => onChange(option.value)}
           style={[styles.segment, option.value === value && styles.selected]}
         >
-          <Text style={styles.label}>{option.label}</Text>
+          <Text style={[styles.label, option.value === value && styles.selectedLabel]}>{option.label}</Text>
         </Pressable>
       ))}
     </View>
@@ -26,8 +26,9 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
 }
 
 const styles = StyleSheet.create({
-  container: { flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: 10, padding: spacing.xs, gap: spacing.xs },
-  segment: { flex: 1, paddingVertical: spacing.sm, borderRadius: 8, alignItems: 'center' },
+  container: { flexDirection: 'row', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radii.md, padding: spacing.xs, gap: spacing.xs },
+  segment: { flex: 1, paddingVertical: spacing.sm, borderRadius: radii.sm, alignItems: 'center' },
   selected: { backgroundColor: colors.accent },
-  label: { color: colors.text, fontWeight: '600' },
+  label: { color: colors.textMuted, fontFamily: fonts.displaySemi, fontSize: 14, letterSpacing: 1, textTransform: 'uppercase' },
+  selectedLabel: { color: colors.onAccent },
 });
