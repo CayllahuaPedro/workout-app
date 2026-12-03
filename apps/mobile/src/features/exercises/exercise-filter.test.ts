@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import type { Exercise } from './exercise-repository';
+import { filterExercises } from './exercise-filter';
+
+function exercise(id: string, name: string, equipment: Exercise['equipment'], muscleGroup: Exercise['muscleGroup']): Exercise {
+  return { id, name, equipment, muscleGroup, imageKey: null, isCustom: false, createdAt: 0, updatedAt: 0, deletedAt: null };
+}
+
+const LIBRARY = [
+  exercise('1', 'Barbell Curl', 'barbell', 'biceps'),
+  exercise('2', 'Dumbbell Curl', 'dumbbell', 'biceps'),
+  exercise('3', 'Reverse Barbell Curl', 'barbell', 'forearms'),
+  exercise('4', 'Bench Press', 'barbell', 'chest'),
+];
+
+describe('filterExercises', () => {
+  it('combines search, equipment and muscle group', () => {
+    expect(filterExercises(LIBRARY, { search: '  CURL ', equipment: 'barbell', muscleGroup: 'biceps' }).map((e) => e.id)).toEqual(['1']);
+  });
+
+  it('keeps input order without filters', () => {
+    expect(filterExercises(LIBRARY, {}).map((e) => e.id)).toEqual(['1', '2', '3', '4']);
+  });
+
+  it('excludes given ids', () => {
+    expect(filterExercises(LIBRARY, { muscleGroup: 'biceps', excludeIds: ['1'] }).map((e) => e.id)).toEqual(['2']);
+  });
+
+  it('returns empty when nothing matches', () => {
+    expect(filterExercises(LIBRARY, { search: 'squat', muscleGroup: 'chest' })).toEqual([]);
+  });
+});
