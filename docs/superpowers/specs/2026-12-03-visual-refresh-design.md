@@ -110,9 +110,10 @@ All tabs and stack screens (`(tabs)/index|history|exercises|settings`,
 
 ### 5.4 Picker "New exercise" back behavior
 
-In the picker's create view, hardware back and the form's back action return to
-the list view, keeping the typed search; the picker only closes from the list
-view.
+Back and hardware back already return from the create view to the list, but
+the form unmounts and loses what was typed. The picker keeps the form draft
+(name, muscle group, equipment) until it closes or the exercise is saved, so
+opening "New" again restores it.
 
 ### 5.5 Decisions settled after builder review (author's calls)
 
