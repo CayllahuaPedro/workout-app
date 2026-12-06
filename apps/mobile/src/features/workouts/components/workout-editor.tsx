@@ -1,8 +1,9 @@
 import type { PreviousSet } from '@workout/domain';
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { Button } from '../../../ui/button';
+import { KeypadScrollView } from '../../../ui/keypad/keypad-scroll-view';
 import { fadeOut, layoutSpring } from '../../../ui/motion/presets';
 import { useEntrance } from '../../../ui/motion/use-entrance';
 import { spacing } from '../../../ui/theme';
@@ -39,11 +40,12 @@ export function WorkoutEditor({
 }: WorkoutEditorProps) {
   const entrance = useEntrance(true);
   return (
-    <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+    <KeypadScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       {header}
       {workout.exercises.map((exercise, index) => (
         <Animated.View key={exercise.id} entering={entrance(index)} exiting={fadeOut} layout={layoutSpring}>
           <WorkoutExerciseCard
+            exerciseIndex={index}
             exercise={exercise}
             previous={previousByExercise.get(exercise.exerciseId) ?? []}
             onUpdateSet={onUpdateSet}
@@ -61,7 +63,7 @@ export function WorkoutEditor({
       <Animated.View layout={layoutSpring} style={styles.footer}>
         {footer}
       </Animated.View>
-    </ScrollView>
+    </KeypadScrollView>
   );
 }
 

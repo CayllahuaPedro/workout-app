@@ -1,12 +1,15 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { KeypadField } from '../../../ui/keypad/keypad-field';
 import { colors } from '../../../ui/theme';
 import { columnStyles, setCellStyles } from '../../workouts/components/set-row-view';
 import { formatInput, parseReps, parseWeight } from '../../workouts/set-input';
 import type { RoutineSetInput } from '../routine-repository';
 
 interface TemplateSetRowProps {
+  fieldKey: string;
+  order: [number, number];
   label: string;
   set: RoutineSetInput;
   canRemove: boolean;
@@ -14,37 +17,39 @@ interface TemplateSetRowProps {
   onRemove(): void;
 }
 
-export function TemplateSetRow({ label, set, canRemove, onChange, onRemove }: TemplateSetRowProps) {
+export function TemplateSetRow({ fieldKey, order, label, set, canRemove, onChange, onRemove }: TemplateSetRowProps) {
   const [weight, setWeight] = useState(formatInput(set.weightKg));
   const [reps, setReps] = useState(formatInput(set.reps));
 
   return (
     <View style={columnStyles.row}>
       <Text style={[columnStyles.set, setCellStyles.label, { textAlign: 'center' }]}>{label}</Text>
-      <TextInput
+      <KeypadField
+        fieldId={`${fieldKey}:weight`}
+        kind="weight"
+        order={[...order, 0]}
         style={[columnStyles.input, setCellStyles.input]}
         value={weight}
         onChangeText={(text) => {
           setWeight(text);
           onChange({ ...set, weightKg: parseWeight(text) });
         }}
-        keyboardType="decimal-pad"
         placeholder="—"
         placeholderTextColor={colors.textMuted}
-        selectTextOnFocus
         accessibilityLabel={`Set ${label} weight in kilograms`}
       />
-      <TextInput
+      <KeypadField
+        fieldId={`${fieldKey}:reps`}
+        kind="reps"
+        order={[...order, 1]}
         style={[columnStyles.input, setCellStyles.input]}
         value={reps}
         onChangeText={(text) => {
           setReps(text);
           onChange({ ...set, reps: parseReps(text) });
         }}
-        keyboardType="number-pad"
         placeholder="—"
         placeholderTextColor={colors.textMuted}
-        selectTextOnFocus
         accessibilityLabel={`Set ${label} reps`}
       />
       <Pressable

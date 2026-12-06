@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useEffect } from 'react';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { keypadHeight } from '../../../ui/keypad/keypad-layout';
+import { useKeypadKind } from '../../../ui/keypad/use-keypad';
 import { formatClock } from '../../../ui/format';
 import { remainingFraction, type RestTimer } from '../../rest-timer/rest-timer';
 import { fadeOut, springIn } from '../../../ui/motion/presets';
@@ -17,6 +19,8 @@ interface RestTimerBarProps {
 
 export function RestTimerBar({ timer, remainingSeconds, onAdjust, onSkip }: RestTimerBarProps) {
   const insets = useSafeAreaInsets();
+  const keypadOpen = useKeypadKind() !== null;
+  const bottom = keypadOpen ? keypadHeight(insets.bottom) + spacing.sm : spacing.lg + insets.bottom;
   const progress = useSharedValue(1);
   const fillStyle = useAnimatedStyle(() => ({ width: `${progress.value * 100}%` }));
 
@@ -27,7 +31,7 @@ export function RestTimerBar({ timer, remainingSeconds, onAdjust, onSkip }: Rest
   }, [timer, progress]);
 
   return (
-    <Animated.View entering={springIn()} exiting={fadeOut} style={[styles.bar, { bottom: spacing.lg + insets.bottom }]}>
+    <Animated.View entering={springIn()} exiting={fadeOut} style={[styles.bar, { bottom }]}>
       <Ionicons name="timer-outline" size={22} color={colors.onAccent} />
       <Text style={styles.time}>{formatClock(remainingSeconds)}</Text>
       <Pressable style={styles.chip} onPress={() => onAdjust(-15)} accessibilityLabel="Subtract 15 seconds">

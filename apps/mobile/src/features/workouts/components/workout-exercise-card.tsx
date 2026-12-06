@@ -9,6 +9,7 @@ import type { SetPatch, SetRow, WorkoutExerciseDetail } from '../workout-reposit
 import { columnStyles, SetRowView } from './set-row-view';
 
 interface WorkoutExerciseCardProps {
+  exerciseIndex: number;
   exercise: WorkoutExerciseDetail;
   previous: PreviousSet[];
   onUpdateSet(setId: string, patch: SetPatch): void;
@@ -20,6 +21,7 @@ interface WorkoutExerciseCardProps {
 }
 
 export function WorkoutExerciseCard({
+  exerciseIndex,
   exercise,
   previous,
   onUpdateSet,
@@ -51,6 +53,7 @@ export function WorkoutExerciseCard({
       {exercise.sets.map((set, index) => (
         <Animated.View key={set.id} entering={entrance(index)} exiting={fadeOut} layout={layoutSpring}>
           <SetRowView
+            order={[exerciseIndex, index]}
             label={labels[index] ?? ''}
             set={set}
             previous={previous[index]}

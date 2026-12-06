@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stack } from 'expo-router';
 import { textStyles } from '../../../ui/app-text';
@@ -7,6 +7,7 @@ import { Button } from '../../../ui/button';
 import { columnHeaderStyle, ExerciseSetsCard } from '../../../ui/exercise-sets-card';
 import { formatClock } from '../../../ui/format';
 import { haptics } from '../../../ui/haptics';
+import { KeypadScrollView } from '../../../ui/keypad/keypad-scroll-view';
 import { ReorderList } from '../../../ui/reorder-list';
 import { Stepper } from '../../../ui/stepper';
 import { colors, spacing } from '../../../ui/theme';
@@ -101,7 +102,7 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
           onReorder={reorder}
         />
       ) : (
-        <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 120 }]} keyboardShouldPersistTaps="handled">
+        <KeypadScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 120 }]} keyboardShouldPersistTaps="handled">
           <TextInput
             style={[textStyles.display, styles.name]}
             placeholder="Routine name"
@@ -142,6 +143,8 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
               {item.sets.map((set, setIndex) => (
                 <TemplateSetRow
                   key={item.setKeys[setIndex]}
+                  fieldKey={`routine-set-${item.setKeys[setIndex]}`}
+                  order={[index, setIndex]}
                   label={String(setIndex + 1)}
                   set={set}
                   canRemove={item.sets.length > 1}
@@ -155,7 +158,7 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
             <Button label="Add exercise" variant="secondary" onPress={() => setPickerOpen(true)} />
             {onDelete && <Button label="Delete routine" variant="danger" onPress={onDelete} />}
           </View>
-        </ScrollView>
+        </KeypadScrollView>
       )}
       <ExercisePickerModal
         visible={pickerOpen}

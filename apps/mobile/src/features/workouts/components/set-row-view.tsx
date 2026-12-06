@@ -1,13 +1,15 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { PreviousSet } from '@workout/domain';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing } from '../../../ui/theme';
 import { CheckPop } from '../../../ui/check-pop';
+import { KeypadField } from '../../../ui/keypad/keypad-field';
 import { formatInput, nextSetType, parseReps, parseWeight, type SetDraft } from '../set-input';
 import type { SetPatch, SetRow } from '../workout-repository';
 
 interface SetRowViewProps {
+  order: [number, number];
   label: string;
   set: SetRow;
   previous: PreviousSet | undefined;
@@ -16,7 +18,7 @@ interface SetRowViewProps {
   onRemove(): void;
 }
 
-export function SetRowView({ label, set, previous, onChange, onToggle, onRemove }: SetRowViewProps) {
+export function SetRowView({ order, label, set, previous, onChange, onToggle, onRemove }: SetRowViewProps) {
   const [weight, setWeight] = useState(formatInput(set.weightKg));
   const [reps, setReps] = useState(formatInput(set.reps));
 
@@ -38,26 +40,28 @@ export function SetRowView({ label, set, previous, onChange, onToggle, onRemove 
         <Text style={[setCellStyles.label, set.type !== 'normal' && styles.special]}>{label}</Text>
       </Pressable>
       <Text style={[columnStyles.previous, styles.previous]}>{previous ? `${previous.weightKg} × ${previous.reps}` : '—'}</Text>
-      <TextInput
+      <KeypadField
+        fieldId={`${set.id}:weight`}
+        kind="weight"
+        order={[...order, 0]}
         style={[columnStyles.input, setCellStyles.input]}
         value={weight}
         onChangeText={setWeight}
-        onEndEditing={() => onChange({ weightKg: parseWeight(weight) })}
-        keyboardType="decimal-pad"
+        onBlur={() => onChange({ weightKg: parseWeight(weight) })}
         placeholder={previous ? String(previous.weightKg) : ''}
         placeholderTextColor={colors.textMuted}
-        selectTextOnFocus
         accessibilityLabel="Weight in kilograms"
       />
-      <TextInput
+      <KeypadField
+        fieldId={`${set.id}:reps`}
+        kind="reps"
+        order={[...order, 1]}
         style={[columnStyles.input, setCellStyles.input]}
         value={reps}
         onChangeText={setReps}
-        onEndEditing={() => onChange({ reps: parseReps(reps) })}
-        keyboardType="number-pad"
+        onBlur={() => onChange({ reps: parseReps(reps) })}
         placeholder={previous ? String(previous.reps) : ''}
         placeholderTextColor={colors.textMuted}
-        selectTextOnFocus
         accessibilityLabel="Reps"
       />
       <Pressable
