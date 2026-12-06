@@ -1,8 +1,10 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Stack } from 'expo-router';
+import { textStyles } from '../../../ui/app-text';
 import { Button } from '../../../ui/button';
+import { columnHeaderStyle, ExerciseSetsCard } from '../../../ui/exercise-sets-card';
 import { formatClock } from '../../../ui/format';
 import { haptics } from '../../../ui/haptics';
 import { ReorderList } from '../../../ui/reorder-list';
@@ -11,9 +13,10 @@ import { colors, spacing } from '../../../ui/theme';
 import { ExercisePickerModal } from '../../exercises/components/exercise-picker-modal';
 import type { Exercise } from '../../exercises/exercise-repository';
 import { MAX_REST_SECONDS, MIN_REST_SECONDS } from '../../settings/settings-repository';
+import { columnStyles } from '../../workouts/components/set-row-view';
 import type { RoutineDetail, RoutineExerciseInput, RoutineSetInput } from '../routine-repository';
 import { appendTemplateSet } from '../template-sets';
-import { templateColumns, TemplateSetRow } from './template-set-row';
+import { TemplateSetRow } from './template-set-row';
 
 export interface RoutineDraft {
   name: string;
@@ -83,88 +86,77 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
     });
   }
 
+  const header = reordering ? (
+    <Button label="Done" variant="secondary" onPress={() => setReordering(false)} />
+  ) : (
+    <Button label="Save" variant="secondary" onPress={save} />
+  );
+
   return (
     <View style={styles.container}>
+      <Stack.Screen options={{ headerTitleAlign: 'center', headerRight: () => header }} />
       {reordering ? (
         <ReorderList
           items={items.map((item) => ({ id: item.exerciseId, name: namesById.get(item.exerciseId) ?? 'Unknown exercise' }))}
           onReorder={reorder}
         />
       ) : (
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 120 }]} keyboardShouldPersistTaps="handled">
           <TextInput
-            style={styles.name}
+            style={[textStyles.display, styles.name]}
             placeholder="Routine name"
             placeholderTextColor={colors.textMuted}
             value={name}
             onChangeText={setName}
             accessibilityLabel="Routine name"
           />
-          {items.map((item, index) => {
-            const rest = formatClock(item.restSeconds ?? defaultRestSeconds);
-            return (
-              <View key={item.exerciseId} style={styles.exercise}>
-                <View style={styles.exerciseHeader}>
-                  <Pressable
-                    style={styles.titleButton}
-                    onLongPress={startReorder}
-                    delayLongPress={300}
-                    accessibilityHint="Hold to reorder exercises"
-                  >
-                    <Text style={styles.exerciseName} numberOfLines={1}>
-                      {namesById.get(item.exerciseId) ?? 'Unknown exercise'}
-                    </Text>
-                  </Pressable>
-                  <Pressable
-                    accessibilityLabel="Remove exercise"
-                    onPress={() => setItems((current) => current.filter((_, i) => i !== index))}
-                    hitSlop={8}
-                  >
-                    <Ionicons name="trash-outline" size={20} color={colors.danger} />
-                  </Pressable>
+          {items.map((item, index) => (
+            <ExerciseSetsCard
+              key={item.exerciseId}
+              name={namesById.get(item.exerciseId) ?? 'Unknown exercise'}
+              onAddSet={() => addSet(index)}
+              onRemove={() => setItems((current) => current.filter((_, i) => i !== index))}
+              onStartReorder={startReorder}
+              columns={
+                <View style={columnStyles.row}>
+                  <Text style={[columnStyles.set, columnHeaderStyle]}>SET</Text>
+                  <Text style={[columnStyles.input, columnHeaderStyle]}>KG</Text>
+                  <Text style={[columnStyles.input, columnHeaderStyle]}>REPS</Text>
+                  <View style={columnStyles.check} />
                 </View>
-                <View style={templateColumns.row}>
-                  <Text style={[templateColumns.set, styles.column]}>SET</Text>
-                  <Text style={[templateColumns.input, styles.column]}>KG</Text>
-                  <Text style={[templateColumns.input, styles.column]}>REPS</Text>
-                  <View style={templateColumns.action} />
+              }
+              footer={
+                <View style={styles.rest}>
+                  <Stepper
+                    label="Rest timer"
+                    value={item.restSeconds ?? defaultRestSeconds}
+                    step={15}
+                    min={MIN_REST_SECONDS}
+                    max={MAX_REST_SECONDS}
+                    format={formatClock}
+                    onChange={(restSeconds) => update(index, (current) => ({ ...current, restSeconds }))}
+                  />
                 </View>
-                {item.sets.map((set, setIndex) => (
-                  <View key={item.setKeys[setIndex]}>
-                    <TemplateSetRow
-                      label={String(setIndex + 1)}
-                      set={set}
-                      canRemove={item.sets.length > 1}
-                      onChange={(next) => updateSet(index, setIndex, next)}
-                      onRemove={() => removeSet(index, setIndex)}
-                    />
-                    <View style={styles.rest}>
-                      <View style={styles.restLine} />
-                      <Text style={styles.restText}>{rest}</Text>
-                      <View style={styles.restLine} />
-                    </View>
-                  </View>
-                ))}
-                <Button label={`Add set (${rest})`} variant="secondary" onPress={() => addSet(index)} />
-                <Stepper
-                  label="Rest timer"
-                  value={item.restSeconds ?? defaultRestSeconds}
-                  step={15}
-                  min={MIN_REST_SECONDS}
-                  max={MAX_REST_SECONDS}
-                  format={formatClock}
-                  onChange={(restSeconds) => update(index, (current) => ({ ...current, restSeconds }))}
+              }
+            >
+              {item.sets.map((set, setIndex) => (
+                <TemplateSetRow
+                  key={item.setKeys[setIndex]}
+                  label={String(setIndex + 1)}
+                  set={set}
+                  canRemove={item.sets.length > 1}
+                  onChange={(next) => updateSet(index, setIndex, next)}
+                  onRemove={() => removeSet(index, setIndex)}
                 />
-              </View>
-            );
-          })}
-          <Button label="Add exercise" variant="secondary" onPress={() => setPickerOpen(true)} />
-          {onDelete && <Button label="Delete routine" variant="danger" onPress={onDelete} />}
+              ))}
+            </ExerciseSetsCard>
+          ))}
+          <View style={styles.actions}>
+            <Button label="Add exercise" variant="secondary" onPress={() => setPickerOpen(true)} />
+            {onDelete && <Button label="Delete routine" variant="danger" onPress={onDelete} />}
+          </View>
         </ScrollView>
       )}
-      <View style={[styles.footer, { paddingBottom: spacing.lg + insets.bottom }]}>
-        {reordering ? <Button label="Done" onPress={() => setReordering(false)} /> : <Button label="Save" onPress={save} />}
-      </View>
       <ExercisePickerModal
         visible={pickerOpen}
         exercises={exercises}
@@ -181,15 +173,8 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  content: { padding: spacing.lg, gap: spacing.xl },
-  name: { color: colors.text, fontSize: 26, fontWeight: '700', paddingVertical: spacing.xs },
-  exercise: { gap: spacing.xs },
-  exerciseHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.sm },
-  titleButton: { flex: 1 },
-  exerciseName: { color: colors.accent, fontSize: 19, fontWeight: '600' },
-  column: { color: colors.text, fontSize: 13, fontWeight: '600', letterSpacing: 1.5, textAlign: 'center' },
-  rest: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
-  restLine: { flex: 1, height: 3, borderRadius: 2, backgroundColor: colors.accentTint },
-  restText: { color: colors.accent, fontSize: 17, fontWeight: '500', fontVariant: ['tabular-nums'] },
-  footer: { padding: spacing.lg, backgroundColor: colors.background },
+  content: { padding: spacing.md, gap: spacing.md },
+  name: { paddingHorizontal: spacing.xs, paddingVertical: spacing.xs },
+  rest: { marginTop: spacing.sm, paddingHorizontal: spacing.xs },
+  actions: { gap: spacing.xs },
 });

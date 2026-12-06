@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, radii, spacing } from '../../../ui/theme';
+import { Pressable, Text, TextInput, View } from 'react-native';
+import { colors } from '../../../ui/theme';
+import { columnStyles, setCellStyles } from '../../workouts/components/set-row-view';
 import { formatInput, parseReps, parseWeight } from '../../workouts/set-input';
 import type { RoutineSetInput } from '../routine-repository';
 
@@ -16,15 +17,12 @@ interface TemplateSetRowProps {
 export function TemplateSetRow({ label, set, canRemove, onChange, onRemove }: TemplateSetRowProps) {
   const [weight, setWeight] = useState(formatInput(set.weightKg));
   const [reps, setReps] = useState(formatInput(set.reps));
-  const [focused, setFocused] = useState<'weight' | 'reps' | null>(null);
 
   return (
-    <View style={templateColumns.row}>
-      <Text style={[templateColumns.set, styles.label]}>{label}</Text>
+    <View style={columnStyles.row}>
+      <Text style={[columnStyles.set, setCellStyles.label, { textAlign: 'center' }]}>{label}</Text>
       <TextInput
-        style={[templateColumns.input, styles.input, focused === 'weight' && styles.focused]}
-        onFocus={() => setFocused('weight')}
-        onBlur={() => setFocused(null)}
+        style={[columnStyles.input, setCellStyles.input]}
         value={weight}
         onChangeText={(text) => {
           setWeight(text);
@@ -37,9 +35,7 @@ export function TemplateSetRow({ label, set, canRemove, onChange, onRemove }: Te
         accessibilityLabel={`Set ${label} weight in kilograms`}
       />
       <TextInput
-        style={[templateColumns.input, styles.input, focused === 'reps' && styles.focused]}
-        onFocus={() => setFocused('reps')}
-        onBlur={() => setFocused(null)}
+        style={[columnStyles.input, setCellStyles.input]}
         value={reps}
         onChangeText={(text) => {
           setReps(text);
@@ -52,39 +48,15 @@ export function TemplateSetRow({ label, set, canRemove, onChange, onRemove }: Te
         accessibilityLabel={`Set ${label} reps`}
       />
       <Pressable
-        style={templateColumns.action}
+        style={columnStyles.check}
         onPress={onRemove}
         disabled={!canRemove}
-        hitSlop={8}
+        hitSlop={4}
         accessibilityRole="button"
         accessibilityLabel={`Remove set ${label}`}
       >
-        <Ionicons name="remove" size={22} color={canRemove ? colors.textMuted : colors.border} />
+        <Ionicons name="remove-circle-outline" size={22} color={canRemove ? colors.textMuted : colors.surfaceAlt} />
       </Pressable>
     </View>
   );
 }
-
-export const templateColumns = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
-  set: { width: 36, textAlign: 'center' },
-  input: { flex: 1 },
-  action: { width: 36, alignItems: 'center' },
-});
-
-const styles = StyleSheet.create({
-  label: { color: colors.text, fontSize: 17, fontWeight: '600', fontVariant: ['tabular-nums'] },
-  input: {
-    backgroundColor: colors.surfaceAlt,
-    color: colors.text,
-    borderRadius: radii.md,
-    paddingVertical: spacing.sm + 2,
-    textAlign: 'center',
-    fontSize: 19,
-    fontWeight: '600',
-    fontVariant: ['tabular-nums'],
-    borderWidth: 1,
-    borderColor: 'transparent',
-  },
-  focused: { borderColor: colors.accent },
-});

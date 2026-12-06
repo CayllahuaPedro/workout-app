@@ -1,0 +1,56 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import type { ReactNode } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { AppText } from './app-text';
+import { Card } from './card';
+import { layoutSpring } from './motion/presets';
+import { colors, radii, spacing } from './theme';
+
+interface ExerciseSetsCardProps {
+  name: string;
+  columns: ReactNode;
+  children: ReactNode;
+  footer?: ReactNode;
+  onAddSet(): void;
+  onRemove(): void;
+  onStartReorder(): void;
+}
+
+export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, onRemove, onStartReorder }: ExerciseSetsCardProps) {
+  return (
+    <Card style={styles.card}>
+      <View style={styles.header}>
+        <Pressable style={styles.titleButton} onLongPress={onStartReorder} delayLongPress={300} accessibilityHint="Hold to reorder exercises">
+          <AppText variant="title" style={styles.title} numberOfLines={1}>
+            {name}
+          </AppText>
+        </Pressable>
+        <Pressable accessibilityLabel={`Remove ${name}`} onPress={onRemove} hitSlop={8}>
+          <Ionicons name="trash-outline" size={20} color={colors.textMuted} />
+        </Pressable>
+      </View>
+      {columns}
+      {children}
+      <Animated.View layout={layoutSpring}>
+        <Pressable onPress={onAddSet} style={styles.addSet} accessibilityRole="button">
+          <Text style={styles.addSetText}>+ Add set</Text>
+        </Pressable>
+      </Animated.View>
+      {footer}
+    </Card>
+  );
+}
+
+export const columnHeaderStyle = StyleSheet.create({
+  text: { color: colors.textMuted, fontWeight: '600', fontSize: 11, textAlign: 'center' },
+}).text;
+
+const styles = StyleSheet.create({
+  card: { gap: spacing.xs },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xs, marginBottom: spacing.xs },
+  titleButton: { flex: 1, marginRight: spacing.sm },
+  title: { color: colors.accent },
+  addSet: { paddingVertical: spacing.sm, alignItems: 'center', backgroundColor: colors.surfaceAlt, borderRadius: radii.md, marginTop: spacing.xs },
+  addSetText: { color: colors.text, fontWeight: '600', fontSize: 14 },
+});

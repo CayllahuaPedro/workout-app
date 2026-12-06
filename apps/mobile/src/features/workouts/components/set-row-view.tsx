@@ -35,11 +35,11 @@ export function SetRowView({ label, set, previous, onChange, onToggle, onRemove 
         onLongPress={onRemove}
         accessibilityLabel="Change set type, long press to remove"
       >
-        <Text style={[styles.label, set.type !== 'normal' && styles.special]}>{label}</Text>
+        <Text style={[setCellStyles.label, set.type !== 'normal' && styles.special]}>{label}</Text>
       </Pressable>
       <Text style={[columnStyles.previous, styles.previous]}>{previous ? `${previous.weightKg} × ${previous.reps}` : '—'}</Text>
       <TextInput
-        style={[columnStyles.input, styles.input]}
+        style={[columnStyles.input, setCellStyles.input]}
         value={weight}
         onChangeText={setWeight}
         onEndEditing={() => onChange({ weightKg: parseWeight(weight) })}
@@ -50,7 +50,7 @@ export function SetRowView({ label, set, previous, onChange, onToggle, onRemove 
         accessibilityLabel="Weight in kilograms"
       />
       <TextInput
-        style={[columnStyles.input, styles.input]}
+        style={[columnStyles.input, setCellStyles.input]}
         value={reps}
         onChangeText={setReps}
         onEndEditing={() => onChange({ reps: parseReps(reps) })}
@@ -81,12 +81,15 @@ export const columnStyles = StyleSheet.create({
   check: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
 });
 
+export const setCellStyles = StyleSheet.create({
+  label: { color: colors.accent, fontWeight: '900', fontSize: 16, fontVariant: ['tabular-nums'] },
+  input: { backgroundColor: colors.surfaceAlt, color: colors.text, borderRadius: radii.sm, paddingVertical: spacing.sm, textAlign: 'center', fontSize: 17, fontWeight: '800', fontVariant: ['tabular-nums'] },
+});
+
 const styles = StyleSheet.create({
   done: { backgroundColor: colors.accentTint, borderRadius: radii.sm },
-  label: { color: colors.accent, fontWeight: '900', fontSize: 16, fontVariant: ['tabular-nums'] },
   special: { color: colors.warning },
   previous: { color: colors.textMuted, fontSize: 13 },
-  input: { backgroundColor: colors.surfaceAlt, color: colors.text, borderRadius: radii.sm, paddingVertical: spacing.sm, textAlign: 'center', fontSize: 17, fontWeight: '800', fontVariant: ['tabular-nums'] },
   check: { borderRadius: radii.sm, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },
   checkDone: { backgroundColor: colors.accent, borderColor: colors.accent },
 });
