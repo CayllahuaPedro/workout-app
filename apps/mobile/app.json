@@ -6,6 +6,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
+    "backgroundColor": "#2a2f36",
     "android": {
       "package": "com.peter.workout",
       "permissions": [

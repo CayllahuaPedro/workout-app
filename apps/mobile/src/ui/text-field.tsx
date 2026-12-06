@@ -13,7 +13,9 @@ const styles = StyleSheet.create({
     color: colors.text,
     borderRadius: radii.md,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.md,
+    paddingVertical: spacing.sm + 2,
     fontSize: 16,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
   },
 });

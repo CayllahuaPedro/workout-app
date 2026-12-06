@@ -26,6 +26,7 @@ interface ExercisePickerModalProps {
 type PickerView = 'list' | 'create';
 
 export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, onClose }: ExercisePickerModalProps) {
+  const insets = useSafeAreaInsets();
   const [view, setView] = useState<PickerView>('list');
   const [search, setSearch] = useState('');
   const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | undefined>();
@@ -60,8 +61,14 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
   }
 
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={view === 'create' ? () => setView('list') : close}>
-      <View style={styles.container}>
+    <Modal
+      visible={visible}
+      animationType="slide"
+      onRequestClose={view === 'create' ? () => setView('list') : close}
+      statusBarTranslucent
+      navigationBarTranslucent
+    >
+      <View style={[styles.container, { paddingTop: insets.top + spacing.sm }]}>
         {view === 'create' ? (
           <ScrollView contentContainerStyle={styles.createContent} keyboardShouldPersistTaps="handled">
             <View style={styles.header}>
@@ -118,7 +125,7 @@ function ExerciseOptionList({ options, onPick, onCreate }: { options: Exercise[]
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background, paddingTop: spacing.xl },
+  container: { flex: 1, backgroundColor: colors.background },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
   search: { flex: 1 },
   title: { flex: 1, color: colors.text, fontWeight: '700', fontSize: 26 },
