@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { addExercise } from '../../../test/fixtures';
 import { createTestContext, type TestContext } from '../../../test/test-context';
 import { routineExercises, routines } from '../../db/schema';
+import { finishWorkout, startWorkout } from '../workouts/workout-repository';
 import { deleteRoutine, getRoutineDetail, listRoutines, saveRoutine } from './routine-repository';
 
 describe('routine repository', () => {
@@ -41,9 +42,24 @@ describe('routine repository', () => {
     saveRoutine(ctx, { name: 'A', notes: null, exercises: [{ exerciseId: bench, targetSets: 3, restSeconds: null }] });
     saveRoutine(ctx, { name: 'B', notes: null, exercises: [] });
     expect(listRoutines(ctx)).toEqual([
-      expect.objectContaining({ name: 'A', exerciseNames: ['Bench Press'] }),
-      expect.objectContaining({ name: 'B', exerciseNames: [] }),
+      expect.objectContaining({ name: 'A', exercises: [{ name: 'Bench Press', targetSets: 3 }] }),
+      expect.objectContaining({ name: 'B', exercises: [] }),
     ]);
+  });
+
+  it('reports when each routine was last finished', () => {
+    const done = saveRoutine(ctx, { name: 'Done', notes: null, exercises: [{ exerciseId: bench, targetSets: 1, restSeconds: null }] });
+    saveRoutine(ctx, { name: 'Never', notes: null, exercises: [] });
+    const first = startWorkout(ctx, { routineId: done });
+    finishWorkout(ctx, first);
+    ctx.advance();
+    const second = startWorkout(ctx, { routineId: done });
+    finishWorkout(ctx, second);
+    const finishedAt = ctx.now();
+    ctx.advance();
+    startWorkout(ctx, { routineId: done });
+
+    expect(listRoutines(ctx).map((routine) => routine.lastPerformedAt)).toEqual([finishedAt, null]);
   });
 
   it('replaces exercises when editing and stamps updated_at', () => {

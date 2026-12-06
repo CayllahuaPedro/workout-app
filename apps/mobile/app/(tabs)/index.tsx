@@ -1,10 +1,12 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery } from '../../src/db/use-query';
 import { RoutineCard } from '../../src/features/routines/components/routine-card';
-import { listRoutines } from '../../src/features/routines/routine-repository';
+import { listRoutines, type RoutineSummary } from '../../src/features/routines/routine-repository';
+import { ActiveWorkoutBanner } from '../../src/features/workouts/components/active-workout-banner';
 import { getActiveWorkoutId, startWorkout } from '../../src/features/workouts/workout-repository';
 import { AppText } from '../../src/ui/app-text';
 import { Button } from '../../src/ui/button';
@@ -13,52 +15,68 @@ import { fadeOut, layoutSpring } from '../../src/ui/motion/presets';
 import { useEntrance } from '../../src/ui/motion/use-entrance';
 import { colors, spacing } from '../../src/ui/theme';
 
-const WEEKDAY = new Intl.DateTimeFormat('en-US', { weekday: 'long' });
+function pairs<T>(items: T[]): T[][] {
+  const rows: T[][] = [];
+  for (let index = 0; index < items.length; index += 2) rows.push(items.slice(index, index + 2));
+  return rows;
+}
 
 export default function TrainScreen() {
   const activeWorkoutId = useQuery(getActiveWorkoutId, []);
   const routines = useQuery(listRoutines, []);
   const entrance = useEntrance(true);
 
+  function resume(id: string) {
+    router.push(`/workout/${id}`);
+  }
+
   function start(routineId?: string) {
+    if (activeWorkoutId) {
+      Alert.alert('Workout in progress', 'Finish or discard it before starting another one.', [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Resume', onPress: () => resume(activeWorkoutId) },
+      ]);
+      return;
+    }
     const id = attemptMutation((ctx) => startWorkout(ctx, { routineId }));
-    if (id) router.push(`/workout/${id}`);
+    if (id) resume(id);
+  }
+
+  function renderCard(routine: RoutineSummary) {
+    return <RoutineCard routine={routine} onStart={() => start(routine.id)} onEdit={() => router.push(`/routine/${routine.id}`)} />;
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.content}>
-      <View>
-        <AppText variant="label" style={styles.weekday}>
-          {WEEKDAY.format(new Date())}
+    <View style={styles.screen}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <AppText variant="title" style={styles.quickStart}>
+          Quick start
         </AppText>
-        <AppText variant="display">Let's train</AppText>
-      </View>
-      {activeWorkoutId ? (
-        <Button label="Resume workout" onPress={() => router.push(`/workout/${activeWorkoutId}`)} />
-      ) : (
         <Button label="Start empty workout" onPress={() => start()} />
-      )}
-      <View style={styles.header}>
-        <AppText variant="title">Routines</AppText>
-        <Button label="New" variant="secondary" onPress={() => router.push('/routine/new')} />
-      </View>
-      {routines.length === 0 && <EmptyState message="No routines yet." />}
-      {routines.map((routine, index) => (
-        <Animated.View key={routine.id} entering={entrance(index)} exiting={fadeOut} layout={layoutSpring}>
-          <RoutineCard
-            routine={routine}
-            startDisabled={Boolean(activeWorkoutId)}
-            onStart={() => start(routine.id)}
-            onEdit={() => router.push(`/routine/${routine.id}`)}
-          />
-        </Animated.View>
-      ))}
-    </ScrollView>
+        <View style={styles.routinesHeader}>
+          <AppText variant="display">Routines</AppText>
+          <Pressable onPress={() => router.push('/routine/new')} hitSlop={12} accessibilityRole="button" accessibilityLabel="New routine">
+            <Ionicons name="add" size={30} color={colors.text} />
+          </Pressable>
+        </View>
+        {routines.length === 0 && <EmptyState message="Create a routine to start it in one tap." />}
+        {pairs(routines).map((row, index) => (
+          <Animated.View key={row[0]!.id} entering={entrance(index)} exiting={fadeOut} layout={layoutSpring} style={styles.row}>
+            {renderCard(row[0]!)}
+            {row[1] ? renderCard(row[1]) : <View style={styles.spacer} />}
+          </Animated.View>
+        ))}
+      </ScrollView>
+      {activeWorkoutId && <ActiveWorkoutBanner workoutId={activeWorkoutId} />}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.md },
-  weekday: { color: colors.accent },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: spacing.lg },
+  quickStart: { fontSize: 22, lineHeight: 28 },
+  routinesHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: spacing.lg },
+  row: { flexDirection: 'row', gap: spacing.md },
+  spacer: { flex: 1 },
 });

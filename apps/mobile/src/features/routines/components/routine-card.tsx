@@ -1,39 +1,49 @@
-import { StyleSheet, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../../../ui/app-text';
-import { Button } from '../../../ui/button';
-import { Card } from '../../../ui/card';
-import { spacing } from '../../../ui/theme';
+import { formatShortDate } from '../../../ui/format';
+import { colors, radii, spacing } from '../../../ui/theme';
 import type { RoutineSummary } from '../routine-repository';
+import { routineSummaryLine } from '../routine-summary-line';
 
 interface RoutineCardProps {
   routine: RoutineSummary;
-  startDisabled: boolean;
   onStart(): void;
   onEdit(): void;
 }
 
-function exerciseCountLabel(count: number): string {
-  return count === 1 ? '1 exercise' : `${count} exercises`;
-}
-
-export function RoutineCard({ routine, startDisabled, onStart, onEdit }: RoutineCardProps) {
+export function RoutineCard({ routine, onStart, onEdit }: RoutineCardProps) {
   return (
-    <Card onPress={onEdit} accessibilityLabel={`Edit ${routine.name}`} style={styles.card}>
-      <View style={styles.info}>
-        <AppText variant="title" numberOfLines={1}>
+    <Pressable
+      onPress={onStart}
+      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+      accessibilityRole="button"
+      accessibilityLabel={`Start ${routine.name}`}
+    >
+      <View style={styles.header}>
+        <AppText variant="title" style={styles.name} numberOfLines={2}>
           {routine.name}
         </AppText>
-        <AppText variant="label">{exerciseCountLabel(routine.exerciseNames.length)}</AppText>
-        <AppText variant="muted" numberOfLines={2}>
-          {routine.exerciseNames.join(' · ') || 'No exercises'}
-        </AppText>
+        <Pressable onPress={onEdit} hitSlop={12} accessibilityRole="button" accessibilityLabel={`Edit ${routine.name}`}>
+          <Ionicons name="ellipsis-horizontal" size={20} color={colors.accent} />
+        </Pressable>
       </View>
-      <Button label="Start" onPress={onStart} disabled={startDisabled} />
-    </Card>
+      <AppText variant="muted" style={styles.summary} numberOfLines={3}>
+        {routineSummaryLine(routine.exercises)}
+      </AppText>
+      <View style={styles.footer}>
+        <Ionicons name="time" size={16} color={colors.textMuted} />
+        <AppText variant="muted">{routine.lastPerformedAt === null ? 'Not done yet' : formatShortDate(routine.lastPerformedAt)}</AppText>
+      </View>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg },
-  info: { flex: 1, gap: spacing.xs },
+  card: { flex: 1, borderWidth: 1, borderColor: colors.border, borderRadius: radii.lg, padding: spacing.lg, gap: spacing.md },
+  pressed: { backgroundColor: colors.surface },
+  header: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  name: { flex: 1, fontSize: 18, lineHeight: 23 },
+  summary: { fontSize: 15, lineHeight: 20, flexGrow: 1 },
+  footer: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 });

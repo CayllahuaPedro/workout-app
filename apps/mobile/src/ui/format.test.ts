@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatClock, formatDuration, formatKg } from './format';
+import { formatClock, formatDuration, formatKg, formatShortDate } from './format';
 
 describe('format', () => {
   it('formats kilograms without needless decimals', () => {
@@ -11,6 +11,10 @@ describe('format', () => {
   it('formats durations in hours and minutes', () => {
     expect(formatDuration(45 * 60_000)).toBe('45m');
     expect(formatDuration(75 * 60_000)).toBe('1h 15m');
+  });
+
+  it('formats a short calendar date', () => {
+    expect(formatShortDate(new Date(2026, 1, 9, 18, 30).getTime())).toBe('9 Feb 2026');
   });
 
   it('formats a countdown clock', () => {

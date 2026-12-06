@@ -1,6 +1,6 @@
-import { and, asc, eq, isNull, max } from 'drizzle-orm';
+import { and, asc, eq, isNotNull, isNull, max } from 'drizzle-orm';
 import type { Db, RepoContext } from '../../db/context';
-import { exercises, routineExercises, routines } from '../../db/schema';
+import { exercises, routineExercises, routines, workouts } from '../../db/schema';
 
 export interface RoutineExerciseInput {
   exerciseId: string;
@@ -18,7 +18,8 @@ export interface SaveRoutineInput {
 export interface RoutineSummary {
   id: string;
   name: string;
-  exerciseNames: string[];
+  exercises: { name: string; targetSets: number }[];
+  lastPerformedAt: number | null;
 }
 
 export interface RoutineExerciseDetail {
@@ -93,8 +94,17 @@ export function saveRoutine(ctx: RepoContext, input: SaveRoutineInput): string {
 }
 
 export function listRoutines({ db }: RepoContext): RoutineSummary[] {
+  const lastPerformed = new Map(
+    db
+      .select({ routineId: workouts.routineId, finishedAt: max(workouts.finishedAt) })
+      .from(workouts)
+      .where(and(isNotNull(workouts.routineId), isNull(workouts.deletedAt)))
+      .groupBy(workouts.routineId)
+      .all()
+      .map((row) => [row.routineId, row.finishedAt]),
+  );
   const rows = db
-    .select({ id: routines.id, name: routines.name, exerciseName: exercises.name })
+    .select({ id: routines.id, name: routines.name, exerciseName: exercises.name, targetSets: routineExercises.targetSets })
     .from(routines)
     .leftJoin(routineExercises, and(eq(routineExercises.routineId, routines.id), isNull(routineExercises.deletedAt)))
     .leftJoin(exercises, eq(exercises.id, routineExercises.exerciseId))
@@ -104,8 +114,8 @@ export function listRoutines({ db }: RepoContext): RoutineSummary[] {
 
   const byId = new Map<string, RoutineSummary>();
   for (const row of rows) {
-    const summary = byId.get(row.id) ?? { id: row.id, name: row.name, exerciseNames: [] };
-    if (row.exerciseName) summary.exerciseNames.push(row.exerciseName);
+    const summary = byId.get(row.id) ?? { id: row.id, name: row.name, exercises: [], lastPerformedAt: lastPerformed.get(row.id) ?? null };
+    if (row.exerciseName && row.targetSets !== null) summary.exercises.push({ name: row.exerciseName, targetSets: row.targetSets });
     byId.set(row.id, summary);
   }
   return [...byId.values()];
