@@ -5,7 +5,7 @@ import type { Equipment, MuscleGroup } from '../../../db/schema';
 import { Button } from '../../../ui/button';
 import { useEntrance } from '../../../ui/motion/use-entrance';
 import { TextField } from '../../../ui/text-field';
-import { colors, fonts, radii, spacing } from '../../../ui/theme';
+import { colors, radii, spacing } from '../../../ui/theme';
 import { emptyDraft, resumeDraft, type ExerciseDraft } from '../exercise-draft';
 import { filterExercises } from '../exercise-filter';
 import type { Exercise } from '../exercise-repository';
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background, paddingTop: spacing.xl },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
   search: { flex: 1 },
-  title: { flex: 1, color: colors.text, fontFamily: fonts.display, fontSize: 26, textTransform: 'uppercase' },
+  title: { flex: 1, color: colors.text, fontWeight: '700', fontSize: 26 },
   filters: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
   createContent: { paddingBottom: spacing.xl, gap: spacing.md },
   empty: { padding: spacing.xl, gap: spacing.md, alignItems: 'center' },

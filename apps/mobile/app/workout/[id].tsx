@@ -28,6 +28,7 @@ import {
   type SetRow,
   type WorkoutExerciseDetail,
 } from '../../src/features/workouts/workout-repository';
+import { AppText } from '../../src/ui/app-text';
 import { Button } from '../../src/ui/button';
 import { EmptyState } from '../../src/ui/empty-state';
 import { haptics } from '../../src/ui/haptics';
@@ -113,7 +114,12 @@ export default function WorkoutScreen() {
   return (
     <KeyboardAvoidingView style={styles.container} behavior="padding">
       <Stack.Screen
-        options={{ title: workout.name, headerRight: isActive ? () => <ElapsedTime startedAt={workout.startedAt} /> : undefined }}
+        options={{
+          title: isActive ? '' : workout.name,
+          headerTitleAlign: 'center',
+          headerTitle: isActive ? () => <ElapsedTime startedAt={workout.startedAt} /> : undefined,
+          headerRight: isActive ? () => <Button label="Finish" variant="secondary" onPress={finish} /> : undefined,
+        }}
       />
       <WorkoutEditor
         workout={workout}
@@ -124,12 +130,10 @@ export default function WorkoutScreen() {
         onRemoveSet={(setId) => attemptMutation((ctx) => removeSet(ctx, setId))}
         onRemoveExercise={removeExercise}
         onAddExercise={() => setPickerOpen(true)}
+        header={isActive ? <AppText variant="display">{workout.name}</AppText> : undefined}
         footer={
           isActive ? (
-            <>
-              <Button label="Discard" variant="danger" onPress={() => remove('Discard workout?')} />
-              <Button label="Finish" onPress={finish} />
-            </>
+            <Button label="Discard workout" variant="danger" onPress={() => remove('Discard workout?')} />
           ) : (
             <Button label="Delete workout" variant="danger" onPress={() => remove('Delete workout?')} />
           )

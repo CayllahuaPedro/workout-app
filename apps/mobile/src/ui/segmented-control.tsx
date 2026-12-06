@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, radii, spacing } from './theme';
+import { colors, radii, spacing } from './theme';
 
 interface SegmentedControlProps<T extends string> {
   options: readonly { value: T; label: string }[];
@@ -29,6 +29,6 @@ const styles = StyleSheet.create({
   container: { flexDirection: 'row', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radii.md, padding: spacing.xs, gap: spacing.xs },
   segment: { flex: 1, paddingVertical: spacing.sm, borderRadius: radii.sm, alignItems: 'center' },
   selected: { backgroundColor: colors.accent },
-  label: { color: colors.textMuted, fontFamily: fonts.displaySemi, fontSize: 14, letterSpacing: 1, textTransform: 'uppercase' },
+  label: { color: colors.textMuted, fontWeight: '600', fontSize: 14 },
   selectedLabel: { color: colors.onAccent },
 });

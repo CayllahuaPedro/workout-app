@@ -5,7 +5,7 @@ import type { ProgressionPoint } from '@workout/domain';
 import { scaleUtc } from 'd3-scale';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, radii, spacing } from '../../../ui/theme';
+import { colors, radii, spacing } from '../../../ui/theme';
 
 interface ProgressionChartProps {
   title: string;
@@ -39,7 +39,7 @@ export function ProgressionChart({ title, unit, points }: ProgressionChartProps)
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radii.lg, padding: spacing.md, gap: spacing.sm },
-  title: { color: colors.text, fontFamily: fonts.display, fontSize: 18, textTransform: 'uppercase' },
+  card: { backgroundColor: colors.surface, borderRadius: radii.lg, padding: spacing.md, gap: spacing.sm },
+  title: { color: colors.text, fontWeight: '700', fontSize: 18 },
   empty: { color: colors.textMuted, paddingVertical: spacing.lg, textAlign: 'center' },
 });

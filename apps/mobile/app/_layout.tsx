@@ -1,4 +1,3 @@
-import { BarlowCondensed_600SemiBold, BarlowCondensed_800ExtraBold, useFonts } from '@expo-google-fonts/barlow-condensed';
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -9,11 +8,10 @@ import { appContext, db } from '../src/db/client';
 import { prepareExerciseLibrary } from '../src/features/exercises/catalog/prepare-exercise-library';
 import { setupRestTimerNotifications } from '../src/features/rest-timer/rest-timer-notifications';
 import { restTimerStore } from '../src/features/rest-timer/rest-timer-store';
-import { colors, fonts, spacing } from '../src/ui/theme';
+import { colors, spacing } from '../src/ui/theme';
 
 export default function RootLayout() {
   const { success, error } = useMigrations(db, migrations);
-  const [fontsLoaded, fontError] = useFonts({ BarlowCondensed_600SemiBold, BarlowCondensed_800ExtraBold });
   const [ready, setReady] = useState(false);
   const [startupError, setStartupError] = useState<Error | null>(null);
 
@@ -39,7 +37,7 @@ export default function RootLayout() {
     );
   }
 
-  if (!ready || !(fontsLoaded || fontError)) {
+  if (!ready) {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={colors.accent} />
@@ -52,10 +50,10 @@ export default function RootLayout() {
       <StatusBar style="light" />
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: colors.background },
+          headerStyle: { backgroundColor: colors.bar },
           headerShadowVisible: false,
           headerTintColor: colors.text,
-          headerTitleStyle: { fontFamily: fonts.display, fontSize: 22 },
+          headerTitleStyle: { fontWeight: '700', fontSize: 18 },
           contentStyle: { backgroundColor: colors.background },
         }}
       >

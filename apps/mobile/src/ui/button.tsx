@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, type GestureResponderEvent, type Pressable
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { haptics } from './haptics';
 import { SPRING } from './motion/presets';
-import { colors, fonts, radii, spacing } from './theme';
+import { colors, radii, spacing } from './theme';
 
 type Variant = 'primary' | 'secondary' | 'danger';
 
@@ -42,18 +42,19 @@ export function Button({ label, variant = 'primary', disabled, onPressIn, onPres
       style={[styles.base, styles[variant], disabled && styles.disabled, animatedStyle]}
       {...rest}
     >
-      <Text style={[styles.label, variant === 'primary' && styles.onAccent, variant === 'danger' && styles.onDanger]}>{label}</Text>
+      <Text style={[styles.label, variant === 'primary' ? styles.onAccent : [styles.textLabel, variant === 'danger' && styles.dangerLabel]]}>{label}</Text>
     </AnimatedPressable>
   );
 }
 
 const styles = StyleSheet.create({
-  base: { paddingVertical: spacing.md, paddingHorizontal: spacing.lg, borderRadius: radii.md, alignItems: 'center', borderWidth: 1, borderColor: 'transparent' },
+  base: { paddingVertical: spacing.md, paddingHorizontal: spacing.lg, borderRadius: radii.md, alignItems: 'center' },
   primary: { backgroundColor: colors.accent },
-  secondary: { backgroundColor: 'transparent', borderColor: colors.border },
-  danger: { backgroundColor: colors.danger },
-  onDanger: { color: colors.onAccent },
+  secondary: { paddingVertical: spacing.sm },
+  danger: { paddingVertical: spacing.sm },
   disabled: { opacity: 0.4 },
-  label: { color: colors.text, fontFamily: fonts.display, fontSize: 16, letterSpacing: 1, textTransform: 'uppercase' },
+  label: { fontWeight: '700', fontSize: 16 },
   onAccent: { color: colors.onAccent },
+  textLabel: { color: colors.accent, fontSize: 15, fontWeight: '600', letterSpacing: 1.2, textTransform: 'uppercase' },
+  dangerLabel: { color: colors.danger },
 });

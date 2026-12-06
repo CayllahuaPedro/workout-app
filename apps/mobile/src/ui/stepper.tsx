@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, radii, spacing } from './theme';
+import { colors, radii, spacing } from './theme';
 
 interface StepperProps {
   label: string;
@@ -28,7 +28,7 @@ export function Stepper({ label, value, step = 1, min, max, format = String, onC
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  label: { flex: 1, color: colors.textMuted, fontFamily: fonts.displaySemi, fontSize: 13, letterSpacing: 1.5, textTransform: 'uppercase' },
+  label: { flex: 1, color: colors.textMuted, fontWeight: '600', fontSize: 13 },
   button: { width: 40, height: 40, borderRadius: radii.md, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   buttonText: { color: colors.accent, fontSize: 22, fontWeight: '700' },
   value: { minWidth: 56, textAlign: 'center', color: colors.text, fontSize: 18, fontWeight: '800', fontVariant: ['tabular-nums'] },

@@ -26,6 +26,6 @@ export function Card({ children, style, onPress, onLongPress, accessibilityLabel
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radii.lg, padding: spacing.md },
-  pressed: { borderColor: colors.textMuted },
+  card: { backgroundColor: colors.surface, borderRadius: radii.lg, padding: spacing.md },
+  pressed: { backgroundColor: colors.surfaceAlt },
 });

@@ -1,5 +1,5 @@
 import { StyleSheet, Text, type TextProps } from 'react-native';
-import { colors, fonts } from './theme';
+import { colors } from './theme';
 
 export type TextVariant = 'display' | 'title' | 'label' | 'body' | 'muted' | 'number';
 
@@ -12,9 +12,9 @@ export function AppText({ variant = 'body', style, ...rest }: AppTextProps) {
 }
 
 export const textStyles = StyleSheet.create({
-  display: { fontFamily: fonts.display, fontSize: 34, lineHeight: 36, color: colors.text, textTransform: 'uppercase', letterSpacing: -0.5 },
-  title: { fontFamily: fonts.display, fontSize: 20, lineHeight: 24, color: colors.text, textTransform: 'uppercase' },
-  label: { fontFamily: fonts.displaySemi, fontSize: 12, color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 1.5 },
+  display: { fontWeight: '700', fontSize: 26, lineHeight: 32, color: colors.text },
+  title: { fontWeight: '700', fontSize: 17, lineHeight: 22, color: colors.text },
+  label: { fontWeight: '500', fontSize: 13, color: colors.textMuted },
   body: { fontSize: 15, color: colors.text },
   muted: { fontSize: 13, color: colors.textMuted },
   number: { fontSize: 16, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },

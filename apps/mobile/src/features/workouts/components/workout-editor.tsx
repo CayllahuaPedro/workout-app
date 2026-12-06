@@ -19,6 +19,7 @@ interface WorkoutEditorProps {
   onRemoveSet(setId: string): void;
   onRemoveExercise(workoutExerciseId: string): void;
   onAddExercise(): void;
+  header?: ReactNode;
   footer: ReactNode;
 }
 
@@ -31,11 +32,13 @@ export function WorkoutEditor({
   onRemoveSet,
   onRemoveExercise,
   onAddExercise,
+  header,
   footer,
 }: WorkoutEditorProps) {
   const entrance = useEntrance(true);
   return (
     <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      {header}
       {workout.exercises.map((exercise, index) => (
         <Animated.View key={exercise.id} entering={entrance(index)} exiting={fadeOut} layout={layoutSpring}>
           <WorkoutExerciseCard
@@ -61,5 +64,5 @@ export function WorkoutEditor({
 
 const styles = StyleSheet.create({
   content: { padding: spacing.md, gap: spacing.md, paddingBottom: 120 },
-  footer: { flexDirection: 'row', gap: spacing.md },
+  footer: { gap: spacing.xs },
 });

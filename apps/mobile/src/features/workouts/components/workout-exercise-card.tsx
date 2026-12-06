@@ -6,7 +6,7 @@ import { AppText } from '../../../ui/app-text';
 import { Card } from '../../../ui/card';
 import { fadeOut, layoutSpring } from '../../../ui/motion/presets';
 import { useEntrance } from '../../../ui/motion/use-entrance';
-import { colors, fonts, radii, spacing } from '../../../ui/theme';
+import { colors, radii, spacing } from '../../../ui/theme';
 import { setLabels, type SetDraft } from '../set-input';
 import type { SetPatch, SetRow, WorkoutExerciseDetail } from '../workout-repository';
 import { columnStyles, SetRowView } from './set-row-view';
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   card: { gap: spacing.xs },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xs, marginBottom: spacing.xs },
   title: { flex: 1 },
-  column: { color: colors.textMuted, fontFamily: fonts.displaySemi, fontSize: 11, letterSpacing: 1.2, textAlign: 'center' },
-  addSet: { paddingVertical: spacing.sm, alignItems: 'center', borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border, borderRadius: radii.md, marginTop: spacing.xs },
-  addSetText: { color: colors.accent, fontFamily: fonts.display, fontSize: 14, letterSpacing: 1, textTransform: 'uppercase' },
+  column: { color: colors.textMuted, fontWeight: '600', fontSize: 11, textAlign: 'center' },
+  addSet: { paddingVertical: spacing.sm, alignItems: 'center', backgroundColor: colors.surfaceAlt, borderRadius: radii.md, marginTop: spacing.xs },
+  addSetText: { color: colors.text, fontWeight: '600', fontSize: 14 },
 });

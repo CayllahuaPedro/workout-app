@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import type { ColorValue } from 'react-native';
-import { colors, fonts } from '../../src/ui/theme';
+import { colors } from '../../src/ui/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -14,12 +14,12 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: colors.background },
+        headerStyle: { backgroundColor: colors.bar },
         headerShadowVisible: false,
         headerTintColor: colors.text,
-        headerTitleStyle: { fontFamily: fonts.display, fontSize: 22 },
-        tabBarStyle: { backgroundColor: colors.background, borderTopColor: colors.border, height: 64, paddingTop: 6 },
-        tabBarLabelStyle: { fontFamily: fonts.displaySemi, fontSize: 11, letterSpacing: 1, textTransform: 'uppercase' },
+        headerTitleStyle: { fontWeight: '700', fontSize: 18 },
+        tabBarStyle: { backgroundColor: colors.bar, borderTopWidth: 0, height: 64, paddingTop: 6 },
+        tabBarLabelStyle: { fontWeight: '600', fontSize: 12 },
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textMuted,
         sceneStyle: { backgroundColor: colors.background },

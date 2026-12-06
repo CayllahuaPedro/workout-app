@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { formatClock } from '../../../ui/format';
 import { remainingFraction, type RestTimer } from '../../rest-timer/rest-timer';
 import { fadeOut, springIn } from '../../../ui/motion/presets';
-import { colors, fonts, radii, spacing } from '../../../ui/theme';
+import { colors, radii, spacing } from '../../../ui/theme';
 
 interface RestTimerBarProps {
   timer: RestTimer;
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   },
   time: { flex: 1, color: colors.onAccent, fontSize: 26, fontWeight: '900', fontVariant: ['tabular-nums'] },
   chip: { backgroundColor: colors.onAccent, borderRadius: radii.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
-  chipText: { color: colors.accent, fontFamily: fonts.display, fontSize: 15, letterSpacing: 0.5, textTransform: 'uppercase' },
+  chipText: { color: colors.accent, fontWeight: '700', fontSize: 15 },
   track: { position: 'absolute', left: spacing.md, right: spacing.md, bottom: 5, height: 3, borderRadius: 2, backgroundColor: 'rgba(10, 10, 10, 0.2)', overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: colors.onAccent },
 });
