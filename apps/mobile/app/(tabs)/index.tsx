@@ -90,14 +90,24 @@ export default function TrainScreen() {
         <Button label={t('train.startEmpty')} onPress={() => start()} />
         <View style={styles.routinesHeader}>
           <AppText variant="display">{t('train.routines')}</AppText>
-          <Pressable
-            onPress={() => router.push('/routine/new')}
-            hitSlop={12}
-            accessibilityRole="button"
-            accessibilityLabel={t('train.newRoutine')}
-          >
-            <Ionicons name="add" size={30} color={colors.text} />
-          </Pressable>
+          <View style={styles.headerActions}>
+            <Pressable
+              onPress={() => router.push('/routine/import')}
+              hitSlop={12}
+              accessibilityRole="button"
+              accessibilityLabel={t('routines.importTitle')}
+            >
+              <Ionicons name="clipboard-outline" size={24} color={colors.text} />
+            </Pressable>
+            <Pressable
+              onPress={() => router.push('/routine/new')}
+              hitSlop={12}
+              accessibilityRole="button"
+              accessibilityLabel={t('train.newRoutine')}
+            >
+              <Ionicons name="add" size={30} color={colors.text} />
+            </Pressable>
+          </View>
         </View>
         {routines.length === 0 && <EmptyState message={t('train.noRoutines')} />}
         {pairs(routines).map((row, index) => (
@@ -119,5 +129,6 @@ const styles = StyleSheet.create({
   quickStart: { fontSize: 22, lineHeight: 28 },
   routinesHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: spacing.lg },
   row: { flexDirection: 'row', gap: spacing.md },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.xl },
   spacer: { flex: 1 },
 });
