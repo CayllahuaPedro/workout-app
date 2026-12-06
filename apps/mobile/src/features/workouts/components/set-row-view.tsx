@@ -7,6 +7,7 @@ import { CheckPop } from '../../../ui/check-pop';
 import { KeypadField } from '../../../ui/keypad/keypad-field';
 import { formatInput, nextSetType, parseReps, parseWeight, type SetDraft } from '../set-input';
 import type { SetPatch, SetRow } from '../workout-repository';
+import { useT } from '../../../i18n/use-language';
 
 interface SetRowViewProps {
   order: [number, number];
@@ -21,6 +22,7 @@ interface SetRowViewProps {
 export function SetRowView({ order, label, set, previous, onChange, onToggle, onRemove }: SetRowViewProps) {
   const [weight, setWeight] = useState(formatInput(set.weightKg));
   const [reps, setReps] = useState(formatInput(set.reps));
+  const t = useT();
 
   useEffect(() => {
     setWeight(formatInput(set.weightKg));
@@ -35,7 +37,7 @@ export function SetRowView({ order, label, set, previous, onChange, onToggle, on
         style={columnStyles.set}
         onPress={() => onChange({ type: nextSetType(set.type) })}
         onLongPress={onRemove}
-        accessibilityLabel="Change set type, long press to remove"
+        accessibilityLabel={t('workout.changeSetType')}
       >
         <Text style={[setCellStyles.label, set.type !== 'normal' && styles.special]}>{label}</Text>
       </Pressable>
@@ -50,7 +52,7 @@ export function SetRowView({ order, label, set, previous, onChange, onToggle, on
         onBlur={() => onChange({ weightKg: parseWeight(weight) })}
         placeholder={previous ? String(previous.weightKg) : ''}
         placeholderTextColor={colors.textMuted}
-        accessibilityLabel="Weight in kilograms"
+        accessibilityLabel={t('workout.weightKg')}
       />
       <KeypadField
         fieldId={`${set.id}:reps`}
@@ -62,12 +64,12 @@ export function SetRowView({ order, label, set, previous, onChange, onToggle, on
         onBlur={() => onChange({ reps: parseReps(reps) })}
         placeholder={previous ? String(previous.reps) : ''}
         placeholderTextColor={colors.textMuted}
-        accessibilityLabel="Reps"
+        accessibilityLabel={t('workout.reps')}
       />
       <Pressable
         style={[columnStyles.check, styles.check, done && styles.checkDone]}
         onPress={() => onToggle({ weightKg: parseWeight(weight), reps: parseReps(reps) })}
-        accessibilityLabel={done ? 'Mark set as not done' : 'Mark set as done'}
+        accessibilityLabel={done ? t('workout.markNotDone') : t('workout.markDone')}
       >
         <CheckPop active={done}>
           <Ionicons name="checkmark" size={18} color={done ? colors.onAccent : colors.textMuted} />

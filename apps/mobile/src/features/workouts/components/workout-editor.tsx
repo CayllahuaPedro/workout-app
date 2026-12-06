@@ -10,6 +10,7 @@ import { spacing } from '../../../ui/theme';
 import type { SetDraft } from '../set-input';
 import type { SetPatch, SetRow, WorkoutDetail, WorkoutExerciseDetail } from '../workout-repository';
 import { WorkoutExerciseCard } from './workout-exercise-card';
+import { useT } from '../../../i18n/use-language';
 
 interface WorkoutEditorProps {
   workout: WorkoutDetail;
@@ -39,6 +40,7 @@ export function WorkoutEditor({
   footer,
 }: WorkoutEditorProps) {
   const entrance = useEntrance(true);
+  const t = useT();
   return (
     <KeypadScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       {header}
@@ -58,7 +60,7 @@ export function WorkoutEditor({
         </Animated.View>
       ))}
       <Animated.View layout={layoutSpring}>
-        <Button label="Add exercise" variant="secondary" onPress={onAddExercise} />
+        <Button label={t('workout.addExercise')} variant="secondary" onPress={onAddExercise} />
       </Animated.View>
       <Animated.View layout={layoutSpring} style={styles.footer}>
         {footer}

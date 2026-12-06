@@ -10,18 +10,19 @@ import { ExerciseRow } from '../../src/features/exercises/components/exercise-ro
 import { MuscleGroupSelect } from '../../src/features/exercises/components/muscle-group-select';
 import { filterExercises } from '../../src/features/exercises/exercise-filter';
 import { listExercises } from '../../src/features/exercises/exercise-repository';
-import { useExerciseSearchNames } from '../../src/i18n/use-language';
+import { useExerciseSearchNames, useT } from '../../src/i18n/use-language';
 import { EmptyState } from '../../src/ui/empty-state';
 import { useEntrance } from '../../src/ui/motion/use-entrance';
 import { TextField } from '../../src/ui/text-field';
 import { colors, spacing } from '../../src/ui/theme';
 
 function CreateExerciseButton() {
+  const t = useT();
   return (
     <Pressable
       onPress={() => router.push('/exercise/new')}
       accessibilityRole="button"
-      accessibilityLabel="Create exercise"
+      accessibilityLabel={t('exercises.create')}
       hitSlop={spacing.sm}
       style={styles.headerButton}
     >
@@ -31,6 +32,7 @@ function CreateExerciseButton() {
 }
 
 export default function ExercisesScreen() {
+  const t = useT();
   const [search, setSearch] = useState('');
   const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | undefined>();
   const entrance = useEntrance(false);
@@ -43,7 +45,7 @@ export default function ExercisesScreen() {
     <View style={styles.container}>
       <Tabs.Screen options={{ headerRight: CreateExerciseButton }} />
       <View style={styles.filters}>
-        <TextField placeholder="Search exercises" value={search} onChangeText={setSearch} />
+        <TextField placeholder={t('exercises.search')} value={search} onChangeText={setSearch} />
         <View style={styles.selects}>
           <MuscleGroupSelect value={muscleGroup} onChange={setMuscleGroup} allowAll style={styles.select} />
           <EquipmentSelect value={equipment} onChange={setEquipment} allowAll style={styles.select} />
@@ -58,7 +60,7 @@ export default function ExercisesScreen() {
             <ExerciseRow exercise={item} onPress={() => router.push(`/exercise/${item.id}`)} />
           </Animated.View>
         )}
-        ListEmptyComponent={<EmptyState message="No exercises match." />}
+        ListEmptyComponent={<EmptyState message={t('exercises.noMatch')} />}
       />
     </View>
   );

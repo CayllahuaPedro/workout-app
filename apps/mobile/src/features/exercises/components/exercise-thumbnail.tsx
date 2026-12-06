@@ -5,6 +5,7 @@ import type { Equipment } from '../../../db/schema';
 import { colors } from '../../../ui/theme';
 import { getExerciseImage } from '../catalog/exercise-images';
 import type { Exercise } from '../exercise-repository';
+import { useT } from '../../../i18n/use-language';
 
 type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 
@@ -23,12 +24,13 @@ interface ExerciseThumbnailProps {
 }
 
 export function ExerciseThumbnail({ exercise, size }: ExerciseThumbnailProps) {
+  const t = useT();
   const source = getExerciseImage(exercise.imageKey);
   const frame = { width: size, height: size, borderRadius: size / 6 };
 
   if (!source) {
     return (
-      <View style={[styles.placeholder, frame]} accessibilityLabel="No image">
+      <View style={[styles.placeholder, frame]} accessibilityLabel={t('exercises.noImage')}>
         <MaterialCommunityIcons name={EQUIPMENT_ICONS[exercise.equipment]} size={size / 2} color={colors.textMuted} />
       </View>
     );

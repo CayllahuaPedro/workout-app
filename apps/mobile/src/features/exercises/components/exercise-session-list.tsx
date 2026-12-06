@@ -3,17 +3,20 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { EmptyState } from '../../../ui/empty-state';
 import { formatDate } from '../../../ui/format';
 import { colors, radii, spacing } from '../../../ui/theme';
+import { useLanguageSettings, useT } from '../../../i18n/use-language';
 
 export function ExerciseSessionList({ sessions }: { sessions: ExerciseSession[] }) {
+  const t = useT();
+  const { appLanguage } = useLanguageSettings();
   return (
     <FlatList
       data={sessions}
       keyExtractor={(session) => session.workoutId}
       contentContainerStyle={styles.content}
-      ListEmptyComponent={<EmptyState message="No workouts with this exercise yet." />}
+      ListEmptyComponent={<EmptyState message={t('exercises.noSessions')} />}
       renderItem={({ item }) => (
         <View style={styles.card}>
-          <Text style={styles.date}>{formatDate(item.startedAt)}</Text>
+          <Text style={styles.date}>{formatDate(item.startedAt, appLanguage)}</Text>
           {item.sets
             .filter((set) => set.completedAt !== null)
             .map((set) => (

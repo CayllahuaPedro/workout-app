@@ -7,6 +7,7 @@ import { useEntrance } from '../../../ui/motion/use-entrance';
 import { setLabels, type SetDraft } from '../set-input';
 import type { SetPatch, SetRow, WorkoutExerciseDetail } from '../workout-repository';
 import { columnStyles, SetRowView } from './set-row-view';
+import { useExerciseName, useT } from '../../../i18n/use-language';
 
 interface WorkoutExerciseCardProps {
   exerciseIndex: number;
@@ -33,19 +34,21 @@ export function WorkoutExerciseCard({
 }: WorkoutExerciseCardProps) {
   const labels = setLabels(exercise.sets);
   const entrance = useEntrance(true);
+  const t = useT();
+  const exerciseName = useExerciseName();
 
   return (
     <ExerciseSetsCard
-      name={exercise.exerciseName}
+      name={exerciseName(exercise.exerciseName)}
       onAddSet={onAddSet}
       onRemove={onRemove}
       onStartReorder={onStartReorder}
       columns={
         <View style={columnStyles.row}>
-          <Text style={[columnStyles.set, columnHeaderStyle]}>SET</Text>
-          <Text style={[columnStyles.previous, columnHeaderStyle]}>PREVIOUS</Text>
-          <Text style={[columnStyles.input, columnHeaderStyle]}>KG</Text>
-          <Text style={[columnStyles.input, columnHeaderStyle]}>REPS</Text>
+          <Text style={[columnStyles.set, columnHeaderStyle]}>{t('workout.columnSet')}</Text>
+          <Text style={[columnStyles.previous, columnHeaderStyle]}>{t('workout.columnPrevious')}</Text>
+          <Text style={[columnStyles.input, columnHeaderStyle]}>{t('workout.columnKg')}</Text>
+          <Text style={[columnStyles.input, columnHeaderStyle]}>{t('workout.columnReps')}</Text>
           <View style={columnStyles.check} />
         </View>
       }

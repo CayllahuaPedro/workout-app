@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing } from './theme';
+import { useT } from '../i18n/use-language';
 
 interface StepperProps {
   label: string;
@@ -12,14 +13,15 @@ interface StepperProps {
 }
 
 export function Stepper({ label, value, step = 1, min, max, format = String, onChange }: StepperProps) {
+  const t = useT();
   return (
     <View style={styles.row}>
       <Text style={styles.label}>{label}</Text>
-      <Pressable accessibilityLabel={`Decrease ${label}`} onPress={() => onChange(Math.max(min, value - step))} style={styles.button}>
+      <Pressable accessibilityLabel={t('common.decrease', { label })} onPress={() => onChange(Math.max(min, value - step))} style={styles.button}>
         <Text style={styles.buttonText}>−</Text>
       </Pressable>
       <Text style={styles.value}>{format(value)}</Text>
-      <Pressable accessibilityLabel={`Increase ${label}`} onPress={() => onChange(Math.min(max, value + step))} style={styles.button}>
+      <Pressable accessibilityLabel={t('common.increase', { label })} onPress={() => onChange(Math.min(max, value + step))} style={styles.button}>
         <Text style={styles.buttonText}>+</Text>
       </Pressable>
     </View>

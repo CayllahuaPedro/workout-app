@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { BottomSheet } from '../../../ui/bottom-sheet';
 import { Button } from '../../../ui/button';
 import { colors, radii, spacing } from '../../../ui/theme';
+import { useT } from '../../../i18n/use-language';
 
 interface RoutineActionsSheetProps {
   routineName: string | undefined;
@@ -16,6 +17,7 @@ interface RoutineActionsSheetProps {
 
 export function RoutineActionsSheet({ routineName, onClose, onEdit, onRename, onDelete }: RoutineActionsSheetProps) {
   const [draftName, setDraftName] = useState<string | null>(null);
+  const t = useT();
 
   function close() {
     setDraftName(null);
@@ -27,12 +29,12 @@ export function RoutineActionsSheet({ routineName, onClose, onEdit, onRename, on
   }
 
   return (
-    <BottomSheet visible={routineName !== undefined} title={draftName === null ? (routineName ?? '') : 'Rename routine'} onClose={close}>
+    <BottomSheet visible={routineName !== undefined} title={draftName === null ? (routineName ?? '') : t('routines.renameTitle')} onClose={close}>
       {draftName === null ? (
         <View>
-          <Action icon="create-outline" label="Edit routine" onPress={onEdit} />
-          <Action icon="pencil-outline" label="Rename" onPress={() => setDraftName(routineName ?? '')} />
-          <Action icon="trash-outline" label="Delete routine" destructive onPress={onDelete} />
+          <Action icon="create-outline" label={t('routines.edit')} onPress={onEdit} />
+          <Action icon="pencil-outline" label={t('routines.rename')} onPress={() => setDraftName(routineName ?? '')} />
+          <Action icon="trash-outline" label={t('routines.delete')} destructive onPress={onDelete} />
         </View>
       ) : (
         <View style={styles.rename}>
@@ -44,11 +46,11 @@ export function RoutineActionsSheet({ routineName, onClose, onEdit, onRename, on
             selectTextOnFocus
             returnKeyType="done"
             onSubmitEditing={saveName}
-            placeholder="Routine name"
+            placeholder={t('routines.name')}
             placeholderTextColor={colors.textMuted}
-            accessibilityLabel="Routine name"
+            accessibilityLabel={t('routines.name')}
           />
-          <Button label="Save name" onPress={saveName} disabled={!draftName.trim()} />
+          <Button label={t('routines.saveName')} onPress={saveName} disabled={!draftName.trim()} />
         </View>
       )}
     </BottomSheet>

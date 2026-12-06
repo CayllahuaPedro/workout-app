@@ -1,14 +1,15 @@
 import type { RecordKind } from '@workout/domain';
 import { formatKg } from '../../ui/format';
+import type { StringKey } from '../../i18n/strings';
 
-export const RECORD_LABELS: Record<RecordKind, string> = {
-  maxWeightKg: 'Max weight',
-  estimatedOneRepMax: 'Estimated 1RM',
-  bestSetVolume: 'Best set volume',
-  maxReps: 'Max reps',
+export const RECORD_LABEL_KEYS: Record<RecordKind, StringKey> = {
+  maxWeightKg: 'record.maxWeightKg',
+  estimatedOneRepMax: 'record.estimatedOneRepMax',
+  bestSetVolume: 'record.bestSetVolume',
+  maxReps: 'record.maxReps',
 };
 
-export function formatRecord(kind: RecordKind, value: number | null): string {
+export function formatRecord(kind: RecordKind, value: number | null, repsUnit = 'reps'): string {
   if (value === null) return '—';
-  return kind === 'maxReps' ? `${value} reps` : formatKg(value);
+  return kind === 'maxReps' ? `${value} ${repsUnit}` : formatKg(value);
 }

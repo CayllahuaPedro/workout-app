@@ -3,17 +3,20 @@ import { useMemo } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { spacing } from '../../../ui/theme';
 import { ProgressionChart } from './progression-chart';
+import { useT } from '../../../i18n/use-language';
+import type { StringKey } from '../../../i18n/strings';
 
-const CHARTS: readonly { metric: ProgressionMetric; title: string }[] = [
-  { metric: 'estimatedOneRepMax', title: 'Estimated 1RM' },
-  { metric: 'maxWeightKg', title: 'Max weight' },
-  { metric: 'volume', title: 'Session volume' },
+const CHARTS: readonly { metric: ProgressionMetric; titleKey: StringKey }[] = [
+  { metric: 'estimatedOneRepMax', titleKey: 'exercises.chartOneRepMax' },
+  { metric: 'maxWeightKg', titleKey: 'exercises.chartMaxWeight' },
+  { metric: 'volume', titleKey: 'exercises.chartVolume' },
 ];
 
 export function ExerciseCharts({ sessions }: { sessions: ExerciseSession[] }) {
+  const t = useT();
   const series = useMemo(
-    () => CHARTS.map((chart) => ({ ...chart, points: buildProgressionSeries(sessions, chart.metric) })),
-    [sessions],
+    () => CHARTS.map(({ metric, titleKey }) => ({ metric, title: t(titleKey), points: buildProgressionSeries(sessions, metric) })),
+    [sessions, t],
   );
 
   return (

@@ -7,10 +7,12 @@ import { listFinishedWorkouts } from '../../src/features/workouts/workout-reposi
 import { EmptyState } from '../../src/ui/empty-state';
 import { useEntrance } from '../../src/ui/motion/use-entrance';
 import { spacing } from '../../src/ui/theme';
+import { useT } from '../../src/i18n/use-language';
 
 export default function HistoryScreen() {
   const workouts = useQuery(listFinishedWorkouts, []);
   const entrance = useEntrance(false);
+  const t = useT();
 
   return (
     <FlatList
@@ -22,7 +24,7 @@ export default function HistoryScreen() {
           <WorkoutHistoryCard workout={item} onPress={() => router.push(`/workout/${item.id}`)} />
         </Animated.View>
       )}
-      ListEmptyComponent={<EmptyState message="Finished workouts show up here." />}
+      ListEmptyComponent={<EmptyState message={t('history.empty')} />}
     />
   );
 }

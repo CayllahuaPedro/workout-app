@@ -17,6 +17,7 @@ import { fadeOut, layoutSpring } from '../../src/ui/motion/presets';
 import { useEntrance } from '../../src/ui/motion/use-entrance';
 import { colors, spacing } from '../../src/ui/theme';
 import { showDialog } from '../../src/ui/dialog/dialog-store';
+import { useT } from '../../src/i18n/use-language';
 
 function pairs<T>(items: T[]): T[][] {
   const rows: T[][] = [];
@@ -28,6 +29,7 @@ export default function TrainScreen() {
   const activeWorkoutId = useQuery(getActiveWorkoutId, []);
   const routines = useQuery(listRoutines, []);
   const entrance = useEntrance(true);
+  const t = useT();
   const [menuRoutine, setMenuRoutine] = useState<RoutineSummary | undefined>();
 
   function closeMenu() {
@@ -53,9 +55,9 @@ export default function TrainScreen() {
     const routine = menuRoutine;
     closeMenu();
     if (!routine) return;
-    showDialog(`Delete ${routine.name}?`, 'Past workouts are kept.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => attemptMutation((ctx) => deleteRoutine(ctx, routine.id)) },
+    showDialog(t('routines.deleteTitle', { name: routine.name }), t('routines.deleteMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('common.delete'), style: 'destructive', onPress: () => attemptMutation((ctx) => deleteRoutine(ctx, routine.id)) },
     ]);
   }
 
@@ -65,9 +67,9 @@ export default function TrainScreen() {
 
   function start(routineId?: string) {
     if (activeWorkoutId) {
-      showDialog('Workout in progress', 'Finish or discard it before starting another one.', [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Resume', onPress: () => resume(activeWorkoutId) },
+      showDialog(t('train.inProgressTitle'), t('train.inProgressMessage'), [
+        { text: t('common.cancel'), style: 'cancel' },
+        { text: t('train.resume'), onPress: () => resume(activeWorkoutId) },
       ]);
       return;
     }
@@ -83,16 +85,21 @@ export default function TrainScreen() {
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content}>
         <AppText variant="title" style={styles.quickStart}>
-          Quick start
+          {t('train.quickStart')}
         </AppText>
-        <Button label="Start empty workout" onPress={() => start()} />
+        <Button label={t('train.startEmpty')} onPress={() => start()} />
         <View style={styles.routinesHeader}>
-          <AppText variant="display">Routines</AppText>
-          <Pressable onPress={() => router.push('/routine/new')} hitSlop={12} accessibilityRole="button" accessibilityLabel="New routine">
+          <AppText variant="display">{t('train.routines')}</AppText>
+          <Pressable
+            onPress={() => router.push('/routine/new')}
+            hitSlop={12}
+            accessibilityRole="button"
+            accessibilityLabel={t('train.newRoutine')}
+          >
             <Ionicons name="add" size={30} color={colors.text} />
           </Pressable>
         </View>
-        {routines.length === 0 && <EmptyState message="Create a routine to start it in one tap." />}
+        {routines.length === 0 && <EmptyState message={t('train.noRoutines')} />}
         {pairs(routines).map((row, index) => (
           <Animated.View key={row[0]!.id} entering={entrance(index)} exiting={fadeOut} layout={layoutSpring} style={styles.row}>
             {renderCard(row[0]!)}

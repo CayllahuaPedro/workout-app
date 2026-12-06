@@ -9,6 +9,7 @@ import { formatClock } from '../../../ui/format';
 import { remainingFraction, type RestTimer } from '../../rest-timer/rest-timer';
 import { fadeOut, springIn } from '../../../ui/motion/presets';
 import { colors, radii, spacing } from '../../../ui/theme';
+import { useT } from '../../../i18n/use-language';
 
 interface RestTimerBarProps {
   timer: RestTimer;
@@ -19,6 +20,7 @@ interface RestTimerBarProps {
 
 export function RestTimerBar({ timer, remainingSeconds, onAdjust, onSkip }: RestTimerBarProps) {
   const insets = useSafeAreaInsets();
+  const t = useT();
   const keypadOpen = useKeypadKind() !== null;
   const bottom = keypadOpen ? keypadHeight(insets.bottom) + spacing.sm : spacing.lg + insets.bottom;
   const progress = useSharedValue(1);
@@ -34,14 +36,14 @@ export function RestTimerBar({ timer, remainingSeconds, onAdjust, onSkip }: Rest
     <Animated.View entering={springIn()} exiting={fadeOut} style={[styles.bar, { bottom }]}>
       <Ionicons name="timer-outline" size={22} color={colors.onAccent} />
       <Text style={styles.time}>{formatClock(remainingSeconds)}</Text>
-      <Pressable style={styles.chip} onPress={() => onAdjust(-15)} accessibilityLabel="Subtract 15 seconds">
+      <Pressable style={styles.chip} onPress={() => onAdjust(-15)} accessibilityLabel={t('workout.subtract15')}>
         <Text style={styles.chipText}>−15</Text>
       </Pressable>
-      <Pressable style={styles.chip} onPress={() => onAdjust(15)} accessibilityLabel="Add 15 seconds">
+      <Pressable style={styles.chip} onPress={() => onAdjust(15)} accessibilityLabel={t('workout.add15')}>
         <Text style={styles.chipText}>+15</Text>
       </Pressable>
-      <Pressable style={styles.chip} onPress={onSkip} accessibilityLabel="Skip rest">
-        <Text style={styles.chipText}>Skip</Text>
+      <Pressable style={styles.chip} onPress={onSkip} accessibilityLabel={t('workout.skipRest')}>
+        <Text style={styles.chipText}>{t('common.skip')}</Text>
       </Pressable>
       <View style={styles.track}>
         <Animated.View style={[styles.fill, fillStyle]} />

@@ -1,15 +1,17 @@
 import { RECORD_KINDS, type ExerciseRecords } from '@workout/domain';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing } from '../../../ui/theme';
-import { formatRecord, RECORD_LABELS } from '../record-format';
+import { formatRecord, RECORD_LABEL_KEYS } from '../record-format';
+import { useT } from '../../../i18n/use-language';
 
 export function ExerciseRecordsView({ records }: { records: ExerciseRecords }) {
+  const t = useT();
   return (
     <View style={styles.card}>
       {RECORD_KINDS.map((kind) => (
         <View key={kind} style={styles.row}>
-          <Text style={styles.label}>{RECORD_LABELS[kind]}</Text>
-          <Text style={styles.value}>{formatRecord(kind, records[kind])}</Text>
+          <Text style={styles.label}>{t(RECORD_LABEL_KEYS[kind])}</Text>
+          <Text style={styles.value}>{formatRecord(kind, records[kind], t('exercises.repsUnit'))}</Text>
         </View>
       ))}
     </View>

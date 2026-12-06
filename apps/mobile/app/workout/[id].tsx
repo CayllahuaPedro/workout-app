@@ -36,6 +36,7 @@ import { haptics } from '../../src/ui/haptics';
 import { ReorderList } from '../../src/ui/reorder-list';
 import { showError } from '../../src/ui/show-error';
 import { showDialog } from '../../src/ui/dialog/dialog-store';
+import { useExerciseName, useT } from '../../src/i18n/use-language';
 
 export default function WorkoutScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -56,8 +57,10 @@ export default function WorkoutScreen() {
     [workout?.id, exerciseIdsKey],
   );
   const restTimer = useRestTimer();
+  const t = useT();
+  const exerciseName = useExerciseName();
 
-  if (!workout) return <EmptyState message="Workout not found." />;
+  if (!workout) return <EmptyState message={t('workout.notFound')} />;
 
   const workoutId = workout.id;
   const isActive = workout.finishedAt === null;
@@ -68,7 +71,7 @@ export default function WorkoutScreen() {
       return;
     }
     const completed = attemptMutation((ctx) => checkSet(ctx, set.id, draft, previous));
-    if (completed === false) showError(new Error('Enter reps before checking the set.'));
+    if (completed === false) showError(new Error(t('workout.enterReps')));
     if (completed) haptics.success();
     if (completed && isActive) void restTimer.start(exercise.restSeconds ?? defaultRestSeconds);
   }
@@ -80,9 +83,9 @@ export default function WorkoutScreen() {
       remove();
       return;
     }
-    showDialog(`Remove ${exercise.exerciseName}?`, 'Its checked sets will be deleted from this workout.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Remove', style: 'destructive', onPress: remove },
+    showDialog(t('workout.removeTitle', { name: exerciseName(exercise.exerciseName) }), t('workout.removeMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('common.remove'), style: 'destructive', onPress: remove },
     ]);
   }
 
@@ -92,10 +95,10 @@ export default function WorkoutScreen() {
   }
 
   function finish() {
-    showDialog('Finish workout?', 'Sets that are not checked will be removed.', [
-      { text: 'Cancel', style: 'cancel' },
+    showDialog(t('workout.finishTitle'), t('workout.finishMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
       {
-        text: 'Finish',
+        text: t('workout.finish'),
         onPress: () => {
           attemptMutation((ctx) => finishWorkout(ctx, workoutId));
           haptics.success();
@@ -107,10 +110,10 @@ export default function WorkoutScreen() {
   }
 
   function remove(title: string) {
-    showDialog(title, 'This workout will be deleted.', [
-      { text: 'Cancel', style: 'cancel' },
+    showDialog(title, t('workout.deleteMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
       {
-        text: 'Delete',
+        text: t('common.delete'),
         style: 'destructive',
         onPress: () => {
           router.back();
@@ -129,15 +132,15 @@ export default function WorkoutScreen() {
           headerTitleAlign: 'center',
           headerTitle: isActive ? () => <ElapsedTime startedAt={workout.startedAt} /> : undefined,
           headerRight: reordering
-            ? () => <Button label="Done" variant="secondary" onPress={() => setReordering(false)} />
+            ? () => <Button label={t('common.done')} variant="secondary" onPress={() => setReordering(false)} />
             : isActive
-              ? () => <Button label="Finish" variant="secondary" onPress={finish} />
+              ? () => <Button label={t('workout.finish')} variant="secondary" onPress={finish} />
               : undefined,
         }}
       />
       {reordering ? (
         <ReorderList
-          items={workout.exercises.map((exercise) => ({ id: exercise.id, name: exercise.exerciseName }))}
+          items={workout.exercises.map((exercise) => ({ id: exercise.id, name: exerciseName(exercise.exerciseName) }))}
           onReorder={(orderedIds) => attemptMutation((ctx) => reorderWorkoutExercises(ctx, workoutId, orderedIds))}
         />
       ) : (
@@ -154,9 +157,9 @@ export default function WorkoutScreen() {
           header={isActive ? <AppText variant="display">{workout.name}</AppText> : undefined}
           footer={
             isActive ? (
-              <Button label="Discard workout" variant="danger" onPress={() => remove('Discard workout?')} />
+              <Button label={t('workout.discard')} variant="danger" onPress={() => remove(t('workout.discardTitle'))} />
             ) : (
-              <Button label="Delete workout" variant="danger" onPress={() => remove('Delete workout?')} />
+              <Button label={t('workout.delete')} variant="danger" onPress={() => remove(t('workout.deleteTitle'))} />
             )
           }
         />

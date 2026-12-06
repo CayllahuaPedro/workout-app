@@ -4,6 +4,7 @@ import { durationDigitsToSeconds, formatDurationDigits, secondsToDurationDigits 
 import { KeypadField } from '../../../ui/keypad/keypad-field';
 import { colors, radii, spacing } from '../../../ui/theme';
 import { MAX_REST_SECONDS, MIN_REST_SECONDS } from '../../settings/settings-repository';
+import { useT } from '../../../i18n/use-language';
 
 interface RestTimerFieldProps {
   fieldId: string;
@@ -14,6 +15,7 @@ interface RestTimerFieldProps {
 
 export function RestTimerField({ fieldId, order, seconds, onChange }: RestTimerFieldProps) {
   const [digits, setDigits] = useState(secondsToDurationDigits(seconds));
+  const t = useT();
 
   function commit() {
     const clamped = Math.min(MAX_REST_SECONDS, Math.max(MIN_REST_SECONDS, durationDigitsToSeconds(digits)));
@@ -23,7 +25,7 @@ export function RestTimerField({ fieldId, order, seconds, onChange }: RestTimerF
 
   return (
     <View style={styles.row}>
-      <Text style={styles.label}>Rest timer</Text>
+      <Text style={styles.label}>{t('routines.restTimer')}</Text>
       <KeypadField
         fieldId={fieldId}
         kind="duration"
@@ -33,7 +35,7 @@ export function RestTimerField({ fieldId, order, seconds, onChange }: RestTimerF
         format={formatDurationDigits}
         onBlur={commit}
         style={styles.value}
-        accessibilityLabel="Rest timer"
+        accessibilityLabel={t('routines.restTimer')}
       />
     </View>
   );

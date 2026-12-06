@@ -6,6 +6,7 @@ import { scaleUtc } from 'd3-scale';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing } from '../../../ui/theme';
+import { useT } from '../../../i18n/use-language';
 
 interface ProgressionChartProps {
   title: string;
@@ -14,6 +15,7 @@ interface ProgressionChartProps {
 }
 
 export function ProgressionChart({ title, unit, points }: ProgressionChartProps) {
+  const t = useT();
   const definition = useMemo(
     () =>
       defineChart({
@@ -30,9 +32,9 @@ export function ProgressionChart({ title, unit, points }: ProgressionChartProps)
     <View style={styles.card}>
       <Text style={styles.title}>{title}</Text>
       {points.length < 2 ? (
-        <Text style={styles.empty}>Log at least two workouts to see progress.</Text>
+        <Text style={styles.empty}>{t('exercises.logTwo')}</Text>
       ) : (
-        <Chart definition={definition} height={200} color={colors.accent} accessibilityLabel={`${title} over time`} />
+        <Chart definition={definition} height={200} color={colors.accent} accessibilityLabel={t('exercises.overTime', { title })} />
       )}
     </View>
   );

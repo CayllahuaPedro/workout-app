@@ -12,34 +12,36 @@ import { getExercise } from '../../src/features/exercises/exercise-repository';
 import { EmptyState } from '../../src/ui/empty-state';
 import { SegmentedControl } from '../../src/ui/segmented-control';
 import { radii, spacing } from '../../src/ui/theme';
+import { useExerciseName, useT } from '../../src/i18n/use-language';
 
 type Tab = 'records' | 'charts' | 'history';
-
-const TABS: readonly { value: Tab; label: string }[] = [
-  { value: 'records', label: 'Records' },
-  { value: 'charts', label: 'Charts' },
-  { value: 'history', label: 'History' },
-];
 
 export default function ExerciseDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const exercise = useQuery((ctx) => getExercise(ctx, id), [id]);
   const sessions = useQuery((ctx) => getExerciseSessions(ctx, id), [id]);
+  const t = useT();
+  const exerciseName = useExerciseName();
   const [tab, setTab] = useState<Tab>('records');
+  const tabs: readonly { value: Tab; label: string }[] = [
+    { value: 'records', label: t('exercises.tabRecords') },
+    { value: 'charts', label: t('exercises.tabCharts') },
+    { value: 'history', label: t('exercises.tabHistory') },
+  ];
   const records = useMemo(() => computeExerciseRecords(sessions), [sessions]);
   const finishedNewestFirst = useMemo(
     () => sessions.filter((session) => session.finishedAt !== null).sort((a, b) => b.startedAt - a.startedAt),
     [sessions],
   );
 
-  if (!exercise) return <EmptyState message="Exercise not found." />;
+  if (!exercise) return <EmptyState message={t('exercises.notFound')} />;
   const image = getExerciseImage(exercise.imageKey);
 
   return (
     <View style={styles.container}>
-      <Stack.Screen options={{ title: exercise.name }} />
-      {image && <Image source={image} style={styles.image} resizeMode="contain" accessibilityLabel={exercise.name} />}
-      <SegmentedControl<Tab> options={TABS} value={tab} onChange={setTab} />
+      <Stack.Screen options={{ title: exerciseName(exercise.name) }} />
+      {image && <Image source={image} style={styles.image} resizeMode="contain" accessibilityLabel={exerciseName(exercise.name)} />}
+      <SegmentedControl<Tab> options={tabs} value={tab} onChange={setTab} />
       {tab === 'records' && <ExerciseRecordsView records={records} />}
       {tab === 'charts' && <ExerciseCharts sessions={sessions} />}
       {tab === 'history' && <ExerciseSessionList sessions={finishedNewestFirst} />}

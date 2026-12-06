@@ -7,6 +7,7 @@ import { deleteRoutine, getRoutineDetail, saveRoutine } from '../../src/features
 import { getDefaultRestSeconds } from '../../src/features/settings/settings-repository';
 import { EmptyState } from '../../src/ui/empty-state';
 import { showDialog } from '../../src/ui/dialog/dialog-store';
+import { useT } from '../../src/i18n/use-language';
 
 export default function RoutineScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -14,6 +15,7 @@ export default function RoutineScreen() {
   const existing = useQuery((ctx) => (isNew ? undefined : getRoutineDetail(ctx, id)), [id, isNew]);
   const exercises = useQuery((ctx) => listExercises(ctx), []);
   const defaultRestSeconds = useQuery(getDefaultRestSeconds, []);
+  const t = useT();
 
   function save(draft: RoutineDraft) {
     const savedId = attemptMutation((ctx) => saveRoutine(ctx, { id: isNew ? undefined : id, ...draft }));
@@ -21,10 +23,10 @@ export default function RoutineScreen() {
   }
 
   function remove() {
-    showDialog('Delete routine?', 'Past workouts are kept.', [
-      { text: 'Cancel', style: 'cancel' },
+    showDialog(t('routines.deleteRoutineTitle'), t('routines.deleteMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
       {
-        text: 'Delete',
+        text: t('common.delete'),
         style: 'destructive',
         onPress: () => {
           router.back();
@@ -34,11 +36,11 @@ export default function RoutineScreen() {
     ]);
   }
 
-  if (!isNew && !existing) return <EmptyState message="Routine not found." />;
+  if (!isNew && !existing) return <EmptyState message={t('routines.notFound')} />;
 
   return (
     <>
-      <Stack.Screen options={{ title: isNew ? 'New routine' : 'Edit routine' }} />
+      <Stack.Screen options={{ title: isNew ? t('routines.newTitle') : t('routines.editTitle') }} />
       <RoutineEditor
         key={existing?.id ?? 'new'}
         initial={existing}

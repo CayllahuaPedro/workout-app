@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing } from '../../../ui/theme';
 import type { Exercise } from '../exercise-repository';
-import { formatMuscleGroup } from '../vocabulary';
 import { ExerciseThumbnail } from './exercise-thumbnail';
+import { useExerciseName, useT } from '../../../i18n/use-language';
 
 interface ExerciseRowProps {
   exercise: Exercise;
@@ -10,15 +10,17 @@ interface ExerciseRowProps {
 }
 
 export function ExerciseRow({ exercise, onPress }: ExerciseRowProps) {
+  const t = useT();
+  const exerciseName = useExerciseName();
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [styles.row, pressed && styles.pressed]} accessibilityRole="button">
       <ExerciseThumbnail exercise={exercise} size={56} />
       <View style={styles.text}>
         <Text style={styles.name} numberOfLines={1}>
-          {exercise.name}
+          {exerciseName(exercise.name)}
         </Text>
         <Text style={styles.meta}>
-          {formatMuscleGroup(exercise.muscleGroup)} · {exercise.equipment}
+          {t(`muscle.${exercise.muscleGroup}`)} · {t(`equipment.${exercise.equipment}`)}
         </Text>
       </View>
     </Pressable>

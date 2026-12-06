@@ -6,6 +6,7 @@ import { colors } from '../../../ui/theme';
 import { columnStyles, setCellStyles } from '../../workouts/components/set-row-view';
 import { formatInput, parseReps, parseWeight } from '../../workouts/set-input';
 import type { RoutineSetInput } from '../routine-repository';
+import { useT } from '../../../i18n/use-language';
 
 interface TemplateSetRowProps {
   fieldKey: string;
@@ -20,6 +21,7 @@ interface TemplateSetRowProps {
 export function TemplateSetRow({ fieldKey, order, label, set, canRemove, onChange, onRemove }: TemplateSetRowProps) {
   const [weight, setWeight] = useState(formatInput(set.weightKg));
   const [reps, setReps] = useState(formatInput(set.reps));
+  const t = useT();
 
   return (
     <View style={columnStyles.row}>
@@ -36,7 +38,7 @@ export function TemplateSetRow({ fieldKey, order, label, set, canRemove, onChang
         }}
         placeholder="—"
         placeholderTextColor={colors.textMuted}
-        accessibilityLabel={`Set ${label} weight in kilograms`}
+        accessibilityLabel={t('workout.setWeightKg', { label })}
       />
       <KeypadField
         fieldId={`${fieldKey}:reps`}
@@ -50,7 +52,7 @@ export function TemplateSetRow({ fieldKey, order, label, set, canRemove, onChang
         }}
         placeholder="—"
         placeholderTextColor={colors.textMuted}
-        accessibilityLabel={`Set ${label} reps`}
+        accessibilityLabel={t('workout.setReps', { label })}
       />
       <Pressable
         style={columnStyles.check}
@@ -58,7 +60,7 @@ export function TemplateSetRow({ fieldKey, order, label, set, canRemove, onChang
         disabled={!canRemove}
         hitSlop={4}
         accessibilityRole="button"
-        accessibilityLabel={`Remove set ${label}`}
+        accessibilityLabel={t('workout.removeSet', { label })}
       >
         <Ionicons name="remove-circle-outline" size={22} color={canRemove ? colors.textMuted : colors.surfaceAlt} />
       </Pressable>

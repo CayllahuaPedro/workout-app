@@ -17,6 +17,10 @@ describe('format', () => {
     expect(formatShortDate(new Date(2026, 1, 9, 18, 30).getTime())).toBe('9 Feb 2026');
   });
 
+  it('formats a short calendar date in Spanish', () => {
+    expect(formatShortDate(new Date(2026, 1, 9, 18, 30).getTime(), 'es').toLowerCase()).toContain('feb');
+  });
+
   it('formats a countdown clock', () => {
     expect(formatClock(5)).toBe('0:05');
     expect(formatClock(125)).toBe('2:05');

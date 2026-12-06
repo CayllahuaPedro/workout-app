@@ -8,6 +8,7 @@ import type { KeypadKey } from './keypad-input';
 import { KEY_GAP, KEY_HEIGHT, KEYPAD_PADDING } from './keypad-layout';
 import { keypadStore } from './keypad-store';
 import { useKeypadKind } from './use-keypad';
+import { useT } from '../../i18n/use-language';
 
 const ROWS: KeypadKey[][] = [
   ['1', '2', '3'],
@@ -16,15 +17,16 @@ const ROWS: KeypadKey[][] = [
   ['.', '0', 'backspace'],
 ];
 
-const STEP_LABELS = {
-  weight: { minus: 'Minus 2.5 kilograms', plus: 'Plus 2.5 kilograms' },
-  reps: { minus: 'Minus one rep', plus: 'Plus one rep' },
-  duration: { minus: 'Minus 15 seconds', plus: 'Plus 15 seconds' },
+const STEP_LABEL_KEYS = {
+  weight: { minus: 'keypad.weightMinus', plus: 'keypad.weightPlus' },
+  reps: { minus: 'keypad.repsMinus', plus: 'keypad.repsPlus' },
+  duration: { minus: 'keypad.durationMinus', plus: 'keypad.durationPlus' },
 } as const;
 
 export function KeypadHost() {
   const kind = useKeypadKind();
   const insets = useSafeAreaInsets();
+  const t = useT();
   if (kind === null) return null;
 
   return (
@@ -40,7 +42,7 @@ export function KeypadHost() {
               key === '.' && kind !== 'weight' ? (
                 <View key={key} style={styles.key} />
               ) : (
-                <Key key={key} label={key === 'backspace' ? 'Delete' : key} onPress={() => keypadStore.press(key)}>
+                <Key key={key} label={key === 'backspace' ? t('keypad.delete') : key} onPress={() => keypadStore.press(key)}>
                   {key === 'backspace' ? <Ionicons name="backspace-outline" size={24} color={colors.text} /> : <Text style={styles.digit}>{key}</Text>}
                 </Key>
               ),
@@ -49,19 +51,19 @@ export function KeypadHost() {
         ))}
       </View>
       <View style={styles.side}>
-        <Key label="Hide keypad" style={styles.sideKey} onPress={() => keypadStore.hide()}>
+        <Key label={t('keypad.hide')} style={styles.sideKey} onPress={() => keypadStore.hide()}>
           <Ionicons name="chevron-down" size={24} color={colors.text} />
         </Key>
         <View style={styles.stepCell}>
-          <Key label={STEP_LABELS[kind].minus} onPress={() => keypadStore.step(-1)}>
+          <Key label={t(STEP_LABEL_KEYS[kind].minus)} onPress={() => keypadStore.step(-1)}>
             <Ionicons name="remove" size={24} color={colors.text} />
           </Key>
-          <Key label={STEP_LABELS[kind].plus} onPress={() => keypadStore.step(1)}>
+          <Key label={t(STEP_LABEL_KEYS[kind].plus)} onPress={() => keypadStore.step(1)}>
             <Ionicons name="add" size={24} color={colors.text} />
           </Key>
         </View>
-        <Key label="Next field" style={styles.next} onPress={() => keypadStore.next()}>
-          <Text style={styles.nextText}>Next</Text>
+        <Key label={t('keypad.nextField')} style={styles.next} onPress={() => keypadStore.next()}>
+          <Text style={styles.nextText}>{t('keypad.next')}</Text>
         </Key>
       </View>
     </Animated.View>

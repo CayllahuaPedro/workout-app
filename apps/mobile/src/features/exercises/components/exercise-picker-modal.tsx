@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Equipment, MuscleGroup } from '../../../db/schema';
 import { Button } from '../../../ui/button';
-import { useExerciseSearchNames } from '../../../i18n/use-language';
+import { useExerciseSearchNames, useT } from '../../../i18n/use-language';
 import { useEntrance } from '../../../ui/motion/use-entrance';
 import { TextField } from '../../../ui/text-field';
 import { colors, radii, spacing } from '../../../ui/theme';
@@ -28,6 +28,7 @@ type PickerView = 'list' | 'create';
 
 export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, onClose }: ExercisePickerModalProps) {
   const insets = useSafeAreaInsets();
+  const t = useT();
   const [view, setView] = useState<PickerView>('list');
   const searchNames = useExerciseSearchNames();
   const [search, setSearch] = useState('');
@@ -74,8 +75,8 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
         {view === 'create' ? (
           <ScrollView contentContainerStyle={styles.createContent} keyboardShouldPersistTaps="handled">
             <View style={styles.header}>
-              <Text style={styles.title}>New exercise</Text>
-              <Button label="Back" variant="secondary" onPress={() => setView('list')} />
+              <Text style={styles.title}>{t('exercises.newTitle')}</Text>
+              <Button label={t('common.back')} variant="secondary" onPress={() => setView('list')} />
             </View>
             <View style={styles.form}>
               <ExerciseForm draft={draft ?? emptyDraft(search.trim())} onDraftChange={setDraft} onSaved={(created) => pick(created.id)} />
@@ -84,9 +85,9 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
         ) : (
           <>
             <View style={styles.header}>
-              <TextField placeholder="Search exercises" value={search} onChangeText={setSearch} style={styles.search} />
-              <Button label="New" variant="secondary" onPress={openCreate} />
-              <Button label="Close" variant="secondary" onPress={close} />
+              <TextField placeholder={t('exercises.search')} value={search} onChangeText={setSearch} style={styles.search} />
+              <Button label={t('common.new')} variant="secondary" onPress={openCreate} />
+              <Button label={t('common.close')} variant="secondary" onPress={close} />
             </View>
             <View style={styles.filters}>
               <View style={styles.selects}>
@@ -105,6 +106,7 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
 function ExerciseOptionList({ options, onPick, onCreate }: { options: Exercise[]; onPick(id: string): void; onCreate(): void }) {
   const entrance = useEntrance(false);
   const insets = useSafeAreaInsets();
+  const t = useT();
   return (
     <FlatList
       data={options}
@@ -118,8 +120,8 @@ function ExerciseOptionList({ options, onPick, onCreate }: { options: Exercise[]
       )}
       ListEmptyComponent={
         <View style={styles.empty}>
-          <Text style={styles.emptyText}>No exercises match.</Text>
-          <Button label="New exercise" variant="secondary" onPress={onCreate} />
+          <Text style={styles.emptyText}>{t('exercises.noMatch')}</Text>
+          <Button label={t('exercises.newTitle')} variant="secondary" onPress={onCreate} />
         </View>
       }
     />

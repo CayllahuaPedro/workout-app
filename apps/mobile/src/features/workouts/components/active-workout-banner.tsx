@@ -5,16 +5,18 @@ import { AppText } from '../../../ui/app-text';
 import { colors, spacing } from '../../../ui/theme';
 import { getWorkoutDetail } from '../workout-repository';
 import { ElapsedTime } from './elapsed-time';
+import { useT } from '../../../i18n/use-language';
 
 export function ActiveWorkoutBanner({ workoutId }: { workoutId: string }) {
   const workout = useQuery((ctx) => getWorkoutDetail(ctx, workoutId), [workoutId]);
+  const t = useT();
   if (!workout) return null;
   return (
     <Pressable
       onPress={() => router.push(`/workout/${workoutId}`)}
       style={({ pressed }) => [styles.banner, pressed && styles.pressed]}
       accessibilityRole="button"
-      accessibilityLabel={`Resume ${workout.name}`}
+      accessibilityLabel={t('workout.resume', { name: workout.name })}
     >
       <AppText variant="title" style={styles.name} numberOfLines={1}>
         {workout.name}

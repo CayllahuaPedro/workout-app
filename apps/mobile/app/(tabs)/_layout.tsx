@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ComponentProps } from 'react';
 import type { ColorValue } from 'react-native';
 import { colors } from '../../src/ui/theme';
+import { useT } from '../../src/i18n/use-language';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -13,6 +14,7 @@ function tabIcon(name: IconName) {
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
+  const t = useT();
   return (
     <Tabs
       screenOptions={{
@@ -27,10 +29,10 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: colors.background },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Train', tabBarIcon: tabIcon('barbell') }} />
-      <Tabs.Screen name="history" options={{ title: 'History', tabBarIcon: tabIcon('time') }} />
-      <Tabs.Screen name="exercises" options={{ title: 'Exercises', tabBarIcon: tabIcon('list') }} />
-      <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarIcon: tabIcon('settings') }} />
+      <Tabs.Screen name="index" options={{ title: t('tabs.train'), tabBarIcon: tabIcon('barbell') }} />
+      <Tabs.Screen name="history" options={{ title: t('tabs.history'), tabBarIcon: tabIcon('time') }} />
+      <Tabs.Screen name="exercises" options={{ title: t('tabs.exercises'), tabBarIcon: tabIcon('list') }} />
+      <Tabs.Screen name="settings" options={{ title: t('settings.title'), tabBarIcon: tabIcon('settings') }} />
     </Tabs>
   );
 }

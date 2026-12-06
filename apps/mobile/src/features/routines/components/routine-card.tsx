@@ -5,6 +5,7 @@ import { formatShortDate } from '../../../ui/format';
 import { colors, radii, spacing } from '../../../ui/theme';
 import type { RoutineSummary } from '../routine-repository';
 import { routineSummaryLine } from '../routine-summary-line';
+import { useExerciseName, useLanguageSettings, useT } from '../../../i18n/use-language';
 
 interface RoutineCardProps {
   routine: RoutineSummary;
@@ -13,27 +14,35 @@ interface RoutineCardProps {
 }
 
 export function RoutineCard({ routine, onStart, onMenu }: RoutineCardProps) {
+  const t = useT();
+  const exerciseName = useExerciseName();
+  const { appLanguage } = useLanguageSettings();
   return (
     <Pressable
       onPress={onStart}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
       accessibilityRole="button"
-      accessibilityLabel={`Start ${routine.name}`}
+      accessibilityLabel={t('routines.start', { name: routine.name })}
     >
       <View style={styles.header}>
         <AppText variant="title" style={styles.name} numberOfLines={2}>
           {routine.name}
         </AppText>
-        <Pressable onPress={onMenu} hitSlop={12} accessibilityRole="button" accessibilityLabel={`Options for ${routine.name}`}>
+        <Pressable
+          onPress={onMenu}
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel={t('routines.optionsFor', { name: routine.name })}
+        >
           <Ionicons name="ellipsis-horizontal" size={20} color={colors.accent} />
         </Pressable>
       </View>
       <AppText variant="muted" style={styles.summary} numberOfLines={3}>
-        {routineSummaryLine(routine.exercises)}
+        {routineSummaryLine(routine.exercises, t('routines.noExercises'), exerciseName)}
       </AppText>
       <View style={styles.footer}>
         <Ionicons name="time" size={16} color={colors.textMuted} />
-        <AppText variant="muted">{routine.lastPerformedAt === null ? 'Not done yet' : formatShortDate(routine.lastPerformedAt)}</AppText>
+        <AppText variant="muted">{routine.lastPerformedAt === null ? t('routines.notDoneYet') : formatShortDate(routine.lastPerformedAt, appLanguage)}</AppText>
       </View>
     </Pressable>
   );

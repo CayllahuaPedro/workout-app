@@ -16,6 +16,7 @@ import type { RoutineDetail, RoutineExerciseInput, RoutineSetInput } from '../ro
 import { appendTemplateSet } from '../template-sets';
 import { RestTimerField } from './rest-timer-field';
 import { TemplateSetRow } from './template-set-row';
+import { useExerciseName, useT } from '../../../i18n/use-language';
 
 export interface RoutineDraft {
   name: string;
@@ -46,7 +47,10 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
   const [pickerOpen, setPickerOpen] = useState(false);
   const [reordering, setReordering] = useState(false);
   const insets = useSafeAreaInsets();
-  const namesById = new Map(exercises.map((exercise) => [exercise.id, exercise.name]));
+  const t = useT();
+  const exerciseName = useExerciseName();
+  const namesById = new Map(exercises.map((exercise) => [exercise.id, exerciseName(exercise.name)]));
+  const unknownExercise = t('routines.unknownExercise');
 
   function update(index: number, change: (item: EditorItem) => EditorItem) {
     setItems((current) => current.map((item, i) => (i === index ? change(item) : item)));
@@ -86,9 +90,9 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
   }
 
   const header = reordering ? (
-    <Button label="Done" variant="secondary" onPress={() => setReordering(false)} />
+    <Button label={t('common.done')} variant="secondary" onPress={() => setReordering(false)} />
   ) : (
-    <Button label="Save" variant="secondary" onPress={save} />
+    <Button label={t('common.save')} variant="secondary" onPress={save} />
   );
 
   return (
@@ -96,31 +100,31 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
       <Stack.Screen options={{ headerTitleAlign: 'center', headerRight: () => header }} />
       {reordering ? (
         <ReorderList
-          items={items.map((item) => ({ id: item.exerciseId, name: namesById.get(item.exerciseId) ?? 'Unknown exercise' }))}
+          items={items.map((item) => ({ id: item.exerciseId, name: namesById.get(item.exerciseId) ?? unknownExercise }))}
           onReorder={reorder}
         />
       ) : (
         <KeypadScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 120 }]} keyboardShouldPersistTaps="handled">
           <TextInput
             style={[textStyles.display, styles.name]}
-            placeholder="Routine name"
+            placeholder={t('routines.name')}
             placeholderTextColor={colors.textMuted}
             value={name}
             onChangeText={setName}
-            accessibilityLabel="Routine name"
+            accessibilityLabel={t('routines.name')}
           />
           {items.map((item, index) => (
             <ExerciseSetsCard
               key={item.exerciseId}
-              name={namesById.get(item.exerciseId) ?? 'Unknown exercise'}
+              name={namesById.get(item.exerciseId) ?? unknownExercise}
               onAddSet={() => addSet(index)}
               onRemove={() => setItems((current) => current.filter((_, i) => i !== index))}
               onStartReorder={startReorder}
               columns={
                 <View style={columnStyles.row}>
-                  <Text style={[columnStyles.set, columnHeaderStyle]}>SET</Text>
-                  <Text style={[columnStyles.input, columnHeaderStyle]}>KG</Text>
-                  <Text style={[columnStyles.input, columnHeaderStyle]}>REPS</Text>
+                  <Text style={[columnStyles.set, columnHeaderStyle]}>{t('workout.columnSet')}</Text>
+                  <Text style={[columnStyles.input, columnHeaderStyle]}>{t('workout.columnKg')}</Text>
+                  <Text style={[columnStyles.input, columnHeaderStyle]}>{t('workout.columnReps')}</Text>
                   <View style={columnStyles.check} />
                 </View>
               }
@@ -150,8 +154,8 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
             </ExerciseSetsCard>
           ))}
           <View style={styles.actions}>
-            <Button label="Add exercise" variant="secondary" onPress={() => setPickerOpen(true)} />
-            {onDelete && <Button label="Delete routine" variant="danger" onPress={onDelete} />}
+            <Button label={t('workout.addExercise')} variant="secondary" onPress={() => setPickerOpen(true)} />
+            {onDelete && <Button label={t('routines.delete')} variant="danger" onPress={onDelete} />}
           </View>
         </KeypadScrollView>
       )}

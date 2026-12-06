@@ -1,7 +1,7 @@
 import type { StyleProp, ViewStyle } from 'react-native';
 import { EQUIPMENT, type Equipment } from '../../../db/schema';
 import { SelectField } from '../../../ui/select-field';
-import { formatEquipment } from '../vocabulary';
+import { useT } from '../../../i18n/use-language';
 
 interface EquipmentSelectProps {
   value: Equipment | undefined;
@@ -11,14 +11,15 @@ interface EquipmentSelectProps {
 }
 
 export function EquipmentSelect({ value, onChange, allowAll, style }: EquipmentSelectProps) {
+  const t = useT();
   return (
     <SelectField
-      title="Equipment"
+      title={t('exercises.equipment')}
       options={EQUIPMENT}
       value={value}
       onChange={onChange}
-      formatLabel={formatEquipment}
-      allLabel={allowAll ? 'All equipment' : undefined}
+      formatLabel={(option) => t(`equipment.${option}`)}
+      allLabel={allowAll ? t('exercises.allEquipment') : undefined}
       style={style}
     />
   );

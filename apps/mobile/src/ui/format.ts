@@ -1,3 +1,7 @@
+import type { Language } from '../features/settings/language-settings';
+
+const DATE_LOCALES: Record<Language, string> = { en: 'en-GB', es: 'es-AR' };
+
 export function formatKg(value: number): string {
   const rounded = Math.round(value * 10) / 10;
   return `${rounded} kg`;
@@ -15,10 +19,10 @@ export function formatClock(seconds: number): string {
   return `${minutes}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export function formatDate(ms: number): string {
-  return new Date(ms).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+export function formatDate(ms: number, language: Language = 'en'): string {
+  return new Date(ms).toLocaleDateString(DATE_LOCALES[language], { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-export function formatShortDate(ms: number): string {
-  return new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+export function formatShortDate(ms: number, language: Language = 'en'): string {
+  return new Date(ms).toLocaleDateString(DATE_LOCALES[language], { day: 'numeric', month: 'short', year: 'numeric' });
 }

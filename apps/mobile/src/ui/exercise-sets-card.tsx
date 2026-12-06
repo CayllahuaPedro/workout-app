@@ -6,6 +6,7 @@ import { AppText } from './app-text';
 import { Card } from './card';
 import { layoutSpring } from './motion/presets';
 import { colors, radii, spacing } from './theme';
+import { useT } from '../i18n/use-language';
 
 interface ExerciseSetsCardProps {
   name: string;
@@ -18,15 +19,16 @@ interface ExerciseSetsCardProps {
 }
 
 export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, onRemove, onStartReorder }: ExerciseSetsCardProps) {
+  const t = useT();
   return (
     <Card style={styles.card}>
       <View style={styles.header}>
-        <Pressable style={styles.titleButton} onLongPress={onStartReorder} delayLongPress={300} accessibilityHint="Hold to reorder exercises">
+        <Pressable style={styles.titleButton} onLongPress={onStartReorder} delayLongPress={300} accessibilityHint={t('workout.holdToReorder')}>
           <AppText variant="title" style={styles.title} numberOfLines={1}>
             {name}
           </AppText>
         </Pressable>
-        <Pressable accessibilityLabel={`Remove ${name}`} onPress={onRemove} hitSlop={8}>
+        <Pressable accessibilityLabel={t('workout.removeExercise', { name })} onPress={onRemove} hitSlop={8}>
           <Ionicons name="trash-outline" size={20} color={colors.textMuted} />
         </Pressable>
       </View>
@@ -34,7 +36,7 @@ export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, on
       {children}
       <Animated.View layout={layoutSpring}>
         <Pressable onPress={onAddSet} style={styles.addSet} accessibilityRole="button">
-          <Text style={styles.addSetText}>+ Add set</Text>
+          <Text style={styles.addSetText}>{t('workout.addSet')}</Text>
         </Pressable>
       </Animated.View>
       {footer}

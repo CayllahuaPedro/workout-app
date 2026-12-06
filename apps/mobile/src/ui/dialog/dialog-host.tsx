@@ -3,6 +3,7 @@ import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 import { colors, radii, spacing } from '../theme';
 import { dialogStore, type DialogButton } from './dialog-store';
 import { useDialog } from './use-dialog';
+import { useT } from '../../i18n/use-language';
 
 function dismissIndex(buttons: DialogButton[]): number {
   return buttons.findIndex((button) => button.style === 'cancel');
@@ -10,6 +11,7 @@ function dismissIndex(buttons: DialogButton[]): number {
 
 export function DialogHost() {
   const dialog = useDialog();
+  const t = useT();
   if (!dialog) return null;
   const cancelIndex = dismissIndex(dialog.buttons);
   const dismiss = () => (cancelIndex >= 0 ? dialogStore.press(cancelIndex) : dialogStore.dismiss());
@@ -17,7 +19,7 @@ export function DialogHost() {
   return (
     <Modal visible transparent animationType="none" onRequestClose={dismiss} statusBarTranslucent navigationBarTranslucent>
       <Animated.View entering={FadeIn.duration(150)} style={styles.backdrop}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={dismiss} accessibilityLabel="Close" />
+        <Pressable style={StyleSheet.absoluteFill} onPress={dismiss} accessibilityLabel={t('common.close')} />
         <Animated.View entering={ZoomIn.duration(180).withInitialValues({ transform: [{ scale: 0.92 }] })} style={styles.card} accessibilityRole="alert">
           <Text style={styles.title}>{dialog.title}</Text>
           {dialog.message ? <Text style={styles.message}>{dialog.message}</Text> : null}
