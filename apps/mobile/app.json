@@ -12,7 +12,12 @@
       "permissions": [
         "android.permission.USE_EXACT_ALARM",
         "android.permission.SCHEDULE_EXACT_ALARM"
-      ]
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundColor": "#2a2f36",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
     },
     "plugins": [
       "expo-router",
@@ -26,6 +31,7 @@
       "eas": {
         "projectId": "e74cd5b9-ded9-4ff9-b74e-34d4d6ce95a8"
       }
-    }
+    },
+    "icon": "./assets/icon.png"
   }
 }
