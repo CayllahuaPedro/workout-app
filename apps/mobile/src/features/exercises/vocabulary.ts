@@ -52,3 +52,7 @@ export function normalizeMuscleGroup(text: string): MuscleGroup {
 export function formatMuscleGroup(group: MuscleGroup): string {
   return group.charAt(0).toUpperCase() + group.slice(1);
 }
+
+export function formatEquipment(equipment: Equipment): string {
+  return equipment.charAt(0).toUpperCase() + equipment.slice(1);
+}

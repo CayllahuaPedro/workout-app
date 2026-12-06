@@ -5,9 +5,9 @@ import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import type { Equipment, MuscleGroup } from '../../src/db/schema';
 import { useQuery } from '../../src/db/use-query';
-import { EquipmentChips } from '../../src/features/exercises/components/equipment-chips';
+import { EquipmentSelect } from '../../src/features/exercises/components/equipment-select';
 import { ExerciseRow } from '../../src/features/exercises/components/exercise-row';
-import { MuscleGroupChips } from '../../src/features/exercises/components/muscle-group-chips';
+import { MuscleGroupSelect } from '../../src/features/exercises/components/muscle-group-select';
 import { listExercises } from '../../src/features/exercises/exercise-repository';
 import { EmptyState } from '../../src/ui/empty-state';
 import { useEntrance } from '../../src/ui/motion/use-entrance';
@@ -43,8 +43,10 @@ export default function ExercisesScreen() {
       <Tabs.Screen options={{ headerRight: CreateExerciseButton }} />
       <View style={styles.filters}>
         <TextField placeholder="Search exercises" value={search} onChangeText={setSearch} />
-        <MuscleGroupChips value={muscleGroup} onChange={setMuscleGroup} allowAll />
-        <EquipmentChips value={equipment} onChange={setEquipment} allowAll />
+        <View style={styles.selects}>
+          <MuscleGroupSelect value={muscleGroup} onChange={setMuscleGroup} allowAll style={styles.select} />
+          <EquipmentSelect value={equipment} onChange={setEquipment} allowAll style={styles.select} />
+        </View>
       </View>
       <FlatList
         data={items}
@@ -63,6 +65,8 @@ export default function ExercisesScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  filters: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.xs },
+  filters: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.xs, gap: spacing.sm },
+  selects: { flexDirection: 'row', gap: spacing.sm },
+  select: { flex: 1 },
   headerButton: { paddingHorizontal: spacing.lg },
 });

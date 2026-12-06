@@ -9,10 +9,10 @@ import { colors, radii, spacing } from '../../../ui/theme';
 import { emptyDraft, resumeDraft, type ExerciseDraft } from '../exercise-draft';
 import { filterExercises } from '../exercise-filter';
 import type { Exercise } from '../exercise-repository';
-import { EquipmentChips } from './equipment-chips';
+import { EquipmentSelect } from './equipment-select';
 import { ExerciseForm } from './exercise-form';
 import { ExerciseRow } from './exercise-row';
-import { MuscleGroupChips } from './muscle-group-chips';
+import { MuscleGroupSelect } from './muscle-group-select';
 
 interface ExercisePickerModalProps {
   visible: boolean;
@@ -79,8 +79,10 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
               <Button label="Close" variant="secondary" onPress={close} />
             </View>
             <View style={styles.filters}>
-              <MuscleGroupChips value={muscleGroup} onChange={setMuscleGroup} allowAll />
-              <EquipmentChips value={equipment} onChange={setEquipment} allowAll />
+              <View style={styles.selects}>
+                <MuscleGroupSelect value={muscleGroup} onChange={setMuscleGroup} allowAll style={styles.select} />
+                <EquipmentSelect value={equipment} onChange={setEquipment} allowAll style={styles.select} />
+              </View>
             </View>
             <ExerciseOptionList options={options} onPick={pick} onCreate={openCreate} />
           </>
@@ -118,6 +120,8 @@ const styles = StyleSheet.create({
   search: { flex: 1 },
   title: { flex: 1, color: colors.text, fontWeight: '700', fontSize: 26 },
   filters: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
+  selects: { flexDirection: 'row', gap: spacing.sm },
+  select: { flex: 1 },
   createContent: { paddingBottom: spacing.xl, gap: spacing.md },
   empty: { padding: spacing.xl, gap: spacing.md, alignItems: 'center' },
   emptyText: { color: colors.textMuted },

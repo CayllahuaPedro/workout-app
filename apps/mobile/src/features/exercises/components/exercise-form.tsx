@@ -6,8 +6,8 @@ import { TextField } from '../../../ui/text-field';
 import { spacing } from '../../../ui/theme';
 import { canSaveDraft, type ExerciseDraft } from '../exercise-draft';
 import { createExercise, type Exercise } from '../exercise-repository';
-import { EquipmentChips } from './equipment-chips';
-import { MuscleGroupChips } from './muscle-group-chips';
+import { EquipmentSelect } from './equipment-select';
+import { MuscleGroupSelect } from './muscle-group-select';
 
 interface ExerciseFormProps {
   draft: ExerciseDraft;
@@ -27,9 +27,9 @@ export function ExerciseForm({ draft, onDraftChange, onSaved }: ExerciseFormProp
     <View style={styles.container}>
       <TextField placeholder="Name" value={draft.name} onChangeText={(name) => onDraftChange({ ...draft, name })} autoFocus />
       <AppText variant="label">Muscle group</AppText>
-      <MuscleGroupChips value={draft.muscleGroup} onChange={(muscleGroup) => onDraftChange({ ...draft, muscleGroup })} allowAll={false} />
+      <MuscleGroupSelect value={draft.muscleGroup} onChange={(muscleGroup) => onDraftChange({ ...draft, muscleGroup })} allowAll={false} />
       <AppText variant="label">Equipment</AppText>
-      <EquipmentChips
+      <EquipmentSelect
         value={draft.equipment}
         onChange={(equipment) => equipment && onDraftChange({ ...draft, equipment })}
         allowAll={false}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatMuscleGroup, mapDatasetEquipment, mapDatasetMuscle, normalizeMuscleGroup } from './vocabulary';
+import { formatEquipment, formatMuscleGroup, mapDatasetEquipment, mapDatasetMuscle, normalizeMuscleGroup } from './vocabulary';
 
 describe('vocabulary', () => {
   it.each([
@@ -49,5 +49,6 @@ describe('vocabulary', () => {
 
   it('formats for display', () => {
     expect(formatMuscleGroup('hamstrings')).toBe('Hamstrings');
+    expect(formatEquipment('bodyweight')).toBe('Bodyweight');
   });
 });
