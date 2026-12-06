@@ -2,18 +2,17 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Tabs } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
-import type { Equipment, MuscleGroup } from '../../src/db/schema';
+import { EQUIPMENT, MUSCLE_GROUPS, type Equipment, type MuscleGroup } from '../../src/db/schema';
 import { useQuery } from '../../src/db/use-query';
 import { alphabetSections } from '../../src/features/exercises/alphabet-sections';
-import { EquipmentSelect } from '../../src/features/exercises/components/equipment-select';
 import { ExerciseRow } from '../../src/features/exercises/components/exercise-row';
-import { MuscleGroupSelect } from '../../src/features/exercises/components/muscle-group-select';
-import { filterExercises } from '../../src/features/exercises/exercise-filter';
+import { filterExercises, toggleValue } from '../../src/features/exercises/exercise-filter';
 import { listExercises, type Exercise } from '../../src/features/exercises/exercise-repository';
 import { useExerciseName, useExerciseSearchNames, useT } from '../../src/i18n/use-language';
 import { BottomSheet } from '../../src/ui/bottom-sheet';
 import { Button } from '../../src/ui/button';
 import { EmptyState } from '../../src/ui/empty-state';
+import { PillGroup } from '../../src/ui/pill-group';
 import { colors, radii, spacing } from '../../src/ui/theme';
 
 interface HeaderActionsProps {
@@ -48,13 +47,16 @@ export default function ExercisesScreen() {
   const [searching, setSearching] = useState(false);
   const [search, setSearch] = useState('');
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | undefined>();
-  const [equipment, setEquipment] = useState<Equipment | undefined>();
-  const library = useQuery((ctx) => listExercises(ctx, { muscleGroup, equipment }), [muscleGroup, equipment]);
+  const [muscleGroups, setMuscleGroups] = useState<MuscleGroup[]>([]);
+  const [equipments, setEquipments] = useState<Equipment[]>([]);
+  const library = useQuery((ctx) => listExercises(ctx), []);
   const query = search.trim();
-  const matches = useMemo(() => (query ? filterExercises(library, { search: query }, searchNames) : []), [library, query, searchNames]);
-  const sections = useMemo(() => (query ? [] : alphabetSections(library, (item) => exerciseName(item.name))), [library, query, exerciseName]);
-  const filtering = muscleGroup !== undefined || equipment !== undefined;
+  const filtered = useMemo(
+    () => filterExercises(library, { search: query, muscleGroups, equipments }, searchNames),
+    [library, query, muscleGroups, equipments, searchNames],
+  );
+  const sections = useMemo(() => (query ? [] : alphabetSections(filtered, (item) => exerciseName(item.name))), [filtered, query, exerciseName]);
+  const filtering = muscleGroups.length > 0 || equipments.length > 0;
 
   function closeSearch() {
     setSearch('');
@@ -88,7 +90,7 @@ export default function ExercisesScreen() {
       )}
       {query ? (
         <FlatList
-          data={matches}
+          data={filtered}
           keyExtractor={(exercise) => exercise.id}
           keyboardShouldPersistTaps="handled"
           renderItem={({ item }) => <ExerciseRow exercise={item} onPress={() => open(item)} />}
@@ -108,15 +110,27 @@ export default function ExercisesScreen() {
       )}
       <BottomSheet visible={filtersOpen} title={t('exercises.filters')} onClose={() => setFiltersOpen(false)}>
         <View style={styles.filters}>
-          <MuscleGroupSelect value={muscleGroup} onChange={setMuscleGroup} allowAll />
-          <EquipmentSelect value={equipment} onChange={setEquipment} allowAll />
+          <Text style={styles.filterLabel}>{t('exercises.muscleGroup')}</Text>
+          <PillGroup
+            options={MUSCLE_GROUPS}
+            selected={muscleGroups}
+            formatLabel={(value) => t(`muscle.${value}`)}
+            onToggle={(value) => setMuscleGroups((current) => toggleValue(current, value))}
+          />
+          <Text style={styles.filterLabel}>{t('exercises.equipment')}</Text>
+          <PillGroup
+            options={EQUIPMENT}
+            selected={equipments}
+            formatLabel={(value) => t(`equipment.${value}`)}
+            onToggle={(value) => setEquipments((current) => toggleValue(current, value))}
+          />
           {filtering && (
             <Button
               label={t('exercises.clearFilters')}
               variant="secondary"
               onPress={() => {
-                setMuscleGroup(undefined);
-                setEquipment(undefined);
+                setMuscleGroups([]);
+                setEquipments([]);
               }}
             />
           )}
@@ -142,5 +156,6 @@ const styles = StyleSheet.create({
   },
   searchInput: { flex: 1, color: colors.text, fontSize: 16, paddingVertical: spacing.sm },
   sectionTitle: { color: colors.text, fontSize: 20, fontWeight: '700', paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.xs },
-  filters: { gap: spacing.md },
+  filters: { gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
+  filterLabel: { color: colors.textMuted, fontSize: 13, fontWeight: '600', marginTop: spacing.sm },
 });

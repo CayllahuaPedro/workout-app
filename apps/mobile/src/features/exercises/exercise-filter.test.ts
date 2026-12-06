@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Exercise } from './exercise-repository';
-import { filterExercises } from './exercise-filter';
+import { filterExercises, toggleValue } from './exercise-filter';
 
 function exercise(id: string, name: string, equipment: Exercise['equipment'], muscleGroup: Exercise['muscleGroup']): Exercise {
   return { id, name, equipment, muscleGroup, imageKey: null, isCustom: false, createdAt: 0, updatedAt: 0, deletedAt: null };
@@ -42,5 +42,20 @@ describe('filterExercises', () => {
   it('searches extra names such as translations and aliases', () => {
     const names = (item: Exercise) => (item.id === '4' ? [item.name, 'Press de banca plano', 'banco plano'] : [item.name]);
     expect(filterExercises(LIBRARY, { search: 'banco plano' }, names).map((e) => e.id)).toEqual(['4']);
+  });
+
+  it('keeps exercises matching any selected muscle and any selected equipment', () => {
+    expect(filterExercises(LIBRARY, { muscleGroups: ['biceps', 'chest'], equipments: ['barbell'] }).map((e) => e.id)).toEqual(['1', '4']);
+  });
+
+  it('treats empty selections as no filter', () => {
+    expect(filterExercises(LIBRARY, { muscleGroups: [], equipments: [] })).toHaveLength(4);
+  });
+});
+
+describe('toggleValue', () => {
+  it('adds a missing value and removes a present one', () => {
+    expect(toggleValue(['chest'], 'back')).toEqual(['chest', 'back']);
+    expect(toggleValue(['chest', 'back'], 'chest')).toEqual(['back']);
   });
 });
