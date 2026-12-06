@@ -1,14 +1,12 @@
 export type KeypadKey = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '.' | 'backspace';
 
-const MAX_LENGTH = 5;
-
-export function applyKey(text: string, key: KeypadKey, { decimal }: { decimal: boolean }): string {
+export function applyKey(text: string, key: KeypadKey, { decimal, maxLength = 5 }: { decimal: boolean; maxLength?: number }): string {
   if (key === 'backspace') return text.slice(0, -1);
   if (key === '.') {
     if (!decimal || text.includes('.')) return text;
     return text === '' ? '0.' : `${text}.`;
   }
-  if (text.length >= MAX_LENGTH) return text;
+  if (text.length >= maxLength) return text;
   return text === '0' ? key : text + key;
 }
 

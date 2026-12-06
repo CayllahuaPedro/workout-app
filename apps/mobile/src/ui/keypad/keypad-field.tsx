@@ -10,9 +10,10 @@ interface KeypadFieldProps extends Omit<TextInputProps, 'value' | 'onChangeText'
   order: number[];
   value: string;
   onChangeText(text: string): void;
+  format?(text: string): string;
 }
 
-export function KeypadField({ fieldId, kind, order, value, onChangeText, onFocus, onBlur, style, ...rest }: KeypadFieldProps) {
+export function KeypadField({ fieldId, kind, order, value, onChangeText, format, onFocus, onBlur, style, ...rest }: KeypadFieldProps) {
   const ref = useRef<TextInput>(null);
   const text = useRef(value);
   const change = useRef(onChangeText);
@@ -49,7 +50,7 @@ export function KeypadField({ fieldId, kind, order, value, onChangeText, onFocus
   return (
     <TextInput
       ref={ref}
-      value={value}
+      value={format ? format(value) : value}
       showSoftInputOnFocus={false}
       caretHidden
       style={[style, styles.field, focused && styles.focused]}

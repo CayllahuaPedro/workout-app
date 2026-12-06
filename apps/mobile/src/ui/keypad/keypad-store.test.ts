@@ -60,6 +60,21 @@ describe('keypad store', () => {
     expect(reps.setText).toHaveBeenLastCalledWith('7');
   });
 
+  it('edits durations as clock digits stepping by 15 seconds', () => {
+    const rest = field('t', [0, 9, 0], 'duration', '130');
+    store.register(rest);
+    store.focused('t');
+
+    store.press('.');
+    store.step(1);
+    store.press('5');
+    store.press('5');
+
+    expect(rest.setText).toHaveBeenNthCalledWith(1, '130');
+    expect(rest.setText).toHaveBeenNthCalledWith(2, '145');
+    expect(rest.setText).toHaveBeenLastCalledWith('1455');
+  });
+
   it('moves to the next field in order regardless of registration order', () => {
     const second = field('b', [0, 1, 0]);
     const first = field('a', [0, 0, 1]);

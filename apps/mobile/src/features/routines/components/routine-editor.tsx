@@ -5,18 +5,16 @@ import { Stack } from 'expo-router';
 import { textStyles } from '../../../ui/app-text';
 import { Button } from '../../../ui/button';
 import { columnHeaderStyle, ExerciseSetsCard } from '../../../ui/exercise-sets-card';
-import { formatClock } from '../../../ui/format';
 import { haptics } from '../../../ui/haptics';
 import { KeypadScrollView } from '../../../ui/keypad/keypad-scroll-view';
 import { ReorderList } from '../../../ui/reorder-list';
-import { Stepper } from '../../../ui/stepper';
 import { colors, spacing } from '../../../ui/theme';
 import { ExercisePickerModal } from '../../exercises/components/exercise-picker-modal';
 import type { Exercise } from '../../exercises/exercise-repository';
-import { MAX_REST_SECONDS, MIN_REST_SECONDS } from '../../settings/settings-repository';
 import { columnStyles } from '../../workouts/components/set-row-view';
 import type { RoutineDetail, RoutineExerciseInput, RoutineSetInput } from '../routine-repository';
 import { appendTemplateSet } from '../template-sets';
+import { RestTimerField } from './rest-timer-field';
 import { TemplateSetRow } from './template-set-row';
 
 export interface RoutineDraft {
@@ -128,13 +126,10 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
               }
               footer={
                 <View style={styles.rest}>
-                  <Stepper
-                    label="Rest timer"
-                    value={item.restSeconds ?? defaultRestSeconds}
-                    step={15}
-                    min={MIN_REST_SECONDS}
-                    max={MAX_REST_SECONDS}
-                    format={formatClock}
+                  <RestTimerField
+                    fieldId={`routine-rest-${item.exerciseId}`}
+                    order={[index, Number.MAX_SAFE_INTEGER]}
+                    seconds={item.restSeconds ?? defaultRestSeconds}
                     onChange={(restSeconds) => update(index, (current) => ({ ...current, restSeconds }))}
                   />
                 </View>

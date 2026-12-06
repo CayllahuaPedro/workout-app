@@ -1,8 +1,9 @@
+import { stepDuration } from './duration-input';
 import { applyKey, stepValue, type KeypadKey } from './keypad-input';
 
 export interface KeypadField {
   id: string;
-  kind: 'weight' | 'reps';
+  kind: 'weight' | 'reps' | 'duration';
   order: number[];
   getText(): string;
   setText(text: string): void;
@@ -11,7 +12,7 @@ export interface KeypadField {
   takeFreshInput(): boolean;
 }
 
-const STEP = { weight: 2.5, reps: 1 } as const;
+const STEP = { weight: 2.5, reps: 1, duration: 15 } as const;
 
 function compareOrder(a: number[], b: number[]): number {
   for (let i = 0; i < Math.max(a.length, b.length); i += 1) {
@@ -59,11 +60,13 @@ export function createKeypadStore() {
       const field = active();
       if (!field) return;
       const base = field.takeFreshInput() ? '' : field.getText();
-      field.setText(applyKey(base, key, { decimal: field.kind === 'weight' }));
+      field.setText(applyKey(base, key, { decimal: field.kind === 'weight', maxLength: field.kind === 'duration' ? 4 : 5 }));
     },
     step(sign: 1 | -1) {
       const field = active();
-      if (field) field.setText(stepValue(field.getText(), sign * STEP[field.kind]));
+      if (!field) return;
+      const delta = sign * STEP[field.kind];
+      field.setText(field.kind === 'duration' ? stepDuration(field.getText(), delta) : stepValue(field.getText(), delta));
     },
     next() {
       const current = active();

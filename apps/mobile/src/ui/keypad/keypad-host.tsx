@@ -16,6 +16,12 @@ const ROWS: KeypadKey[][] = [
   ['.', '0', 'backspace'],
 ];
 
+const STEP_LABELS = {
+  weight: { minus: 'Minus 2.5 kilograms', plus: 'Plus 2.5 kilograms' },
+  reps: { minus: 'Minus one rep', plus: 'Plus one rep' },
+  duration: { minus: 'Minus 15 seconds', plus: 'Plus 15 seconds' },
+} as const;
+
 export function KeypadHost() {
   const kind = useKeypadKind();
   const insets = useSafeAreaInsets();
@@ -47,10 +53,10 @@ export function KeypadHost() {
           <Ionicons name="chevron-down" size={24} color={colors.text} />
         </Key>
         <View style={styles.stepCell}>
-          <Key label={kind === 'weight' ? 'Minus 2.5 kilograms' : 'Minus one rep'} onPress={() => keypadStore.step(-1)}>
+          <Key label={STEP_LABELS[kind].minus} onPress={() => keypadStore.step(-1)}>
             <Ionicons name="remove" size={24} color={colors.text} />
           </Key>
-          <Key label={kind === 'weight' ? 'Plus 2.5 kilograms' : 'Plus one rep'} onPress={() => keypadStore.step(1)}>
+          <Key label={STEP_LABELS[kind].plus} onPress={() => keypadStore.step(1)}>
             <Ionicons name="add" size={24} color={colors.text} />
           </Key>
         </View>
