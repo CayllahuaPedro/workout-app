@@ -1,5 +1,4 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Alert } from 'react-native';
 import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery } from '../../src/db/use-query';
 import { listExercises } from '../../src/features/exercises/exercise-repository';
@@ -7,6 +6,7 @@ import { RoutineEditor, type RoutineDraft } from '../../src/features/routines/co
 import { deleteRoutine, getRoutineDetail, saveRoutine } from '../../src/features/routines/routine-repository';
 import { getDefaultRestSeconds } from '../../src/features/settings/settings-repository';
 import { EmptyState } from '../../src/ui/empty-state';
+import { showDialog } from '../../src/ui/dialog/dialog-store';
 
 export default function RoutineScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -21,7 +21,7 @@ export default function RoutineScreen() {
   }
 
   function remove() {
-    Alert.alert('Delete routine?', 'Past workouts are kept.', [
+    showDialog('Delete routine?', 'Past workouts are kept.', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Delete',

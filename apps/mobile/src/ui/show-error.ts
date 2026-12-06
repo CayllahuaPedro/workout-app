@@ -1,5 +1,5 @@
-import { Alert } from 'react-native';
+import { showDialog } from './dialog/dialog-store';
 
 export function showError(error: unknown): void {
-  Alert.alert('Something went wrong', error instanceof Error ? error.message : String(error));
+  showDialog('Something went wrong', error instanceof Error ? error.message : String(error));
 }

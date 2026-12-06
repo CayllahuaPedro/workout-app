@@ -9,6 +9,7 @@ import { appContext, db } from '../src/db/client';
 import { prepareExerciseLibrary } from '../src/features/exercises/catalog/prepare-exercise-library';
 import { setupRestTimerNotifications } from '../src/features/rest-timer/rest-timer-notifications';
 import { restTimerStore } from '../src/features/rest-timer/rest-timer-store';
+import { DialogHost } from '../src/ui/dialog/dialog-host';
 import { colors, spacing } from '../src/ui/theme';
 
 export default function RootLayout() {
@@ -61,6 +62,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="workout/[id]" options={{ animation: 'slide_from_bottom' }} />
       </Stack>
+      <DialogHost />
     </GestureHandlerRootView>
   );
 }

@@ -1,7 +1,7 @@
 import type { PreviousSet } from '@workout/domain';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, StyleSheet } from 'react-native';
+import { KeyboardAvoidingView, StyleSheet } from 'react-native';
 import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery, useQueryByDeps } from '../../src/db/use-query';
 import { ExercisePickerModal } from '../../src/features/exercises/components/exercise-picker-modal';
@@ -35,6 +35,7 @@ import { EmptyState } from '../../src/ui/empty-state';
 import { haptics } from '../../src/ui/haptics';
 import { ReorderList } from '../../src/ui/reorder-list';
 import { showError } from '../../src/ui/show-error';
+import { showDialog } from '../../src/ui/dialog/dialog-store';
 
 export default function WorkoutScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -79,7 +80,7 @@ export default function WorkoutScreen() {
       remove();
       return;
     }
-    Alert.alert(`Remove ${exercise.exerciseName}?`, 'Its checked sets will be deleted from this workout.', [
+    showDialog(`Remove ${exercise.exerciseName}?`, 'Its checked sets will be deleted from this workout.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Remove', style: 'destructive', onPress: remove },
     ]);
@@ -91,7 +92,7 @@ export default function WorkoutScreen() {
   }
 
   function finish() {
-    Alert.alert('Finish workout?', 'Sets that are not checked will be removed.', [
+    showDialog('Finish workout?', 'Sets that are not checked will be removed.', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Finish',
@@ -106,7 +107,7 @@ export default function WorkoutScreen() {
   }
 
   function remove(title: string) {
-    Alert.alert(title, 'This workout will be deleted.', [
+    showDialog(title, 'This workout will be deleted.', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Delete',

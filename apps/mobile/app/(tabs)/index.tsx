@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery } from '../../src/db/use-query';
@@ -16,6 +16,7 @@ import { EmptyState } from '../../src/ui/empty-state';
 import { fadeOut, layoutSpring } from '../../src/ui/motion/presets';
 import { useEntrance } from '../../src/ui/motion/use-entrance';
 import { colors, spacing } from '../../src/ui/theme';
+import { showDialog } from '../../src/ui/dialog/dialog-store';
 
 function pairs<T>(items: T[]): T[][] {
   const rows: T[][] = [];
@@ -52,7 +53,7 @@ export default function TrainScreen() {
     const routine = menuRoutine;
     closeMenu();
     if (!routine) return;
-    Alert.alert(`Delete ${routine.name}?`, 'Past workouts are kept.', [
+    showDialog(`Delete ${routine.name}?`, 'Past workouts are kept.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Delete', style: 'destructive', onPress: () => attemptMutation((ctx) => deleteRoutine(ctx, routine.id)) },
     ]);
@@ -64,7 +65,7 @@ export default function TrainScreen() {
 
   function start(routineId?: string) {
     if (activeWorkoutId) {
-      Alert.alert('Workout in progress', 'Finish or discard it before starting another one.', [
+      showDialog('Workout in progress', 'Finish or discard it before starting another one.', [
         { text: 'Cancel', style: 'cancel' },
         { text: 'Resume', onPress: () => resume(activeWorkoutId) },
       ]);
