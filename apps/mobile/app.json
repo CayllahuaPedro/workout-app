@@ -24,7 +24,8 @@
       "expo-sqlite",
       "expo-notifications",
       "expo-secure-store",
-      "expo-font"
+      "expo-font",
+      "./plugins/with-plain-navigation-bar"
     ],
     "extra": {
       "router": {},
