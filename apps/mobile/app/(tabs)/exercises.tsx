@@ -1,75 +1,146 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Tabs } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
-import Animated from 'react-native-reanimated';
+import { FlatList, Pressable, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { Equipment, MuscleGroup } from '../../src/db/schema';
 import { useQuery } from '../../src/db/use-query';
+import { alphabetSections } from '../../src/features/exercises/alphabet-sections';
 import { EquipmentSelect } from '../../src/features/exercises/components/equipment-select';
 import { ExerciseRow } from '../../src/features/exercises/components/exercise-row';
 import { MuscleGroupSelect } from '../../src/features/exercises/components/muscle-group-select';
 import { filterExercises } from '../../src/features/exercises/exercise-filter';
-import { listExercises } from '../../src/features/exercises/exercise-repository';
-import { useExerciseSearchNames, useT } from '../../src/i18n/use-language';
+import { listExercises, type Exercise } from '../../src/features/exercises/exercise-repository';
+import { useExerciseName, useExerciseSearchNames, useT } from '../../src/i18n/use-language';
+import { BottomSheet } from '../../src/ui/bottom-sheet';
+import { Button } from '../../src/ui/button';
 import { EmptyState } from '../../src/ui/empty-state';
-import { useEntrance } from '../../src/ui/motion/use-entrance';
-import { TextField } from '../../src/ui/text-field';
-import { colors, spacing } from '../../src/ui/theme';
+import { colors, radii, spacing } from '../../src/ui/theme';
 
-function CreateExerciseButton() {
+interface HeaderActionsProps {
+  filtering: boolean;
+  onSearch(): void;
+  onFilter(): void;
+}
+
+function HeaderActions({ filtering, onSearch, onFilter }: HeaderActionsProps) {
   const t = useT();
   return (
-    <Pressable
-      onPress={() => router.push('/exercise/new')}
-      accessibilityRole="button"
-      accessibilityLabel={t('exercises.create')}
-      hitSlop={spacing.sm}
-      style={styles.headerButton}
-    >
-      <Ionicons name="add" size={26} color={colors.accent} />
+    <View style={styles.headerActions}>
+      <HeaderIcon name="search" label={t('exercises.search')} onPress={onSearch} />
+      <HeaderIcon name={filtering ? 'funnel' : 'funnel-outline'} active={filtering} label={t('exercises.filters')} onPress={onFilter} />
+      <HeaderIcon name="add" label={t('exercises.create')} onPress={() => router.push('/exercise/new')} />
+    </View>
+  );
+}
+
+function HeaderIcon({ name, label, active, onPress }: { name: keyof typeof Ionicons.glyphMap; label: string; active?: boolean; onPress(): void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={spacing.sm} style={styles.headerIcon}>
+      <Ionicons name={name} size={24} color={active ? colors.accent : colors.text} />
     </Pressable>
   );
 }
 
 export default function ExercisesScreen() {
   const t = useT();
+  const exerciseName = useExerciseName();
+  const searchNames = useExerciseSearchNames();
+  const [searching, setSearching] = useState(false);
   const [search, setSearch] = useState('');
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | undefined>();
-  const entrance = useEntrance(false);
   const [equipment, setEquipment] = useState<Equipment | undefined>();
   const library = useQuery((ctx) => listExercises(ctx, { muscleGroup, equipment }), [muscleGroup, equipment]);
-  const searchNames = useExerciseSearchNames();
-  const items = useMemo(() => filterExercises(library, { search }, searchNames), [library, search, searchNames]);
+  const query = search.trim();
+  const matches = useMemo(() => (query ? filterExercises(library, { search: query }, searchNames) : []), [library, query, searchNames]);
+  const sections = useMemo(() => (query ? [] : alphabetSections(library, (item) => exerciseName(item.name))), [library, query, exerciseName]);
+  const filtering = muscleGroup !== undefined || equipment !== undefined;
+
+  function closeSearch() {
+    setSearch('');
+    setSearching(false);
+  }
+
+  const open = (item: Exercise) => router.push(`/exercise/${item.id}`);
+  const empty = <EmptyState message={t('exercises.noMatch')} />;
 
   return (
     <View style={styles.container}>
-      <Tabs.Screen options={{ headerRight: CreateExerciseButton }} />
-      <View style={styles.filters}>
-        <TextField placeholder={t('exercises.search')} value={search} onChangeText={setSearch} />
-        <View style={styles.selects}>
-          <MuscleGroupSelect value={muscleGroup} onChange={setMuscleGroup} allowAll style={styles.select} />
-          <EquipmentSelect value={equipment} onChange={setEquipment} allowAll style={styles.select} />
-        </View>
-      </View>
-      <FlatList
-        data={items}
-        keyExtractor={(exercise) => exercise.id}
-        keyboardShouldPersistTaps="handled"
-        renderItem={({ item, index }) => (
-          <Animated.View entering={entrance(index)}>
-            <ExerciseRow exercise={item} onPress={() => router.push(`/exercise/${item.id}`)} />
-          </Animated.View>
-        )}
-        ListEmptyComponent={<EmptyState message={t('exercises.noMatch')} />}
+      <Tabs.Screen
+        options={{ headerRight: () => <HeaderActions filtering={filtering} onSearch={() => setSearching(true)} onFilter={() => setFiltersOpen(true)} /> }}
       />
+      {searching && (
+        <View style={styles.searchBar}>
+          <Ionicons name="search" size={18} color={colors.textMuted} />
+          <TextInput
+            autoFocus
+            value={search}
+            onChangeText={setSearch}
+            placeholder={t('exercises.search')}
+            placeholderTextColor={colors.textMuted}
+            style={styles.searchInput}
+            returnKeyType="search"
+          />
+          <Pressable onPress={closeSearch} accessibilityRole="button" accessibilityLabel={t('exercises.closeSearch')} hitSlop={spacing.sm}>
+            <Ionicons name="close" size={20} color={colors.textMuted} />
+          </Pressable>
+        </View>
+      )}
+      {query ? (
+        <FlatList
+          data={matches}
+          keyExtractor={(exercise) => exercise.id}
+          keyboardShouldPersistTaps="handled"
+          renderItem={({ item }) => <ExerciseRow exercise={item} onPress={() => open(item)} />}
+          ListEmptyComponent={empty}
+        />
+      ) : (
+        <SectionList
+          sections={sections}
+          keyExtractor={(exercise) => exercise.id}
+          keyboardShouldPersistTaps="handled"
+          stickySectionHeadersEnabled={false}
+          initialNumToRender={20}
+          renderSectionHeader={({ section }) => <Text style={styles.sectionTitle}>{section.title}</Text>}
+          renderItem={({ item }) => <ExerciseRow exercise={item} onPress={() => open(item)} />}
+          ListEmptyComponent={empty}
+        />
+      )}
+      <BottomSheet visible={filtersOpen} title={t('exercises.filters')} onClose={() => setFiltersOpen(false)}>
+        <View style={styles.filters}>
+          <MuscleGroupSelect value={muscleGroup} onChange={setMuscleGroup} allowAll />
+          <EquipmentSelect value={equipment} onChange={setEquipment} allowAll />
+          {filtering && (
+            <Button
+              label={t('exercises.clearFilters')}
+              variant="secondary"
+              onPress={() => {
+                setMuscleGroup(undefined);
+                setEquipment(undefined);
+              }}
+            />
+          )}
+        </View>
+      </BottomSheet>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  filters: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.xs, gap: spacing.sm },
-  selects: { flexDirection: 'row', gap: spacing.sm },
-  select: { flex: 1 },
-  headerButton: { paddingHorizontal: spacing.lg },
+  headerActions: { flexDirection: 'row', alignItems: 'center', paddingRight: spacing.sm },
+  headerIcon: { paddingHorizontal: spacing.md },
+  searchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginHorizontal: spacing.lg,
+    marginTop: spacing.sm,
+    paddingHorizontal: spacing.md,
+    backgroundColor: colors.surface,
+    borderRadius: radii.md,
+  },
+  searchInput: { flex: 1, color: colors.text, fontSize: 16, paddingVertical: spacing.sm },
+  sectionTitle: { color: colors.text, fontSize: 20, fontWeight: '700', paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.xs },
+  filters: { gap: spacing.md },
 });
