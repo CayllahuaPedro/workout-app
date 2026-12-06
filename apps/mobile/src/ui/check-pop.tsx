@@ -10,7 +10,7 @@ export function CheckPop({ active, children }: { active: boolean; children: Reac
   useEffect(() => {
     const turnedOn = active && !wasActive.current;
     wasActive.current = active;
-    if (turnedOn) scale.value = withSequence(withTiming(0.6, { duration: 60 }), withSpring(1, { damping: 8, stiffness: SPRING.stiffness }));
+    if (turnedOn) scale.value = withSequence(withTiming(0.85, { duration: 60 }), withSpring(1, SPRING));
   }, [active, scale]);
 
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));

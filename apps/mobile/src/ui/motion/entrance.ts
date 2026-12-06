@@ -1,4 +1,4 @@
-export const MOTION = { staggerMs: 40, maxCascadeItems: 10, cascadeWindowMs: 450 } as const;
+export const MOTION = { staggerMs: 20, maxCascadeItems: 10, cascadeWindowMs: 300 } as const;
 
 export type Entrance = { kind: 'cascade'; delayMs: number } | { kind: 'spring' } | null;
 

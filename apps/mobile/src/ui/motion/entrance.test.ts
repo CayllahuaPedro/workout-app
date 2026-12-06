@@ -4,16 +4,16 @@ import { entranceFor, MOTION } from './entrance';
 describe('entranceFor', () => {
   it('cascades the first rows with a stagger right after mount', () => {
     expect(entranceFor({ index: 0, msSinceMount: 0, animateNew: true })).toEqual({ kind: 'cascade', delayMs: 0 });
-    expect(entranceFor({ index: 3, msSinceMount: 0, animateNew: false })).toEqual({ kind: 'cascade', delayMs: 120 });
+    expect(entranceFor({ index: 3, msSinceMount: 0, animateNew: false })).toEqual({ kind: 'cascade', delayMs: 60 });
   });
 
   it('does not animate rows past the cascade cap', () => {
     expect(entranceFor({ index: 10, msSinceMount: 0, animateNew: true })).toBeNull();
   });
 
-  it('starts the last cascaded row within 400 ms', () => {
+  it('starts the last cascaded row within 200 ms', () => {
     const last = entranceFor({ index: MOTION.maxCascadeItems - 1, msSinceMount: 0, animateNew: true });
-    expect(last).toEqual({ kind: 'cascade', delayMs: 360 });
+    expect(last).toEqual({ kind: 'cascade', delayMs: 180 });
   });
 
   it('springs in rows added after the cascade window only when asked', () => {
