@@ -1,13 +1,14 @@
 import { useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stack } from 'expo-router';
 import { textStyles } from '../../../ui/app-text';
 import { Button } from '../../../ui/button';
+import { ReorderOverlay } from '../../../ui/drag-reorder/reorder-overlay';
+import { useDragReorder } from '../../../ui/drag-reorder/use-drag-reorder';
 import { columnHeaderStyle, ExerciseSetsCard } from '../../../ui/exercise-sets-card';
-import { haptics } from '../../../ui/haptics';
 import { KeypadScrollView } from '../../../ui/keypad/keypad-scroll-view';
-import { ReorderList } from '../../../ui/reorder-list';
 import { colors, spacing } from '../../../ui/theme';
 import { ExercisePickerModal } from '../../exercises/components/exercise-picker-modal';
 import type { Exercise } from '../../exercises/exercise-repository';
@@ -45,12 +46,15 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
       initial?.exercises.map(({ exerciseId, restSeconds, sets }) => ({ exerciseId, restSeconds, sets, setKeys: keys(sets.length) })) ?? [],
   );
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [reordering, setReordering] = useState(false);
   const insets = useSafeAreaInsets();
   const t = useT();
   const exerciseName = useExerciseName();
   const namesById = new Map(exercises.map((exercise) => [exercise.id, exerciseName(exercise.name)]));
   const unknownExercise = t('routines.unknownExercise');
+  const reorder = useDragReorder(
+    items.map((item) => ({ id: item.exerciseId, name: namesById.get(item.exerciseId) ?? unknownExercise })),
+    (orderedIds) => setItems((current) => orderedIds.map((id) => current.find((item) => item.exerciseId === id)!)),
+  );
 
   function update(index: number, change: (item: EditorItem) => EditorItem) {
     setItems((current) => current.map((item, i) => (i === index ? change(item) : item)));
@@ -72,15 +76,6 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
     }));
   }
 
-  function startReorder() {
-    haptics.light();
-    setReordering(true);
-  }
-
-  function reorder(orderedIds: string[]) {
-    setItems((current) => orderedIds.map((id) => current.find((item) => item.exerciseId === id)!));
-  }
-
   function save() {
     onSave({
       name,
@@ -89,22 +84,15 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
     });
   }
 
-  const header = reordering ? (
-    <Button label={t('common.done')} variant="secondary" onPress={() => setReordering(false)} />
-  ) : (
-    <Button label={t('common.save')} variant="secondary" onPress={save} />
-  );
-
   return (
     <View style={styles.container}>
-      <Stack.Screen options={{ headerTitleAlign: 'center', headerRight: () => header }} />
-      {reordering ? (
-        <ReorderList
-          items={items.map((item) => ({ id: item.exerciseId, name: namesById.get(item.exerciseId) ?? unknownExercise }))}
-          onReorder={reorder}
-        />
-      ) : (
-        <KeypadScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 120 }]} keyboardShouldPersistTaps="handled">
+      <Stack.Screen options={{ headerTitleAlign: 'center', headerRight: () => <Button label={t('common.save')} variant="secondary" onPress={save} /> }} />
+      <Animated.View style={[styles.container, reorder.contentStyle]}>
+        <KeypadScrollView
+          contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 120 }]}
+          keyboardShouldPersistTaps="handled"
+          scrollEnabled={!reorder.dragging}
+        >
           <TextInput
             style={[textStyles.display, styles.name]}
             placeholder={t('routines.name')}
@@ -119,7 +107,7 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
               name={namesById.get(item.exerciseId) ?? unknownExercise}
               onAddSet={() => addSet(index)}
               onRemove={() => setItems((current) => current.filter((_, i) => i !== index))}
-              onStartReorder={startReorder}
+              reorderGesture={reorder.gesture(index)}
               columns={
                 <View style={columnStyles.row}>
                   <Text style={[columnStyles.set, columnHeaderStyle]}>{t('workout.columnSet')}</Text>
@@ -158,7 +146,8 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
             {onDelete && <Button label={t('routines.delete')} variant="danger" onPress={onDelete} />}
           </View>
         </KeypadScrollView>
-      )}
+      </Animated.View>
+      <ReorderOverlay {...reorder.overlay} />
       <ExercisePickerModal
         visible={pickerOpen}
         exercises={exercises}

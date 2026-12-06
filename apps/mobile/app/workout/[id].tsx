@@ -2,6 +2,7 @@ import type { PreviousSet } from '@workout/domain';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, StyleSheet } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery, useQueryByDeps } from '../../src/db/use-query';
 import { ExercisePickerModal } from '../../src/features/exercises/components/exercise-picker-modal';
@@ -33,7 +34,8 @@ import { AppText } from '../../src/ui/app-text';
 import { Button } from '../../src/ui/button';
 import { EmptyState } from '../../src/ui/empty-state';
 import { haptics } from '../../src/ui/haptics';
-import { ReorderList } from '../../src/ui/reorder-list';
+import { ReorderOverlay } from '../../src/ui/drag-reorder/reorder-overlay';
+import { useDragReorder } from '../../src/ui/drag-reorder/use-drag-reorder';
 import { showError } from '../../src/ui/show-error';
 import { showDialog } from '../../src/ui/dialog/dialog-store';
 import { useExerciseName, useT } from '../../src/i18n/use-language';
@@ -43,7 +45,6 @@ export default function WorkoutScreen() {
   const workout = useQuery((ctx) => getWorkoutDetail(ctx, id), [id]);
   const defaultRestSeconds = useQuery(getDefaultRestSeconds, []);
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [reordering, setReordering] = useState(false);
   const exercises = useQuery((ctx) => (pickerOpen ? listExercises(ctx) : []), [pickerOpen]);
   const exerciseIdsKey = workout?.exercises.map((exercise) => exercise.exerciseId).join(',') ?? '';
   const previousByExercise = useQueryByDeps(
@@ -59,6 +60,12 @@ export default function WorkoutScreen() {
   const restTimer = useRestTimer();
   const t = useT();
   const exerciseName = useExerciseName();
+  const reorder = useDragReorder(
+    (workout?.exercises ?? []).map((exercise) => ({ id: exercise.id, name: exerciseName(exercise.exerciseName) })),
+    (orderedIds) => {
+      if (workout) attemptMutation((ctx) => reorderWorkoutExercises(ctx, workout.id, orderedIds));
+    },
+  );
 
   if (!workout) return <EmptyState message={t('workout.notFound')} />;
 
@@ -87,11 +94,6 @@ export default function WorkoutScreen() {
       { text: t('common.cancel'), style: 'cancel' },
       { text: t('common.remove'), style: 'destructive', onPress: remove },
     ]);
-  }
-
-  function startReorder() {
-    haptics.light();
-    setReordering(true);
   }
 
   function finish() {
@@ -131,21 +133,13 @@ export default function WorkoutScreen() {
           title: isActive ? '' : workout.name,
           headerTitleAlign: 'center',
           headerTitle: isActive ? () => <ElapsedTime startedAt={workout.startedAt} /> : undefined,
-          headerRight: reordering
-            ? () => <Button label={t('common.done')} variant="secondary" onPress={() => setReordering(false)} />
-            : isActive
-              ? () => <Button label={t('workout.finish')} variant="secondary" onPress={finish} />
-              : undefined,
+          headerRight: isActive ? () => <Button label={t('workout.finish')} variant="secondary" onPress={finish} /> : undefined,
         }}
       />
-      {reordering ? (
-        <ReorderList
-          items={workout.exercises.map((exercise) => ({ id: exercise.id, name: exerciseName(exercise.exerciseName) }))}
-          onReorder={(orderedIds) => attemptMutation((ctx) => reorderWorkoutExercises(ctx, workoutId, orderedIds))}
-        />
-      ) : (
+      <Animated.View style={[styles.container, reorder.contentStyle]}>
         <WorkoutEditor
-          onStartReorder={startReorder}
+          reorderGesture={reorder.gesture}
+          scrollEnabled={!reorder.dragging}
           workout={workout}
           previousByExercise={previousByExercise}
           onUpdateSet={(setId, patch) => attemptMutation((ctx) => updateSet(ctx, setId, patch))}
@@ -163,7 +157,8 @@ export default function WorkoutScreen() {
             )
           }
         />
-      )}
+      </Animated.View>
+      <ReorderOverlay {...reorder.overlay} />
       {isActive && restTimer.timer && (
         <RestTimerBar timer={restTimer.timer} remainingSeconds={restTimer.remaining} onAdjust={restTimer.adjust} onSkip={restTimer.skip} />
       )}

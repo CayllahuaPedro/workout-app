@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { GestureDetector, type PanGesture } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import { AppText } from './app-text';
 import { Card } from './card';
@@ -15,19 +16,21 @@ interface ExerciseSetsCardProps {
   footer?: ReactNode;
   onAddSet(): void;
   onRemove(): void;
-  onStartReorder(): void;
+  reorderGesture: PanGesture;
 }
 
-export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, onRemove, onStartReorder }: ExerciseSetsCardProps) {
+export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, onRemove, reorderGesture }: ExerciseSetsCardProps) {
   const t = useT();
   return (
     <Card style={styles.card}>
       <View style={styles.header}>
-        <Pressable style={styles.titleButton} onLongPress={onStartReorder} delayLongPress={300} accessibilityHint={t('workout.holdToReorder')}>
-          <AppText variant="title" style={styles.title} numberOfLines={1}>
-            {name}
-          </AppText>
-        </Pressable>
+        <GestureDetector gesture={reorderGesture}>
+          <View style={styles.titleButton} accessible accessibilityHint={t('workout.holdToReorder')}>
+            <AppText variant="title" style={styles.title} numberOfLines={1}>
+              {name}
+            </AppText>
+          </View>
+        </GestureDetector>
         <Pressable accessibilityLabel={t('workout.removeExercise', { name })} onPress={onRemove} hitSlop={8}>
           <Ionicons name="trash-outline" size={20} color={colors.textMuted} />
         </Pressable>

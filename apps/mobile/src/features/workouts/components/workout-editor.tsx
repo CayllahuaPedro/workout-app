@@ -1,5 +1,6 @@
 import type { PreviousSet } from '@workout/domain';
 import type { ReactNode } from 'react';
+import type { PanGesture } from 'react-native-gesture-handler';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { Button } from '../../../ui/button';
@@ -21,7 +22,8 @@ interface WorkoutEditorProps {
   onRemoveSet(setId: string): void;
   onRemoveExercise(workoutExerciseId: string): void;
   onAddExercise(): void;
-  onStartReorder(): void;
+  reorderGesture(index: number): PanGesture;
+  scrollEnabled: boolean;
   header?: ReactNode;
   footer: ReactNode;
 }
@@ -35,14 +37,15 @@ export function WorkoutEditor({
   onRemoveSet,
   onRemoveExercise,
   onAddExercise,
-  onStartReorder,
+  reorderGesture,
+  scrollEnabled,
   header,
   footer,
 }: WorkoutEditorProps) {
   const entrance = useEntrance(true);
   const t = useT();
   return (
-    <KeypadScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+    <KeypadScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" scrollEnabled={scrollEnabled}>
       {header}
       {workout.exercises.map((exercise, index) => (
         <Animated.View key={exercise.id} entering={entrance(index)} exiting={fadeOut} layout={layoutSpring}>
@@ -55,7 +58,7 @@ export function WorkoutEditor({
             onAddSet={() => onAddSet(exercise.id)}
             onRemoveSet={onRemoveSet}
             onRemove={() => onRemoveExercise(exercise.id)}
-            onStartReorder={onStartReorder}
+            reorderGesture={reorderGesture(index)}
           />
         </Animated.View>
       ))}

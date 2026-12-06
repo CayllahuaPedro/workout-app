@@ -1,4 +1,5 @@
 import type { PreviousSet } from '@workout/domain';
+import type { PanGesture } from 'react-native-gesture-handler';
 import { Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { columnHeaderStyle, ExerciseSetsCard } from '../../../ui/exercise-sets-card';
@@ -18,7 +19,7 @@ interface WorkoutExerciseCardProps {
   onAddSet(): void;
   onRemoveSet(setId: string): void;
   onRemove(): void;
-  onStartReorder(): void;
+  reorderGesture: PanGesture;
 }
 
 export function WorkoutExerciseCard({
@@ -30,7 +31,7 @@ export function WorkoutExerciseCard({
   onAddSet,
   onRemoveSet,
   onRemove,
-  onStartReorder,
+  reorderGesture,
 }: WorkoutExerciseCardProps) {
   const labels = setLabels(exercise.sets);
   const entrance = useEntrance(true);
@@ -42,7 +43,7 @@ export function WorkoutExerciseCard({
       name={exerciseName(exercise.exerciseName)}
       onAddSet={onAddSet}
       onRemove={onRemove}
-      onStartReorder={onStartReorder}
+      reorderGesture={reorderGesture}
       columns={
         <View style={columnStyles.row}>
           <Text style={[columnStyles.set, columnHeaderStyle]}>{t('workout.columnSet')}</Text>
