@@ -59,6 +59,7 @@ export default function RootLayout() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="workout/[id]" options={{ animation: 'slide_from_bottom' }} />
       </Stack>
     </GestureHandlerRootView>
   );

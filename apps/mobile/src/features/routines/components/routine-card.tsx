@@ -9,10 +9,10 @@ import { routineSummaryLine } from '../routine-summary-line';
 interface RoutineCardProps {
   routine: RoutineSummary;
   onStart(): void;
-  onEdit(): void;
+  onMenu(): void;
 }
 
-export function RoutineCard({ routine, onStart, onEdit }: RoutineCardProps) {
+export function RoutineCard({ routine, onStart, onMenu }: RoutineCardProps) {
   return (
     <Pressable
       onPress={onStart}
@@ -24,7 +24,7 @@ export function RoutineCard({ routine, onStart, onEdit }: RoutineCardProps) {
         <AppText variant="title" style={styles.name} numberOfLines={2}>
           {routine.name}
         </AppText>
-        <Pressable onPress={onEdit} hitSlop={12} accessibilityRole="button" accessibilityLabel={`Edit ${routine.name}`}>
+        <Pressable onPress={onMenu} hitSlop={12} accessibilityRole="button" accessibilityLabel={`Options for ${routine.name}`}>
           <Ionicons name="ellipsis-horizontal" size={20} color={colors.accent} />
         </Pressable>
       </View>

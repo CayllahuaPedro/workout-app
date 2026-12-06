@@ -1,11 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery } from '../../src/db/use-query';
+import { RoutineActionsSheet } from '../../src/features/routines/components/routine-actions-sheet';
 import { RoutineCard } from '../../src/features/routines/components/routine-card';
-import { listRoutines, type RoutineSummary } from '../../src/features/routines/routine-repository';
+import { deleteRoutine, listRoutines, renameRoutine, type RoutineSummary } from '../../src/features/routines/routine-repository';
 import { ActiveWorkoutBanner } from '../../src/features/workouts/components/active-workout-banner';
 import { getActiveWorkoutId, startWorkout } from '../../src/features/workouts/workout-repository';
 import { AppText } from '../../src/ui/app-text';
@@ -25,6 +27,36 @@ export default function TrainScreen() {
   const activeWorkoutId = useQuery(getActiveWorkoutId, []);
   const routines = useQuery(listRoutines, []);
   const entrance = useEntrance(true);
+  const [menuRoutine, setMenuRoutine] = useState<RoutineSummary | undefined>();
+
+  function closeMenu() {
+    setMenuRoutine(undefined);
+  }
+
+  function editRoutine() {
+    const routine = menuRoutine;
+    closeMenu();
+    if (routine) router.push(`/routine/${routine.id}`);
+  }
+
+  function rename(name: string): boolean {
+    const routine = menuRoutine;
+    if (!routine) return false;
+    return attemptMutation((ctx) => {
+      renameRoutine(ctx, routine.id, name);
+      return true;
+    }) ?? false;
+  }
+
+  function confirmDelete() {
+    const routine = menuRoutine;
+    closeMenu();
+    if (!routine) return;
+    Alert.alert(`Delete ${routine.name}?`, 'Past workouts are kept.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Delete', style: 'destructive', onPress: () => attemptMutation((ctx) => deleteRoutine(ctx, routine.id)) },
+    ]);
+  }
 
   function resume(id: string) {
     router.push(`/workout/${id}`);
@@ -43,7 +75,7 @@ export default function TrainScreen() {
   }
 
   function renderCard(routine: RoutineSummary) {
-    return <RoutineCard routine={routine} onStart={() => start(routine.id)} onEdit={() => router.push(`/routine/${routine.id}`)} />;
+    return <RoutineCard routine={routine} onStart={() => start(routine.id)} onMenu={() => setMenuRoutine(routine)} />;
   }
 
   return (
@@ -68,6 +100,7 @@ export default function TrainScreen() {
         ))}
       </ScrollView>
       {activeWorkoutId && <ActiveWorkoutBanner workoutId={activeWorkoutId} />}
+      <RoutineActionsSheet routineName={menuRoutine?.name} onClose={closeMenu} onEdit={editRoutine} onRename={rename} onDelete={confirmDelete} />
     </View>
   );
 }
