@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Tabs } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import type { Equipment, MuscleGroup } from '../../src/db/schema';
@@ -8,6 +8,7 @@ import { useQuery } from '../../src/db/use-query';
 import { EquipmentSelect } from '../../src/features/exercises/components/equipment-select';
 import { ExerciseRow } from '../../src/features/exercises/components/exercise-row';
 import { MuscleGroupSelect } from '../../src/features/exercises/components/muscle-group-select';
+import { filterExercises } from '../../src/features/exercises/exercise-filter';
 import { listExercises } from '../../src/features/exercises/exercise-repository';
 import { EmptyState } from '../../src/ui/empty-state';
 import { useEntrance } from '../../src/ui/motion/use-entrance';
@@ -33,10 +34,8 @@ export default function ExercisesScreen() {
   const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | undefined>();
   const entrance = useEntrance(false);
   const [equipment, setEquipment] = useState<Equipment | undefined>();
-  const items = useQuery(
-    (ctx) => listExercises(ctx, { search, muscleGroup, equipment }),
-    [search, muscleGroup, equipment],
-  );
+  const library = useQuery((ctx) => listExercises(ctx, { muscleGroup, equipment }), [muscleGroup, equipment]);
+  const items = useMemo(() => filterExercises(library, { search }), [library, search]);
 
   return (
     <View style={styles.container}>

@@ -29,4 +29,18 @@ describe('filterExercises', () => {
   it('returns empty when nothing matches', () => {
     expect(filterExercises(LIBRARY, { search: 'squat', muscleGroup: 'chest' })).toEqual([]);
   });
+
+  it('finds exercises despite typos and missing spaces', () => {
+    expect(filterExercises(LIBRARY, { search: 'benchpres' }).map((e) => e.id)).toEqual(['4']);
+    expect(filterExercises(LIBRARY, { search: 'dumbell curl' }).map((e) => e.id)).toEqual(['2']);
+  });
+
+  it('puts the closest matches first', () => {
+    expect(filterExercises(LIBRARY, { search: 'barbell curl' }).map((e) => e.id)).toEqual(['1', '3']);
+  });
+
+  it('searches extra names such as translations and aliases', () => {
+    const names = (item: Exercise) => (item.id === '4' ? [item.name, 'Press de banca plano', 'banco plano'] : [item.name]);
+    expect(filterExercises(LIBRARY, { search: 'banco plano' }, names).map((e) => e.id)).toEqual(['4']);
+  });
 });
