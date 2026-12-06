@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ComponentProps, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { SlideInDown } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, radii, spacing } from './theme';
 import { useT } from '../i18n/use-language';
@@ -19,16 +19,27 @@ export function BottomSheet({ visible, title, onClose, children }: BottomSheetPr
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
       <KeyboardAvoidingView style={styles.root} behavior="padding">
         <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel={t('common.close')} />
-        <Animated.View entering={SlideInDown.duration(220)} style={[styles.sheet, { paddingBottom: insets.bottom + spacing.md }]}>
+        <SlideUp style={[styles.sheet, { paddingBottom: insets.bottom + spacing.md }]}>
           <View style={styles.handle} />
           <Text style={styles.title} numberOfLines={1}>
             {title}
           </Text>
           {children}
-        </Animated.View>
+        </SlideUp>
       </KeyboardAvoidingView>
     </Modal>
   );
+}
+
+const START_OFFSET = 600;
+
+function SlideUp({ style, children }: { style: ComponentProps<typeof View>['style']; children: ReactNode }) {
+  const offset = useSharedValue(START_OFFSET);
+  useEffect(() => {
+    offset.value = withTiming(0, { duration: 220, easing: Easing.out(Easing.cubic) });
+  }, [offset]);
+  const slide = useAnimatedStyle(() => ({ transform: [{ translateY: offset.value }] }));
+  return <Animated.View style={[style, slide]}>{children}</Animated.View>;
 }
 
 const styles = StyleSheet.create({
