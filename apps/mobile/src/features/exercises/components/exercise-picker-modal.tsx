@@ -4,6 +4,7 @@ import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Equipment, MuscleGroup } from '../../../db/schema';
 import { Button } from '../../../ui/button';
+import { useExerciseSearchNames } from '../../../i18n/use-language';
 import { useEntrance } from '../../../ui/motion/use-entrance';
 import { TextField } from '../../../ui/text-field';
 import { colors, radii, spacing } from '../../../ui/theme';
@@ -28,13 +29,14 @@ type PickerView = 'list' | 'create';
 export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, onClose }: ExercisePickerModalProps) {
   const insets = useSafeAreaInsets();
   const [view, setView] = useState<PickerView>('list');
+  const searchNames = useExerciseSearchNames();
   const [search, setSearch] = useState('');
   const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | undefined>();
   const [draft, setDraft] = useState<ExerciseDraft | undefined>();
   const [equipment, setEquipment] = useState<Equipment | undefined>();
   const options = useMemo(
-    () => filterExercises(exercises, { search, muscleGroup, equipment, excludeIds }),
-    [exercises, search, muscleGroup, equipment, excludeIds],
+    () => filterExercises(exercises, { search, muscleGroup, equipment, excludeIds }, searchNames),
+    [exercises, search, muscleGroup, equipment, excludeIds, searchNames],
   );
 
   function reset() {

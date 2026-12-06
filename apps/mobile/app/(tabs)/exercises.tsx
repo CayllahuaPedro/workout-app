@@ -10,6 +10,7 @@ import { ExerciseRow } from '../../src/features/exercises/components/exercise-ro
 import { MuscleGroupSelect } from '../../src/features/exercises/components/muscle-group-select';
 import { filterExercises } from '../../src/features/exercises/exercise-filter';
 import { listExercises } from '../../src/features/exercises/exercise-repository';
+import { useExerciseSearchNames } from '../../src/i18n/use-language';
 import { EmptyState } from '../../src/ui/empty-state';
 import { useEntrance } from '../../src/ui/motion/use-entrance';
 import { TextField } from '../../src/ui/text-field';
@@ -35,7 +36,8 @@ export default function ExercisesScreen() {
   const entrance = useEntrance(false);
   const [equipment, setEquipment] = useState<Equipment | undefined>();
   const library = useQuery((ctx) => listExercises(ctx, { muscleGroup, equipment }), [muscleGroup, equipment]);
-  const items = useMemo(() => filterExercises(library, { search }), [library, search]);
+  const searchNames = useExerciseSearchNames();
+  const items = useMemo(() => filterExercises(library, { search }, searchNames), [library, search, searchNames]);
 
   return (
     <View style={styles.container}>

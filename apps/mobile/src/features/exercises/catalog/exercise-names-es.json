@@ -1,0 +1,2779 @@
+{
+  "3-4-sit-up": {
+    "name": "Abdominal tres cuartos",
+    "aliases": []
+  },
+  "ab-crunch-machine": {
+    "name": "Crunch abdominal en máquina",
+    "aliases": [
+      "abdominales en máquina"
+    ]
+  },
+  "ab-roller": {
+    "name": "Rueda abdominal",
+    "aliases": [
+      "rueda de abdominales",
+      "ab wheel"
+    ]
+  },
+  "advanced-kettlebell-windmill": {
+    "name": "Molino con kettlebell avanzado",
+    "aliases": []
+  },
+  "air-bike": {
+    "name": "Bicicleta de aire",
+    "aliases": [
+      "assault bike"
+    ]
+  },
+  "alternate-hammer-curl": {
+    "name": "Curl martillo alterno con mancuernas",
+    "aliases": [
+      "curl martillo"
+    ]
+  },
+  "alternate-heel-touchers": {
+    "name": "Toques de talón alternados",
+    "aliases": []
+  },
+  "alternate-incline-dumbbell-curl": {
+    "name": "Curl alterno con mancuernas en banco inclinado",
+    "aliases": [
+      "curl inclinado"
+    ]
+  },
+  "alternating-cable-shoulder-press": {
+    "name": "Press de hombros alterno en polea",
+    "aliases": []
+  },
+  "alternating-deltoid-raise": {
+    "name": "Elevaciones alternas de deltoides con mancuernas",
+    "aliases": [
+      "vuelos alternos"
+    ]
+  },
+  "alternating-floor-press": {
+    "name": "Press en el suelo alterno con mancuernas",
+    "aliases": []
+  },
+  "alternating-hang-clean": {
+    "name": "Cargada colgante alterna con mancuernas",
+    "aliases": []
+  },
+  "alternating-kettlebell-press": {
+    "name": "Press alterno con kettlebell",
+    "aliases": []
+  },
+  "alternating-kettlebell-row": {
+    "name": "Remo alterno con kettlebell",
+    "aliases": []
+  },
+  "alternating-renegade-row": {
+    "name": "Remo renegado alterno",
+    "aliases": [
+      "remo renegado"
+    ]
+  },
+  "anti-gravity-press": {
+    "name": "Press antigravedad",
+    "aliases": []
+  },
+  "arnold-dumbbell-press": {
+    "name": "Press Arnold con mancuernas",
+    "aliases": [
+      "press arnold"
+    ]
+  },
+  "around-the-worlds": {
+    "name": "Vuelta al mundo con mancuernas",
+    "aliases": [
+      "around the world"
+    ]
+  },
+  "back-flyes-with-bands": {
+    "name": "Aperturas posteriores con banda",
+    "aliases": [
+      "pájaros con banda"
+    ]
+  },
+  "balance-board": {
+    "name": "Tabla de equilibrio",
+    "aliases": []
+  },
+  "ball-leg-curl": {
+    "name": "Curl femoral con pelota",
+    "aliases": [
+      "curl de pierna con fitball"
+    ]
+  },
+  "band-assisted-pull-up": {
+    "name": "Dominadas asistidas con banda",
+    "aliases": [
+      "dominadas con banda"
+    ]
+  },
+  "band-good-morning": {
+    "name": "Buenos días con banda",
+    "aliases": [
+      "good morning con banda"
+    ]
+  },
+  "band-good-morning-pull-through": {
+    "name": "Buenos días con banda (pull through)",
+    "aliases": []
+  },
+  "band-hip-adductions": {
+    "name": "Aducción de cadera con banda",
+    "aliases": []
+  },
+  "band-pull-apart": {
+    "name": "Separación de banda",
+    "aliases": [
+      "pull apart"
+    ]
+  },
+  "band-skull-crusher": {
+    "name": "Press francés con banda",
+    "aliases": [
+      "rompecráneos con banda"
+    ]
+  },
+  "barbell-ab-rollout": {
+    "name": "Rueda abdominal con barra",
+    "aliases": [
+      "rollout con barra"
+    ]
+  },
+  "barbell-ab-rollout-on-knees": {
+    "name": "Rueda abdominal con barra de rodillas",
+    "aliases": [
+      "rollout de rodillas"
+    ]
+  },
+  "barbell-bench-press-medium-grip": {
+    "name": "Press de banca plano con barra",
+    "aliases": [
+      "press de banca",
+      "banco plano",
+      "pecho plano"
+    ]
+  },
+  "barbell-curl": {
+    "name": "Curl con barra",
+    "aliases": [
+      "curl de bíceps con barra"
+    ]
+  },
+  "barbell-curls-lying-against-an-incline": {
+    "name": "Curl con barra tumbado en banco inclinado",
+    "aliases": []
+  },
+  "barbell-deadlift": {
+    "name": "Peso muerto con barra",
+    "aliases": [
+      "peso muerto"
+    ]
+  },
+  "barbell-full-squat": {
+    "name": "Sentadilla profunda con barra",
+    "aliases": [
+      "sentadilla completa"
+    ]
+  },
+  "barbell-glute-bridge": {
+    "name": "Puente de glúteos con barra",
+    "aliases": []
+  },
+  "barbell-guillotine-bench-press": {
+    "name": "Press guillotina con barra",
+    "aliases": []
+  },
+  "barbell-hack-squat": {
+    "name": "Sentadilla hack con barra",
+    "aliases": []
+  },
+  "barbell-hip-thrust": {
+    "name": "Hip thrust con barra",
+    "aliases": [
+      "empuje de cadera"
+    ]
+  },
+  "barbell-incline-bench-press-medium-grip": {
+    "name": "Press inclinado con barra",
+    "aliases": [
+      "press de banca inclinado",
+      "banco inclinado"
+    ]
+  },
+  "barbell-incline-shoulder-raise": {
+    "name": "Elevación de hombro inclinada con barra",
+    "aliases": []
+  },
+  "barbell-lunge": {
+    "name": "Zancada con barra",
+    "aliases": [
+      "estocada con barra"
+    ]
+  },
+  "barbell-rear-delt-row": {
+    "name": "Remo para deltoides posterior con barra",
+    "aliases": []
+  },
+  "barbell-rollout-from-bench": {
+    "name": "Rueda abdominal con barra desde banco",
+    "aliases": []
+  },
+  "barbell-seated-calf-raise": {
+    "name": "Elevación de gemelos sentado con barra",
+    "aliases": []
+  },
+  "barbell-shoulder-press": {
+    "name": "Press de hombros con barra",
+    "aliases": [
+      "press militar"
+    ]
+  },
+  "barbell-shrug": {
+    "name": "Encogimientos con barra",
+    "aliases": [
+      "trapecio con barra"
+    ]
+  },
+  "barbell-shrug-behind-the-back": {
+    "name": "Encogimientos con barra por detrás",
+    "aliases": []
+  },
+  "barbell-side-bend": {
+    "name": "Flexión lateral con barra",
+    "aliases": []
+  },
+  "barbell-side-split-squat": {
+    "name": "Sentadilla dividida lateral con barra",
+    "aliases": []
+  },
+  "barbell-squat": {
+    "name": "Sentadilla con barra",
+    "aliases": [
+      "sentadilla libre"
+    ]
+  },
+  "barbell-squat-to-a-bench": {
+    "name": "Sentadilla a banco con barra",
+    "aliases": []
+  },
+  "barbell-step-ups": {
+    "name": "Subidas al cajón con barra",
+    "aliases": [
+      "step up con barra"
+    ]
+  },
+  "barbell-walking-lunge": {
+    "name": "Zancadas caminando con barra",
+    "aliases": [
+      "estocadas caminando"
+    ]
+  },
+  "battling-ropes": {
+    "name": "Cuerdas de batalla",
+    "aliases": [
+      "battle ropes"
+    ]
+  },
+  "bench-dips": {
+    "name": "Fondos en banco",
+    "aliases": [
+      "fondos de tríceps en banco"
+    ]
+  },
+  "bench-press-powerlifting": {
+    "name": "Press de banca powerlifting",
+    "aliases": []
+  },
+  "bench-press-with-bands": {
+    "name": "Press de banca con bandas",
+    "aliases": []
+  },
+  "bench-press-with-chains": {
+    "name": "Press de banca con cadenas",
+    "aliases": []
+  },
+  "bent-over-barbell-row": {
+    "name": "Remo inclinado con barra",
+    "aliases": [
+      "remo con barra"
+    ]
+  },
+  "bent-over-dumbbell-rear-delt-raise-with-head-on-bench": {
+    "name": "Vuelos posteriores con mancuernas con la cabeza en banco",
+    "aliases": []
+  },
+  "bent-over-low-pulley-side-lateral": {
+    "name": "Elevación lateral inclinado en polea baja",
+    "aliases": []
+  },
+  "bent-over-one-arm-long-bar-row": {
+    "name": "Remo a un brazo con barra larga",
+    "aliases": [
+      "remo con barra t"
+    ]
+  },
+  "bent-over-two-arm-long-bar-row": {
+    "name": "Remo a dos brazos con barra larga",
+    "aliases": [
+      "remo con barra t"
+    ]
+  },
+  "bent-over-two-dumbbell-row": {
+    "name": "Remo inclinado con dos mancuernas",
+    "aliases": [
+      "remo con mancuernas"
+    ]
+  },
+  "bent-over-two-dumbbell-row-with-palms-in": {
+    "name": "Remo inclinado con mancuernas agarre neutro",
+    "aliases": []
+  },
+  "bent-press": {
+    "name": "Bent press",
+    "aliases": []
+  },
+  "bent-arm-barbell-pullover": {
+    "name": "Pullover con barra y brazos flexionados",
+    "aliases": [
+      "pullover con barra"
+    ]
+  },
+  "bent-arm-dumbbell-pullover": {
+    "name": "Pullover con mancuerna y brazos flexionados",
+    "aliases": [
+      "pullover"
+    ]
+  },
+  "bent-knee-hip-raise": {
+    "name": "Elevación de cadera con rodillas flexionadas",
+    "aliases": []
+  },
+  "board-press": {
+    "name": "Press con tablas",
+    "aliases": []
+  },
+  "body-tricep-press": {
+    "name": "Press de tríceps con peso corporal",
+    "aliases": []
+  },
+  "body-up": {
+    "name": "Body-up",
+    "aliases": []
+  },
+  "bodyweight-flyes": {
+    "name": "Aperturas con peso corporal",
+    "aliases": []
+  },
+  "bodyweight-mid-row": {
+    "name": "Remo con peso corporal",
+    "aliases": [
+      "remo invertido"
+    ]
+  },
+  "bodyweight-squat": {
+    "name": "Sentadilla con peso corporal",
+    "aliases": [
+      "sentadilla libre"
+    ]
+  },
+  "bosu-ball-cable-crunch-with-side-bends": {
+    "name": "Crunch en polea sobre bosu con flexión lateral",
+    "aliases": []
+  },
+  "bottoms-up": {
+    "name": "Bottoms up",
+    "aliases": []
+  },
+  "bottoms-up-clean-from-the-hang-position": {
+    "name": "Cargada bottoms-up desde colgante",
+    "aliases": []
+  },
+  "box-squat": {
+    "name": "Sentadilla al cajón",
+    "aliases": [
+      "sentadilla a cajón"
+    ]
+  },
+  "box-squat-with-bands": {
+    "name": "Sentadilla al cajón con bandas",
+    "aliases": []
+  },
+  "box-squat-with-chains": {
+    "name": "Sentadilla al cajón con cadenas",
+    "aliases": []
+  },
+  "bradford-rocky-presses": {
+    "name": "Press Bradford",
+    "aliases": [
+      "press rocky"
+    ]
+  },
+  "butt-lift-bridge": {
+    "name": "Puente de glúteos",
+    "aliases": [
+      "elevación de glúteos"
+    ]
+  },
+  "butt-ups": {
+    "name": "Butt-ups",
+    "aliases": []
+  },
+  "butterfly": {
+    "name": "Peck deck",
+    "aliases": [
+      "aperturas en máquina",
+      "mariposa",
+      "contractora"
+    ]
+  },
+  "cable-chest-press": {
+    "name": "Press de pecho en polea",
+    "aliases": []
+  },
+  "cable-crossover": {
+    "name": "Cruce de poleas",
+    "aliases": [
+      "cruces en polea",
+      "crossover"
+    ]
+  },
+  "cable-crunch": {
+    "name": "Crunch en polea",
+    "aliases": [
+      "abdominales en polea"
+    ]
+  },
+  "cable-deadlifts": {
+    "name": "Peso muerto en polea",
+    "aliases": []
+  },
+  "cable-hammer-curls-rope-attachment": {
+    "name": "Curl martillo en polea con cuerda",
+    "aliases": [
+      "curl martillo"
+    ]
+  },
+  "cable-hip-adduction": {
+    "name": "Aducción de cadera en polea",
+    "aliases": []
+  },
+  "cable-incline-pushdown": {
+    "name": "Extensión de tríceps en polea con banco inclinado",
+    "aliases": []
+  },
+  "cable-incline-triceps-extension": {
+    "name": "Extensión de tríceps inclinado en polea",
+    "aliases": []
+  },
+  "cable-internal-rotation": {
+    "name": "Rotación interna en polea",
+    "aliases": []
+  },
+  "cable-iron-cross": {
+    "name": "Cruz de hierro en polea",
+    "aliases": []
+  },
+  "cable-judo-flip": {
+    "name": "Judo flip en polea",
+    "aliases": []
+  },
+  "cable-lying-triceps-extension": {
+    "name": "Extensión de tríceps tumbado en polea",
+    "aliases": []
+  },
+  "cable-one-arm-tricep-extension": {
+    "name": "Extensión de tríceps a un brazo en polea",
+    "aliases": []
+  },
+  "cable-preacher-curl": {
+    "name": "Curl predicador en polea",
+    "aliases": [
+      "curl scott en polea"
+    ]
+  },
+  "cable-rear-delt-fly": {
+    "name": "Vuelos posteriores en polea",
+    "aliases": [
+      "pájaros en polea"
+    ]
+  },
+  "cable-reverse-crunch": {
+    "name": "Crunch inverso en polea",
+    "aliases": []
+  },
+  "cable-rope-overhead-triceps-extension": {
+    "name": "Extensión de tríceps sobre la cabeza con cuerda",
+    "aliases": [
+      "tríceps tras nuca en polea"
+    ]
+  },
+  "cable-rope-rear-delt-rows": {
+    "name": "Remo a deltoides posterior con cuerda",
+    "aliases": [
+      "face pull"
+    ]
+  },
+  "cable-russian-twists": {
+    "name": "Giros rusos en polea",
+    "aliases": []
+  },
+  "cable-seated-crunch": {
+    "name": "Crunch sentado en polea",
+    "aliases": []
+  },
+  "cable-seated-lateral-raise": {
+    "name": "Elevación lateral sentado en polea",
+    "aliases": []
+  },
+  "cable-shoulder-press": {
+    "name": "Press de hombros en polea",
+    "aliases": []
+  },
+  "cable-shrugs": {
+    "name": "Encogimientos en polea",
+    "aliases": []
+  },
+  "cable-wrist-curl": {
+    "name": "Curl de muñeca en polea",
+    "aliases": []
+  },
+  "calf-press": {
+    "name": "Prensa de gemelos",
+    "aliases": [
+      "gemelos en máquina"
+    ]
+  },
+  "calf-press-on-the-leg-press-machine": {
+    "name": "Gemelos en prensa",
+    "aliases": []
+  },
+  "calf-raise-on-a-dumbbell": {
+    "name": "Elevación de gemelos sobre mancuerna",
+    "aliases": []
+  },
+  "calf-raises-with-bands": {
+    "name": "Elevación de gemelos con banda",
+    "aliases": []
+  },
+  "calf-machine-shoulder-shrug": {
+    "name": "Encogimientos en máquina de gemelos",
+    "aliases": []
+  },
+  "car-drivers": {
+    "name": "Car drivers",
+    "aliases": []
+  },
+  "chain-handle-extension": {
+    "name": "Extensión de tríceps con cadena",
+    "aliases": []
+  },
+  "chain-press": {
+    "name": "Press con cadenas",
+    "aliases": []
+  },
+  "chair-squat": {
+    "name": "Sentadilla en silla",
+    "aliases": []
+  },
+  "chin-up": {
+    "name": "Dominadas supinas",
+    "aliases": [
+      "chin up",
+      "dominadas"
+    ]
+  },
+  "clean-and-press": {
+    "name": "Cargada y press",
+    "aliases": [
+      "clean and press"
+    ]
+  },
+  "clock-push-up": {
+    "name": "Flexiones reloj",
+    "aliases": []
+  },
+  "close-grip-barbell-bench-press": {
+    "name": "Press de banca agarre cerrado",
+    "aliases": [
+      "press cerrado"
+    ]
+  },
+  "close-grip-dumbbell-press": {
+    "name": "Press con mancuernas agarre cerrado",
+    "aliases": []
+  },
+  "close-grip-ez-bar-curl": {
+    "name": "Curl con barra Z agarre cerrado",
+    "aliases": []
+  },
+  "close-grip-ez-bar-curl-with-band": {
+    "name": "Curl con barra Z agarre cerrado y banda",
+    "aliases": []
+  },
+  "close-grip-ez-bar-press": {
+    "name": "Press con barra Z agarre cerrado",
+    "aliases": []
+  },
+  "close-grip-front-lat-pulldown": {
+    "name": "Jalón al pecho agarre cerrado",
+    "aliases": [
+      "jalón cerrado"
+    ]
+  },
+  "close-grip-push-up-off-of-a-dumbbell": {
+    "name": "Flexiones cerradas sobre mancuerna",
+    "aliases": []
+  },
+  "close-grip-standing-barbell-curl": {
+    "name": "Curl de pie con barra agarre cerrado",
+    "aliases": []
+  },
+  "cocoons": {
+    "name": "Cocoons",
+    "aliases": []
+  },
+  "concentration-curls": {
+    "name": "Curl concentrado",
+    "aliases": [
+      "curl concentración"
+    ]
+  },
+  "cross-body-hammer-curl": {
+    "name": "Curl martillo cruzado",
+    "aliases": []
+  },
+  "cross-over-with-bands": {
+    "name": "Cruce con bandas",
+    "aliases": []
+  },
+  "cross-body-crunch": {
+    "name": "Crunch cruzado",
+    "aliases": []
+  },
+  "crunch-hands-overhead": {
+    "name": "Crunch con manos sobre la cabeza",
+    "aliases": []
+  },
+  "crunch-legs-on-exercise-ball": {
+    "name": "Crunch con piernas sobre pelota",
+    "aliases": []
+  },
+  "crunches": {
+    "name": "Crunches",
+    "aliases": [
+      "abdominales"
+    ]
+  },
+  "cuban-press": {
+    "name": "Press cubano",
+    "aliases": []
+  },
+  "dead-bug": {
+    "name": "Bicho muerto",
+    "aliases": [
+      "dead bug"
+    ]
+  },
+  "deadlift-with-bands": {
+    "name": "Peso muerto con bandas",
+    "aliases": []
+  },
+  "deadlift-with-chains": {
+    "name": "Peso muerto con cadenas",
+    "aliases": []
+  },
+  "decline-barbell-bench-press": {
+    "name": "Press declinado con barra",
+    "aliases": [
+      "banco declinado"
+    ]
+  },
+  "decline-close-grip-bench-to-skull-crusher": {
+    "name": "Press declinado cerrado a press francés",
+    "aliases": []
+  },
+  "decline-crunch": {
+    "name": "Crunch declinado",
+    "aliases": [
+      "abdominales en banco declinado"
+    ]
+  },
+  "decline-dumbbell-bench-press": {
+    "name": "Press declinado con mancuernas",
+    "aliases": []
+  },
+  "decline-dumbbell-flyes": {
+    "name": "Aperturas declinadas con mancuernas",
+    "aliases": []
+  },
+  "decline-dumbbell-triceps-extension": {
+    "name": "Extensión de tríceps declinado con mancuernas",
+    "aliases": []
+  },
+  "decline-ez-bar-triceps-extension": {
+    "name": "Press francés declinado con barra Z",
+    "aliases": []
+  },
+  "decline-oblique-crunch": {
+    "name": "Crunch oblicuo declinado",
+    "aliases": []
+  },
+  "decline-reverse-crunch": {
+    "name": "Crunch inverso declinado",
+    "aliases": []
+  },
+  "decline-smith-press": {
+    "name": "Press declinado en Smith",
+    "aliases": []
+  },
+  "deficit-deadlift": {
+    "name": "Peso muerto con déficit",
+    "aliases": []
+  },
+  "dip-machine": {
+    "name": "Máquina de fondos",
+    "aliases": [
+      "fondos en máquina"
+    ]
+  },
+  "dips-chest-version": {
+    "name": "Fondos para pecho",
+    "aliases": [
+      "fondos en paralelas"
+    ]
+  },
+  "dips-triceps-version": {
+    "name": "Fondos para tríceps",
+    "aliases": [
+      "fondos en paralelas"
+    ]
+  },
+  "donkey-calf-raises": {
+    "name": "Gemelos en burro",
+    "aliases": [
+      "burro de gemelos"
+    ]
+  },
+  "double-kettlebell-alternating-hang-clean": {
+    "name": "Cargada colgante alterna con dos kettlebells",
+    "aliases": []
+  },
+  "double-kettlebell-jerk": {
+    "name": "Envión con dos kettlebells",
+    "aliases": []
+  },
+  "double-kettlebell-push-press": {
+    "name": "Push press con dos kettlebells",
+    "aliases": []
+  },
+  "double-kettlebell-snatch": {
+    "name": "Arranque con dos kettlebells",
+    "aliases": []
+  },
+  "double-kettlebell-windmill": {
+    "name": "Molino con dos kettlebells",
+    "aliases": []
+  },
+  "downward-facing-balance": {
+    "name": "Equilibrio boca abajo",
+    "aliases": []
+  },
+  "drag-curl": {
+    "name": "Curl arrastrado",
+    "aliases": [
+      "drag curl"
+    ]
+  },
+  "dumbbell-alternate-bicep-curl": {
+    "name": "Curl alterno con mancuernas",
+    "aliases": [
+      "curl alternado"
+    ]
+  },
+  "dumbbell-bench-press": {
+    "name": "Press de banca con mancuernas",
+    "aliases": [
+      "press con mancuernas",
+      "pecho con mancuernas"
+    ]
+  },
+  "dumbbell-bench-press-with-neutral-grip": {
+    "name": "Press con mancuernas agarre neutro",
+    "aliases": []
+  },
+  "dumbbell-bicep-curl": {
+    "name": "Curl de bíceps con mancuernas",
+    "aliases": [
+      "curl con mancuernas"
+    ]
+  },
+  "dumbbell-clean": {
+    "name": "Cargada con mancuerna",
+    "aliases": []
+  },
+  "dumbbell-floor-press": {
+    "name": "Press en el suelo con mancuernas",
+    "aliases": []
+  },
+  "dumbbell-flyes": {
+    "name": "Aperturas con mancuernas",
+    "aliases": [
+      "aperturas planas"
+    ]
+  },
+  "dumbbell-incline-row": {
+    "name": "Remo con mancuernas en banco inclinado",
+    "aliases": []
+  },
+  "dumbbell-incline-shoulder-raise": {
+    "name": "Elevación de hombro con mancuernas en banco inclinado",
+    "aliases": []
+  },
+  "dumbbell-lunges": {
+    "name": "Zancadas con mancuernas",
+    "aliases": [
+      "estocadas con mancuernas"
+    ]
+  },
+  "dumbbell-lying-one-arm-rear-lateral-raise": {
+    "name": "Vuelo posterior tumbado a un brazo con mancuerna",
+    "aliases": []
+  },
+  "dumbbell-lying-pronation": {
+    "name": "Pronación tumbado con mancuerna",
+    "aliases": []
+  },
+  "dumbbell-lying-rear-lateral-raise": {
+    "name": "Vuelo posterior tumbado con mancuernas",
+    "aliases": []
+  },
+  "dumbbell-lying-supination": {
+    "name": "Supinación tumbado con mancuerna",
+    "aliases": []
+  },
+  "dumbbell-one-arm-shoulder-press": {
+    "name": "Press de hombro a un brazo con mancuerna",
+    "aliases": []
+  },
+  "dumbbell-one-arm-triceps-extension": {
+    "name": "Extensión de tríceps a un brazo con mancuerna",
+    "aliases": []
+  },
+  "dumbbell-one-arm-upright-row": {
+    "name": "Remo al mentón a un brazo con mancuerna",
+    "aliases": []
+  },
+  "dumbbell-prone-incline-curl": {
+    "name": "Curl en banco inclinado boca abajo con mancuernas",
+    "aliases": [
+      "curl araña"
+    ]
+  },
+  "dumbbell-raise": {
+    "name": "Elevación con mancuernas",
+    "aliases": []
+  },
+  "dumbbell-rear-lunge": {
+    "name": "Zancada hacia atrás con mancuernas",
+    "aliases": [
+      "estocada atrás"
+    ]
+  },
+  "dumbbell-scaption": {
+    "name": "Escaptión con mancuernas",
+    "aliases": []
+  },
+  "dumbbell-seated-one-leg-calf-raise": {
+    "name": "Elevación de gemelo sentado a una pierna con mancuerna",
+    "aliases": []
+  },
+  "dumbbell-shoulder-press": {
+    "name": "Press de hombros con mancuernas",
+    "aliases": [
+      "press militar con mancuernas"
+    ]
+  },
+  "dumbbell-shrug": {
+    "name": "Encogimientos con mancuernas",
+    "aliases": [
+      "trapecio con mancuernas"
+    ]
+  },
+  "dumbbell-side-bend": {
+    "name": "Flexión lateral con mancuerna",
+    "aliases": []
+  },
+  "dumbbell-squat": {
+    "name": "Sentadilla con mancuernas",
+    "aliases": []
+  },
+  "dumbbell-squat-to-a-bench": {
+    "name": "Sentadilla a banco con mancuernas",
+    "aliases": []
+  },
+  "dumbbell-step-ups": {
+    "name": "Subidas al cajón con mancuernas",
+    "aliases": [
+      "step up con mancuernas"
+    ]
+  },
+  "dumbbell-tricep-extension-pronated-grip": {
+    "name": "Extensión de tríceps con mancuerna agarre prono",
+    "aliases": []
+  },
+  "elbow-to-knee": {
+    "name": "Codo a rodilla",
+    "aliases": []
+  },
+  "elevated-back-lunge": {
+    "name": "Zancada atrás elevada",
+    "aliases": []
+  },
+  "elevated-cable-rows": {
+    "name": "Remo en polea elevado",
+    "aliases": []
+  },
+  "exercise-ball-crunch": {
+    "name": "Crunch en pelota",
+    "aliases": [
+      "abdominales en fitball"
+    ]
+  },
+  "exercise-ball-pull-in": {
+    "name": "Pull-in con pelota",
+    "aliases": []
+  },
+  "extended-range-one-arm-kettlebell-floor-press": {
+    "name": "Press en el suelo a un brazo con kettlebell rango extendido",
+    "aliases": []
+  },
+  "external-rotation": {
+    "name": "Rotación externa",
+    "aliases": []
+  },
+  "external-rotation-with-band": {
+    "name": "Rotación externa con banda",
+    "aliases": []
+  },
+  "external-rotation-with-cable": {
+    "name": "Rotación externa en polea",
+    "aliases": []
+  },
+  "ez-bar-curl": {
+    "name": "Curl con barra Z",
+    "aliases": [
+      "curl con barra ez"
+    ]
+  },
+  "ez-bar-skullcrusher": {
+    "name": "Press francés con barra Z",
+    "aliases": [
+      "rompecráneos",
+      "skull crusher"
+    ]
+  },
+  "face-pull": {
+    "name": "Face pull",
+    "aliases": [
+      "jalón a la cara"
+    ]
+  },
+  "finger-curls": {
+    "name": "Curl de dedos",
+    "aliases": []
+  },
+  "flat-bench-cable-flyes": {
+    "name": "Aperturas en polea en banco plano",
+    "aliases": []
+  },
+  "flat-bench-leg-pull-in": {
+    "name": "Rodillas al pecho en banco plano",
+    "aliases": []
+  },
+  "flat-bench-lying-leg-raise": {
+    "name": "Elevación de piernas tumbado en banco",
+    "aliases": []
+  },
+  "flexor-incline-dumbbell-curls": {
+    "name": "Curl inclinado con mancuernas para flexores",
+    "aliases": []
+  },
+  "floor-press": {
+    "name": "Press en el suelo",
+    "aliases": []
+  },
+  "floor-press-with-chains": {
+    "name": "Press en el suelo con cadenas",
+    "aliases": []
+  },
+  "flutter-kicks": {
+    "name": "Patadas de tijera",
+    "aliases": [
+      "flutter kicks"
+    ]
+  },
+  "freehand-jump-squat": {
+    "name": "Sentadilla con salto",
+    "aliases": [
+      "sentadilla saltada"
+    ]
+  },
+  "frog-sit-ups": {
+    "name": "Abdominales rana",
+    "aliases": []
+  },
+  "front-barbell-squat": {
+    "name": "Sentadilla frontal con barra",
+    "aliases": [
+      "sentadilla frontal"
+    ]
+  },
+  "front-barbell-squat-to-a-bench": {
+    "name": "Sentadilla frontal a banco",
+    "aliases": []
+  },
+  "front-cable-raise": {
+    "name": "Elevación frontal en polea",
+    "aliases": []
+  },
+  "front-dumbbell-raise": {
+    "name": "Elevación frontal con mancuernas",
+    "aliases": [
+      "vuelos frontales"
+    ]
+  },
+  "front-incline-dumbbell-raise": {
+    "name": "Elevación frontal con mancuernas en banco inclinado",
+    "aliases": []
+  },
+  "front-plate-raise": {
+    "name": "Elevación frontal con disco",
+    "aliases": []
+  },
+  "front-raise-and-pullover": {
+    "name": "Elevación frontal y pullover",
+    "aliases": []
+  },
+  "front-squat-clean-grip": {
+    "name": "Sentadilla frontal (agarre de cargada)",
+    "aliases": [
+      "sentadilla frontal"
+    ]
+  },
+  "front-squats-with-two-kettlebells": {
+    "name": "Sentadilla frontal con dos kettlebells",
+    "aliases": []
+  },
+  "front-two-dumbbell-raise": {
+    "name": "Elevación frontal con dos mancuernas",
+    "aliases": []
+  },
+  "full-range-of-motion-lat-pulldown": {
+    "name": "Jalón al pecho con rango completo",
+    "aliases": [
+      "jalón al pecho"
+    ]
+  },
+  "gironda-sternum-chins": {
+    "name": "Dominadas Gironda al esternón",
+    "aliases": []
+  },
+  "glute-ham-raise": {
+    "name": "Elevación glúteo-isquio",
+    "aliases": [
+      "ghr"
+    ]
+  },
+  "glute-kickback": {
+    "name": "Patada de glúteo",
+    "aliases": [
+      "patada de glúteo en máquina"
+    ]
+  },
+  "goblet-squat": {
+    "name": "Sentadilla goblet",
+    "aliases": [
+      "sentadilla copa"
+    ]
+  },
+  "good-morning": {
+    "name": "Buenos días",
+    "aliases": [
+      "good morning"
+    ]
+  },
+  "good-morning-off-pins": {
+    "name": "Buenos días desde pines",
+    "aliases": []
+  },
+  "gorilla-chin-crunch": {
+    "name": "Dominada gorila",
+    "aliases": []
+  },
+  "hack-squat": {
+    "name": "Sentadilla hack",
+    "aliases": [
+      "hack"
+    ]
+  },
+  "hammer-curls": {
+    "name": "Curl martillo",
+    "aliases": [
+      "martillo"
+    ]
+  },
+  "hammer-grip-incline-db-bench-press": {
+    "name": "Press inclinado con mancuernas agarre martillo",
+    "aliases": []
+  },
+  "handstand-push-ups": {
+    "name": "Flexiones en parada de manos",
+    "aliases": []
+  },
+  "hanging-bar-good-morning": {
+    "name": "Buenos días con barra colgante",
+    "aliases": []
+  },
+  "hanging-leg-raise": {
+    "name": "Elevación de piernas colgado",
+    "aliases": [
+      "elevaciones de piernas"
+    ]
+  },
+  "hanging-pike": {
+    "name": "Pica colgado",
+    "aliases": []
+  },
+  "high-cable-curls": {
+    "name": "Curl en polea alta",
+    "aliases": []
+  },
+  "hip-extension-with-bands": {
+    "name": "Extensión de cadera con banda",
+    "aliases": []
+  },
+  "hip-flexion-with-band": {
+    "name": "Flexión de cadera con banda",
+    "aliases": []
+  },
+  "hip-lift-with-band": {
+    "name": "Elevación de cadera con banda",
+    "aliases": []
+  },
+  "hyperextensions-back-extensions": {
+    "name": "Hiperextensiones",
+    "aliases": [
+      "extensiones de espalda",
+      "banco romano"
+    ]
+  },
+  "hyperextensions-with-no-hyperextension-bench": {
+    "name": "Hiperextensiones sin banco",
+    "aliases": []
+  },
+  "incline-barbell-triceps-extension": {
+    "name": "Extensión de tríceps inclinado con barra",
+    "aliases": []
+  },
+  "incline-bench-pull": {
+    "name": "Remo en banco inclinado",
+    "aliases": []
+  },
+  "incline-cable-chest-press": {
+    "name": "Press inclinado en polea",
+    "aliases": []
+  },
+  "incline-cable-flye": {
+    "name": "Aperturas inclinadas en polea",
+    "aliases": []
+  },
+  "incline-dumbbell-bench-with-palms-facing-in": {
+    "name": "Press inclinado con mancuernas agarre neutro",
+    "aliases": []
+  },
+  "incline-dumbbell-curl": {
+    "name": "Curl inclinado con mancuernas",
+    "aliases": []
+  },
+  "incline-dumbbell-flyes": {
+    "name": "Aperturas inclinadas con mancuernas",
+    "aliases": [
+      "aperturas inclinadas"
+    ]
+  },
+  "incline-dumbbell-flyes-with-a-twist": {
+    "name": "Aperturas inclinadas con giro",
+    "aliases": []
+  },
+  "incline-dumbbell-press": {
+    "name": "Press inclinado con mancuernas",
+    "aliases": [
+      "banco inclinado con mancuernas"
+    ]
+  },
+  "incline-hammer-curls": {
+    "name": "Curl martillo inclinado",
+    "aliases": []
+  },
+  "incline-inner-biceps-curl": {
+    "name": "Curl inclinado para bíceps interno",
+    "aliases": []
+  },
+  "incline-push-up": {
+    "name": "Flexiones inclinadas",
+    "aliases": [
+      "flexiones con manos elevadas"
+    ]
+  },
+  "incline-push-up-close-grip": {
+    "name": "Flexiones inclinadas agarre cerrado",
+    "aliases": []
+  },
+  "incline-push-up-medium": {
+    "name": "Flexiones inclinadas agarre medio",
+    "aliases": []
+  },
+  "incline-push-up-reverse-grip": {
+    "name": "Flexiones inclinadas agarre invertido",
+    "aliases": []
+  },
+  "incline-push-up-wide": {
+    "name": "Flexiones inclinadas agarre ancho",
+    "aliases": []
+  },
+  "internal-rotation-with-band": {
+    "name": "Rotación interna con banda",
+    "aliases": []
+  },
+  "inverted-row-with-straps": {
+    "name": "Remo invertido con correas",
+    "aliases": [
+      "remo trx"
+    ]
+  },
+  "iron-cross": {
+    "name": "Cruz de hierro",
+    "aliases": []
+  },
+  "isometric-wipers": {
+    "name": "Limpiaparabrisas isométricos",
+    "aliases": []
+  },
+  "jackknife-sit-up": {
+    "name": "Abdominal navaja",
+    "aliases": []
+  },
+  "janda-sit-up": {
+    "name": "Abdominal Janda",
+    "aliases": []
+  },
+  "jefferson-squats": {
+    "name": "Sentadilla Jefferson",
+    "aliases": []
+  },
+  "jm-press": {
+    "name": "JM press",
+    "aliases": []
+  },
+  "kettlebell-arnold-press": {
+    "name": "Press Arnold con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-dead-clean": {
+    "name": "Cargada desde el suelo con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-figure-8": {
+    "name": "Figura en 8 con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-hang-clean": {
+    "name": "Cargada colgante con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-one-legged-deadlift": {
+    "name": "Peso muerto a una pierna con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-pass-between-the-legs": {
+    "name": "Pase entre piernas con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-pirate-ships": {
+    "name": "Barcos piratas con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-pistol-squat": {
+    "name": "Sentadilla pistol con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-seated-press": {
+    "name": "Press sentado con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-seesaw-press": {
+    "name": "Press balancín con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-sumo-high-pull": {
+    "name": "Tirón alto sumo con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-thruster": {
+    "name": "Thruster con kettlebell",
+    "aliases": []
+  },
+  "kettlebell-turkish-get-up-lunge-style": {
+    "name": "Levantada turca con kettlebell (estilo zancada)",
+    "aliases": []
+  },
+  "kettlebell-turkish-get-up-squat-style": {
+    "name": "Levantada turca con kettlebell (estilo sentadilla)",
+    "aliases": []
+  },
+  "kettlebell-windmill": {
+    "name": "Molino con kettlebell",
+    "aliases": []
+  },
+  "kipping-muscle-up": {
+    "name": "Muscle up con kipping",
+    "aliases": []
+  },
+  "knee-hip-raise-on-parallel-bars": {
+    "name": "Elevación de rodillas en paralelas",
+    "aliases": []
+  },
+  "kneeling-cable-crunch-with-alternating-oblique-twists": {
+    "name": "Crunch de rodillas en polea con giro oblicuo",
+    "aliases": []
+  },
+  "kneeling-cable-triceps-extension": {
+    "name": "Extensión de tríceps de rodillas en polea",
+    "aliases": []
+  },
+  "kneeling-high-pulley-row": {
+    "name": "Remo en polea alta de rodillas",
+    "aliases": []
+  },
+  "kneeling-single-arm-high-pulley-row": {
+    "name": "Remo a un brazo en polea alta de rodillas",
+    "aliases": []
+  },
+  "kneeling-squat": {
+    "name": "Sentadilla de rodillas",
+    "aliases": []
+  },
+  "landmine-180s": {
+    "name": "Giros 180 con landmine",
+    "aliases": []
+  },
+  "landmine-linear-jammer": {
+    "name": "Linear jammer con landmine",
+    "aliases": []
+  },
+  "lateral-raise-with-bands": {
+    "name": "Elevaciones laterales con banda",
+    "aliases": [
+      "vuelos laterales con banda"
+    ]
+  },
+  "leg-extensions": {
+    "name": "Extensiones de piernas",
+    "aliases": [
+      "sillón de cuádriceps",
+      "extensión de cuádriceps"
+    ]
+  },
+  "leg-lift": {
+    "name": "Elevación de piernas",
+    "aliases": []
+  },
+  "leg-press": {
+    "name": "Prensa de piernas",
+    "aliases": [
+      "prensa",
+      "prensa 45"
+    ]
+  },
+  "leg-pull-in": {
+    "name": "Rodillas al pecho",
+    "aliases": []
+  },
+  "leg-over-floor-press": {
+    "name": "Press en el suelo con pierna cruzada",
+    "aliases": []
+  },
+  "leverage-chest-press": {
+    "name": "Press de pecho en máquina",
+    "aliases": []
+  },
+  "leverage-deadlift": {
+    "name": "Peso muerto en máquina",
+    "aliases": []
+  },
+  "leverage-decline-chest-press": {
+    "name": "Press de pecho declinado en máquina",
+    "aliases": []
+  },
+  "leverage-high-row": {
+    "name": "Remo alto en máquina",
+    "aliases": []
+  },
+  "leverage-incline-chest-press": {
+    "name": "Press de pecho inclinado en máquina",
+    "aliases": []
+  },
+  "leverage-iso-row": {
+    "name": "Remo iso en máquina",
+    "aliases": []
+  },
+  "leverage-shoulder-press": {
+    "name": "Press de hombros en máquina",
+    "aliases": []
+  },
+  "leverage-shrug": {
+    "name": "Encogimientos en máquina",
+    "aliases": []
+  },
+  "london-bridges": {
+    "name": "London bridges",
+    "aliases": []
+  },
+  "low-cable-crossover": {
+    "name": "Cruce de poleas bajo",
+    "aliases": [
+      "cruces desde abajo"
+    ]
+  },
+  "low-cable-triceps-extension": {
+    "name": "Extensión de tríceps en polea baja",
+    "aliases": []
+  },
+  "low-pulley-row-to-neck": {
+    "name": "Remo al cuello en polea baja",
+    "aliases": []
+  },
+  "lunge-pass-through": {
+    "name": "Zancada con pase",
+    "aliases": []
+  },
+  "lunge-sprint": {
+    "name": "Zancada con sprint",
+    "aliases": []
+  },
+  "lying-cable-curl": {
+    "name": "Curl tumbado en polea",
+    "aliases": []
+  },
+  "lying-cambered-barbell-row": {
+    "name": "Remo tumbado con barra arqueada",
+    "aliases": []
+  },
+  "lying-close-grip-bar-curl-on-high-pulley": {
+    "name": "Curl tumbado agarre cerrado en polea alta",
+    "aliases": []
+  },
+  "lying-close-grip-barbell-triceps-extension-behind-the-head": {
+    "name": "Extensión de tríceps tumbado con barra tras la cabeza",
+    "aliases": []
+  },
+  "lying-close-grip-barbell-triceps-press-to-chin": {
+    "name": "Press de tríceps tumbado con barra al mentón",
+    "aliases": []
+  },
+  "lying-dumbbell-tricep-extension": {
+    "name": "Extensión de tríceps tumbado con mancuernas",
+    "aliases": [
+      "press francés con mancuernas"
+    ]
+  },
+  "lying-high-bench-barbell-curl": {
+    "name": "Curl con barra tumbado en banco alto",
+    "aliases": []
+  },
+  "lying-leg-curls": {
+    "name": "Curl femoral tumbado",
+    "aliases": [
+      "curl de piernas",
+      "isquiotibiales en máquina"
+    ]
+  },
+  "lying-machine-squat": {
+    "name": "Sentadilla tumbado en máquina",
+    "aliases": []
+  },
+  "lying-one-arm-lateral-raise": {
+    "name": "Elevación lateral tumbado a un brazo",
+    "aliases": []
+  },
+  "lying-rear-delt-raise": {
+    "name": "Vuelo posterior tumbado",
+    "aliases": []
+  },
+  "lying-supine-dumbbell-curl": {
+    "name": "Curl con mancuernas tumbado boca arriba",
+    "aliases": []
+  },
+  "lying-t-bar-row": {
+    "name": "Remo en T tumbado",
+    "aliases": []
+  },
+  "lying-triceps-press": {
+    "name": "Press francés",
+    "aliases": [
+      "press de tríceps tumbado",
+      "rompecráneos"
+    ]
+  },
+  "machine-bench-press": {
+    "name": "Press de pecho en máquina",
+    "aliases": []
+  },
+  "machine-bicep-curl": {
+    "name": "Curl de bíceps en máquina",
+    "aliases": []
+  },
+  "machine-preacher-curls": {
+    "name": "Curl predicador en máquina",
+    "aliases": [
+      "curl scott en máquina"
+    ]
+  },
+  "machine-shoulder-military-press": {
+    "name": "Press de hombros en máquina",
+    "aliases": []
+  },
+  "machine-triceps-extension": {
+    "name": "Extensión de tríceps en máquina",
+    "aliases": []
+  },
+  "middle-back-shrug": {
+    "name": "Encogimientos de espalda media",
+    "aliases": []
+  },
+  "mixed-grip-chin": {
+    "name": "Dominadas con agarre mixto",
+    "aliases": []
+  },
+  "monster-walk": {
+    "name": "Caminata monstruo con banda",
+    "aliases": [
+      "monster walk"
+    ]
+  },
+  "muscle-up": {
+    "name": "Muscle up",
+    "aliases": []
+  },
+  "narrow-stance-hack-squats": {
+    "name": "Sentadilla hack con pies juntos",
+    "aliases": []
+  },
+  "narrow-stance-leg-press": {
+    "name": "Prensa con pies juntos",
+    "aliases": []
+  },
+  "narrow-stance-squats": {
+    "name": "Sentadilla con pies juntos",
+    "aliases": []
+  },
+  "natural-glute-ham-raise": {
+    "name": "Elevación glúteo-isquio natural",
+    "aliases": []
+  },
+  "neck-press": {
+    "name": "Press al cuello",
+    "aliases": []
+  },
+  "oblique-crunches": {
+    "name": "Crunch oblicuo",
+    "aliases": [
+      "abdominales oblicuos"
+    ]
+  },
+  "oblique-crunches-on-the-floor": {
+    "name": "Crunch oblicuo en el suelo",
+    "aliases": []
+  },
+  "one-arm-chin-up": {
+    "name": "Dominada a un brazo",
+    "aliases": []
+  },
+  "one-arm-dumbbell-bench-press": {
+    "name": "Press de banca a un brazo con mancuerna",
+    "aliases": []
+  },
+  "one-arm-dumbbell-preacher-curl": {
+    "name": "Curl predicador a un brazo con mancuerna",
+    "aliases": []
+  },
+  "one-arm-floor-press": {
+    "name": "Press en el suelo a un brazo",
+    "aliases": []
+  },
+  "one-arm-lat-pulldown": {
+    "name": "Jalón a un brazo",
+    "aliases": []
+  },
+  "one-arm-pronated-dumbbell-triceps-extension": {
+    "name": "Extensión de tríceps a un brazo agarre prono",
+    "aliases": []
+  },
+  "one-arm-supinated-dumbbell-triceps-extension": {
+    "name": "Extensión de tríceps a un brazo agarre supino",
+    "aliases": []
+  },
+  "one-leg-barbell-squat": {
+    "name": "Sentadilla a una pierna con barra",
+    "aliases": []
+  },
+  "one-arm-dumbbell-row": {
+    "name": "Remo a un brazo con mancuerna",
+    "aliases": [
+      "remo unilateral",
+      "serrucho"
+    ]
+  },
+  "one-arm-flat-bench-dumbbell-flye": {
+    "name": "Apertura a un brazo con mancuerna en banco plano",
+    "aliases": []
+  },
+  "one-arm-high-pulley-cable-side-bends": {
+    "name": "Flexión lateral a un brazo en polea alta",
+    "aliases": []
+  },
+  "one-arm-incline-lateral-raise": {
+    "name": "Elevación lateral a un brazo en banco inclinado",
+    "aliases": []
+  },
+  "one-arm-kettlebell-clean": {
+    "name": "Cargada a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-kettlebell-clean-and-jerk": {
+    "name": "Cargada y envión a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-kettlebell-floor-press": {
+    "name": "Press en el suelo a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-kettlebell-jerk": {
+    "name": "Envión a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-kettlebell-military-press-to-the-side": {
+    "name": "Press militar lateral a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-kettlebell-para-press": {
+    "name": "Para press a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-kettlebell-push-press": {
+    "name": "Push press a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-kettlebell-row": {
+    "name": "Remo a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-kettlebell-snatch": {
+    "name": "Arranque a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-kettlebell-split-jerk": {
+    "name": "Envión dividido a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-kettlebell-split-snatch": {
+    "name": "Arranque dividido a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-kettlebell-swings": {
+    "name": "Swing a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-long-bar-row": {
+    "name": "Remo a un brazo con barra larga",
+    "aliases": []
+  },
+  "one-arm-medicine-ball-slam": {
+    "name": "Lanzamiento al suelo a un brazo con balón medicinal",
+    "aliases": [
+      "slam ball"
+    ]
+  },
+  "one-arm-open-palm-kettlebell-clean": {
+    "name": "Cargada a un brazo con kettlebell palma abierta",
+    "aliases": []
+  },
+  "one-arm-overhead-kettlebell-squats": {
+    "name": "Sentadilla overhead a un brazo con kettlebell",
+    "aliases": []
+  },
+  "one-arm-side-deadlift": {
+    "name": "Peso muerto lateral a un brazo",
+    "aliases": []
+  },
+  "one-arm-side-laterals": {
+    "name": "Elevaciones laterales a un brazo",
+    "aliases": []
+  },
+  "one-legged-cable-kickback": {
+    "name": "Patada de glúteo a una pierna en polea",
+    "aliases": [
+      "patada de glúteo en polea"
+    ]
+  },
+  "open-palm-kettlebell-clean": {
+    "name": "Cargada con kettlebell palma abierta",
+    "aliases": []
+  },
+  "otis-up": {
+    "name": "Otis-up",
+    "aliases": []
+  },
+  "overhead-cable-curl": {
+    "name": "Curl en polea sobre la cabeza",
+    "aliases": []
+  },
+  "pallof-press": {
+    "name": "Press Pallof",
+    "aliases": [
+      "pallof"
+    ]
+  },
+  "pallof-press-with-rotation": {
+    "name": "Press Pallof con rotación",
+    "aliases": []
+  },
+  "palms-down-dumbbell-wrist-curl-over-a-bench": {
+    "name": "Curl de muñeca prono con mancuerna sobre banco",
+    "aliases": []
+  },
+  "palms-down-wrist-curl-over-a-bench": {
+    "name": "Curl de muñeca prono sobre banco",
+    "aliases": []
+  },
+  "palms-up-barbell-wrist-curl-over-a-bench": {
+    "name": "Curl de muñeca supino con barra sobre banco",
+    "aliases": [
+      "curl de antebrazo"
+    ]
+  },
+  "palms-up-dumbbell-wrist-curl-over-a-bench": {
+    "name": "Curl de muñeca supino con mancuerna sobre banco",
+    "aliases": [
+      "curl de antebrazo"
+    ]
+  },
+  "parallel-bar-dip": {
+    "name": "Fondos en paralelas",
+    "aliases": [
+      "fondos"
+    ]
+  },
+  "physioball-hip-bridge": {
+    "name": "Puente de cadera con pelota",
+    "aliases": []
+  },
+  "pin-presses": {
+    "name": "Press con pines",
+    "aliases": []
+  },
+  "plank": {
+    "name": "Plancha",
+    "aliases": [
+      "plank",
+      "plancha abdominal"
+    ]
+  },
+  "plate-pinch": {
+    "name": "Pinza con discos",
+    "aliases": []
+  },
+  "plate-twist": {
+    "name": "Giro con disco",
+    "aliases": []
+  },
+  "platform-hamstring-slides": {
+    "name": "Deslizamientos de isquios en plataforma",
+    "aliases": []
+  },
+  "plie-dumbbell-squat": {
+    "name": "Sentadilla plié con mancuerna",
+    "aliases": [
+      "sentadilla sumo con mancuerna"
+    ]
+  },
+  "plyo-kettlebell-pushups": {
+    "name": "Flexiones pliométricas con kettlebell",
+    "aliases": []
+  },
+  "power-clean": {
+    "name": "Cargada de potencia",
+    "aliases": [
+      "power clean"
+    ]
+  },
+  "power-partials": {
+    "name": "Parciales de potencia",
+    "aliases": []
+  },
+  "preacher-curl": {
+    "name": "Curl predicador",
+    "aliases": [
+      "curl scott",
+      "banco scott"
+    ]
+  },
+  "preacher-hammer-dumbbell-curl": {
+    "name": "Curl martillo predicador con mancuerna",
+    "aliases": []
+  },
+  "press-sit-up": {
+    "name": "Abdominal con press",
+    "aliases": []
+  },
+  "pull-through": {
+    "name": "Pull through",
+    "aliases": []
+  },
+  "pullups": {
+    "name": "Dominadas",
+    "aliases": [
+      "dominadas pronas",
+      "pull ups"
+    ]
+  },
+  "push-up-to-side-plank": {
+    "name": "Flexión a plancha lateral",
+    "aliases": []
+  },
+  "push-up-wide": {
+    "name": "Flexiones anchas",
+    "aliases": []
+  },
+  "push-ups-close-triceps-position": {
+    "name": "Flexiones cerradas para tríceps",
+    "aliases": [
+      "flexiones diamante"
+    ]
+  },
+  "push-ups-with-feet-elevated": {
+    "name": "Flexiones con pies elevados",
+    "aliases": []
+  },
+  "push-ups-with-feet-on-an-exercise-ball": {
+    "name": "Flexiones con pies sobre pelota",
+    "aliases": []
+  },
+  "pushups": {
+    "name": "Flexiones de brazos",
+    "aliases": [
+      "lagartijas",
+      "push ups"
+    ]
+  },
+  "pushups-close-and-wide-hand-positions": {
+    "name": "Flexiones cerradas y anchas",
+    "aliases": []
+  },
+  "rack-pull-with-bands": {
+    "name": "Peso muerto en rack con bandas",
+    "aliases": []
+  },
+  "rack-pulls": {
+    "name": "Peso muerto en rack",
+    "aliases": [
+      "rack pull"
+    ]
+  },
+  "reverse-band-bench-press": {
+    "name": "Press de banca con banda inversa",
+    "aliases": []
+  },
+  "reverse-band-box-squat": {
+    "name": "Sentadilla al cajón con banda inversa",
+    "aliases": []
+  },
+  "reverse-band-deadlift": {
+    "name": "Peso muerto con banda inversa",
+    "aliases": []
+  },
+  "reverse-band-power-squat": {
+    "name": "Sentadilla de potencia con banda inversa",
+    "aliases": []
+  },
+  "reverse-band-sumo-deadlift": {
+    "name": "Peso muerto sumo con banda inversa",
+    "aliases": []
+  },
+  "reverse-barbell-curl": {
+    "name": "Curl inverso con barra",
+    "aliases": []
+  },
+  "reverse-barbell-preacher-curls": {
+    "name": "Curl predicador inverso con barra",
+    "aliases": []
+  },
+  "reverse-cable-curl": {
+    "name": "Curl inverso en polea",
+    "aliases": []
+  },
+  "reverse-crunch": {
+    "name": "Crunch inverso",
+    "aliases": []
+  },
+  "reverse-flyes": {
+    "name": "Vuelos posteriores con mancuernas",
+    "aliases": [
+      "pájaros",
+      "aperturas posteriores"
+    ]
+  },
+  "reverse-flyes-with-external-rotation": {
+    "name": "Vuelos posteriores con rotación externa",
+    "aliases": []
+  },
+  "reverse-grip-bent-over-rows": {
+    "name": "Remo inclinado con agarre supino",
+    "aliases": [
+      "remo supino"
+    ]
+  },
+  "reverse-grip-triceps-pushdown": {
+    "name": "Extensión de tríceps en polea agarre invertido",
+    "aliases": []
+  },
+  "reverse-hyperextension": {
+    "name": "Hiperextensión inversa",
+    "aliases": []
+  },
+  "reverse-machine-flyes": {
+    "name": "Aperturas posteriores en máquina",
+    "aliases": [
+      "peck deck inverso",
+      "pájaros en máquina"
+    ]
+  },
+  "reverse-plate-curls": {
+    "name": "Curl inverso con disco",
+    "aliases": []
+  },
+  "reverse-triceps-bench-press": {
+    "name": "Press de banca inverso para tríceps",
+    "aliases": []
+  },
+  "ring-dips": {
+    "name": "Fondos en anillas",
+    "aliases": []
+  },
+  "rocking-standing-calf-raise": {
+    "name": "Elevación de gemelos de pie con balanceo",
+    "aliases": []
+  },
+  "rocky-pull-ups-pulldowns": {
+    "name": "Dominadas Rocky",
+    "aliases": []
+  },
+  "romanian-deadlift": {
+    "name": "Peso muerto rumano",
+    "aliases": [
+      "rumano"
+    ]
+  },
+  "rope-climb": {
+    "name": "Trepa de cuerda",
+    "aliases": []
+  },
+  "rope-crunch": {
+    "name": "Crunch con cuerda",
+    "aliases": []
+  },
+  "rope-straight-arm-pulldown": {
+    "name": "Jalón con brazos rectos con cuerda",
+    "aliases": [
+      "pullover en polea"
+    ]
+  },
+  "russian-twist": {
+    "name": "Giro ruso",
+    "aliases": [
+      "russian twist"
+    ]
+  },
+  "seated-band-hamstring-curl": {
+    "name": "Curl femoral sentado con banda",
+    "aliases": []
+  },
+  "seated-barbell-military-press": {
+    "name": "Press militar sentado con barra",
+    "aliases": []
+  },
+  "seated-barbell-twist": {
+    "name": "Giro sentado con barra",
+    "aliases": []
+  },
+  "seated-bent-over-one-arm-dumbbell-triceps-extension": {
+    "name": "Extensión de tríceps inclinado sentado a un brazo",
+    "aliases": []
+  },
+  "seated-bent-over-rear-delt-raise": {
+    "name": "Vuelo posterior sentado inclinado",
+    "aliases": []
+  },
+  "seated-bent-over-two-arm-dumbbell-triceps-extension": {
+    "name": "Extensión de tríceps inclinado sentado a dos brazos",
+    "aliases": []
+  },
+  "seated-cable-rows": {
+    "name": "Remo sentado en polea",
+    "aliases": [
+      "remo en polea baja",
+      "remo en polea"
+    ]
+  },
+  "seated-cable-shoulder-press": {
+    "name": "Press de hombros sentado en polea",
+    "aliases": []
+  },
+  "seated-calf-raise": {
+    "name": "Elevación de gemelos sentado",
+    "aliases": [
+      "gemelos sentado"
+    ]
+  },
+  "seated-close-grip-concentration-barbell-curl": {
+    "name": "Curl concentrado sentado con barra agarre cerrado",
+    "aliases": []
+  },
+  "seated-dumbbell-curl": {
+    "name": "Curl sentado con mancuernas",
+    "aliases": []
+  },
+  "seated-dumbbell-inner-biceps-curl": {
+    "name": "Curl sentado para bíceps interno con mancuernas",
+    "aliases": []
+  },
+  "seated-dumbbell-palms-down-wrist-curl": {
+    "name": "Curl de muñeca prono sentado con mancuernas",
+    "aliases": []
+  },
+  "seated-dumbbell-palms-up-wrist-curl": {
+    "name": "Curl de muñeca supino sentado con mancuernas",
+    "aliases": []
+  },
+  "seated-dumbbell-press": {
+    "name": "Press de hombros sentado con mancuernas",
+    "aliases": []
+  },
+  "seated-flat-bench-leg-pull-in": {
+    "name": "Rodillas al pecho sentado en banco",
+    "aliases": []
+  },
+  "seated-good-mornings": {
+    "name": "Buenos días sentado",
+    "aliases": []
+  },
+  "seated-leg-curl": {
+    "name": "Curl femoral sentado",
+    "aliases": [
+      "isquiotibiales sentado"
+    ]
+  },
+  "seated-leg-tucks": {
+    "name": "Rodillas al pecho sentado",
+    "aliases": []
+  },
+  "seated-one-arm-cable-pulley-rows": {
+    "name": "Remo sentado a un brazo en polea",
+    "aliases": []
+  },
+  "seated-one-arm-dumbbell-palms-down-wrist-curl": {
+    "name": "Curl de muñeca prono sentado a un brazo con mancuerna",
+    "aliases": []
+  },
+  "seated-one-arm-dumbbell-palms-up-wrist-curl": {
+    "name": "Curl de muñeca supino sentado a un brazo con mancuerna",
+    "aliases": []
+  },
+  "seated-palm-up-barbell-wrist-curl": {
+    "name": "Curl de muñeca supino sentado con barra",
+    "aliases": []
+  },
+  "seated-palms-down-barbell-wrist-curl": {
+    "name": "Curl de muñeca prono sentado con barra",
+    "aliases": []
+  },
+  "seated-side-lateral-raise": {
+    "name": "Elevación lateral sentado con mancuernas",
+    "aliases": []
+  },
+  "seated-triceps-press": {
+    "name": "Press de tríceps sentado",
+    "aliases": []
+  },
+  "seated-two-arm-palms-up-low-pulley-wrist-curl": {
+    "name": "Curl de muñeca supino en polea baja sentado",
+    "aliases": []
+  },
+  "see-saw-press-alternating-side-press": {
+    "name": "Press balancín alterno",
+    "aliases": []
+  },
+  "shotgun-row": {
+    "name": "Remo shotgun",
+    "aliases": []
+  },
+  "shoulder-press-with-bands": {
+    "name": "Press de hombros con bandas",
+    "aliases": []
+  },
+  "side-bridge": {
+    "name": "Puente lateral",
+    "aliases": [
+      "plancha lateral"
+    ]
+  },
+  "side-jackknife": {
+    "name": "Navaja lateral",
+    "aliases": []
+  },
+  "side-lateral-raise": {
+    "name": "Elevaciones laterales con mancuernas",
+    "aliases": [
+      "vuelos laterales",
+      "elevaciones laterales"
+    ]
+  },
+  "side-laterals-to-front-raise": {
+    "name": "Elevación lateral a frontal",
+    "aliases": []
+  },
+  "side-to-side-chins": {
+    "name": "Dominadas de lado a lado",
+    "aliases": []
+  },
+  "single-dumbbell-raise": {
+    "name": "Elevación con una mancuerna",
+    "aliases": []
+  },
+  "single-leg-glute-bridge": {
+    "name": "Puente de glúteos a una pierna",
+    "aliases": []
+  },
+  "single-arm-cable-crossover": {
+    "name": "Cruce de poleas a un brazo",
+    "aliases": []
+  },
+  "single-arm-linear-jammer": {
+    "name": "Linear jammer a un brazo",
+    "aliases": []
+  },
+  "single-arm-push-up": {
+    "name": "Flexión a un brazo",
+    "aliases": []
+  },
+  "single-leg-high-box-squat": {
+    "name": "Sentadilla a una pierna a cajón alto",
+    "aliases": []
+  },
+  "single-leg-leg-extension": {
+    "name": "Extensión de pierna unilateral",
+    "aliases": []
+  },
+  "sit-up": {
+    "name": "Abdominal completo",
+    "aliases": [
+      "abdominales",
+      "sit up"
+    ]
+  },
+  "sled-overhead-backward-walk": {
+    "name": "Caminata hacia atrás con trineo overhead",
+    "aliases": []
+  },
+  "sled-overhead-triceps-extension": {
+    "name": "Extensión de tríceps overhead con trineo",
+    "aliases": []
+  },
+  "sled-reverse-flye": {
+    "name": "Vuelo posterior con trineo",
+    "aliases": []
+  },
+  "sled-row": {
+    "name": "Remo con trineo",
+    "aliases": []
+  },
+  "smith-incline-shoulder-raise": {
+    "name": "Elevación de hombro inclinada en Smith",
+    "aliases": []
+  },
+  "smith-machine-behind-the-back-shrug": {
+    "name": "Encogimientos por detrás en Smith",
+    "aliases": []
+  },
+  "smith-machine-bench-press": {
+    "name": "Press de banca en Smith",
+    "aliases": [
+      "press en multipower"
+    ]
+  },
+  "smith-machine-bent-over-row": {
+    "name": "Remo inclinado en Smith",
+    "aliases": []
+  },
+  "smith-machine-calf-raise": {
+    "name": "Elevación de gemelos en Smith",
+    "aliases": []
+  },
+  "smith-machine-close-grip-bench-press": {
+    "name": "Press de banca agarre cerrado en Smith",
+    "aliases": []
+  },
+  "smith-machine-decline-press": {
+    "name": "Press declinado en Smith",
+    "aliases": []
+  },
+  "smith-machine-hang-power-clean": {
+    "name": "Cargada de potencia colgante en Smith",
+    "aliases": []
+  },
+  "smith-machine-hip-raise": {
+    "name": "Elevación de cadera en Smith",
+    "aliases": []
+  },
+  "smith-machine-incline-bench-press": {
+    "name": "Press inclinado en Smith",
+    "aliases": []
+  },
+  "smith-machine-leg-press": {
+    "name": "Prensa de piernas en Smith",
+    "aliases": []
+  },
+  "smith-machine-one-arm-upright-row": {
+    "name": "Remo al mentón a un brazo en Smith",
+    "aliases": []
+  },
+  "smith-machine-overhead-shoulder-press": {
+    "name": "Press de hombros en Smith",
+    "aliases": []
+  },
+  "smith-machine-pistol-squat": {
+    "name": "Sentadilla pistol en Smith",
+    "aliases": []
+  },
+  "smith-machine-reverse-calf-raises": {
+    "name": "Elevación de gemelos inversa en Smith",
+    "aliases": []
+  },
+  "smith-machine-squat": {
+    "name": "Sentadilla en Smith",
+    "aliases": [
+      "sentadilla en multipower"
+    ]
+  },
+  "smith-machine-stiff-legged-deadlift": {
+    "name": "Peso muerto con piernas rígidas en Smith",
+    "aliases": []
+  },
+  "smith-machine-upright-row": {
+    "name": "Remo al mentón en Smith",
+    "aliases": []
+  },
+  "smith-single-leg-split-squat": {
+    "name": "Sentadilla dividida en Smith",
+    "aliases": []
+  },
+  "snatch-pull": {
+    "name": "Tirón de arranque",
+    "aliases": []
+  },
+  "speed-band-overhead-triceps": {
+    "name": "Extensión de tríceps overhead con banda",
+    "aliases": []
+  },
+  "speed-box-squat": {
+    "name": "Sentadilla al cajón de velocidad",
+    "aliases": []
+  },
+  "speed-squats": {
+    "name": "Sentadillas de velocidad",
+    "aliases": []
+  },
+  "spell-caster": {
+    "name": "Spell caster",
+    "aliases": []
+  },
+  "spider-crawl": {
+    "name": "Gateo de araña",
+    "aliases": []
+  },
+  "spider-curl": {
+    "name": "Curl araña",
+    "aliases": []
+  },
+  "split-squat-with-dumbbells": {
+    "name": "Sentadilla dividida con mancuernas",
+    "aliases": [
+      "sentadilla búlgara"
+    ]
+  },
+  "squat-jerk": {
+    "name": "Envión en sentadilla",
+    "aliases": []
+  },
+  "squat-with-bands": {
+    "name": "Sentadilla con bandas",
+    "aliases": []
+  },
+  "squat-with-chains": {
+    "name": "Sentadilla con cadenas",
+    "aliases": []
+  },
+  "squat-with-plate-movers": {
+    "name": "Sentadilla con plate movers",
+    "aliases": []
+  },
+  "squats-with-bands": {
+    "name": "Sentadillas con bandas",
+    "aliases": []
+  },
+  "standing-alternating-dumbbell-press": {
+    "name": "Press alterno de pie con mancuernas",
+    "aliases": []
+  },
+  "standing-barbell-calf-raise": {
+    "name": "Elevación de gemelos de pie con barra",
+    "aliases": []
+  },
+  "standing-barbell-press-behind-neck": {
+    "name": "Press tras nuca de pie con barra",
+    "aliases": [
+      "press tras nuca"
+    ]
+  },
+  "standing-bent-over-one-arm-dumbbell-triceps-extension": {
+    "name": "Patada de tríceps inclinado a un brazo",
+    "aliases": []
+  },
+  "standing-bent-over-two-arm-dumbbell-triceps-extension": {
+    "name": "Extensión de tríceps inclinado a dos brazos",
+    "aliases": []
+  },
+  "standing-biceps-cable-curl": {
+    "name": "Curl de bíceps de pie en polea",
+    "aliases": []
+  },
+  "standing-bradford-press": {
+    "name": "Press Bradford de pie",
+    "aliases": []
+  },
+  "standing-cable-chest-press": {
+    "name": "Press de pecho de pie en polea",
+    "aliases": []
+  },
+  "standing-cable-lift": {
+    "name": "Elevación en polea de pie",
+    "aliases": []
+  },
+  "standing-cable-wood-chop": {
+    "name": "Leñador en polea",
+    "aliases": [
+      "wood chop"
+    ]
+  },
+  "standing-calf-raises": {
+    "name": "Elevación de gemelos de pie",
+    "aliases": [
+      "gemelos de pie"
+    ]
+  },
+  "standing-concentration-curl": {
+    "name": "Curl concentrado de pie",
+    "aliases": []
+  },
+  "standing-dumbbell-calf-raise": {
+    "name": "Elevación de gemelos de pie con mancuernas",
+    "aliases": []
+  },
+  "standing-dumbbell-press": {
+    "name": "Press de pie con mancuernas",
+    "aliases": []
+  },
+  "standing-dumbbell-reverse-curl": {
+    "name": "Curl inverso de pie con mancuernas",
+    "aliases": []
+  },
+  "standing-dumbbell-straight-arm-front-delt-raise-above-head": {
+    "name": "Elevación frontal sobre la cabeza con mancuernas",
+    "aliases": []
+  },
+  "standing-dumbbell-triceps-extension": {
+    "name": "Extensión de tríceps de pie con mancuerna",
+    "aliases": []
+  },
+  "standing-dumbbell-upright-row": {
+    "name": "Remo al mentón de pie con mancuernas",
+    "aliases": []
+  },
+  "standing-front-barbell-raise-over-head": {
+    "name": "Elevación frontal con barra sobre la cabeza",
+    "aliases": []
+  },
+  "standing-inner-biceps-curl": {
+    "name": "Curl de pie para bíceps interno",
+    "aliases": []
+  },
+  "standing-leg-curl": {
+    "name": "Curl femoral de pie",
+    "aliases": []
+  },
+  "standing-low-pulley-deltoid-raise": {
+    "name": "Elevación de deltoides en polea baja",
+    "aliases": []
+  },
+  "standing-low-pulley-one-arm-triceps-extension": {
+    "name": "Extensión de tríceps a un brazo en polea baja",
+    "aliases": []
+  },
+  "standing-military-press": {
+    "name": "Press militar de pie",
+    "aliases": [
+      "press militar"
+    ]
+  },
+  "standing-olympic-plate-hand-squeeze": {
+    "name": "Apretón de disco olímpico",
+    "aliases": []
+  },
+  "standing-one-arm-cable-curl": {
+    "name": "Curl a un brazo en polea de pie",
+    "aliases": []
+  },
+  "standing-one-arm-dumbbell-curl-over-incline-bench": {
+    "name": "Curl a un brazo con mancuerna sobre banco inclinado",
+    "aliases": []
+  },
+  "standing-one-arm-dumbbell-triceps-extension": {
+    "name": "Extensión de tríceps a un brazo de pie",
+    "aliases": []
+  },
+  "standing-overhead-barbell-triceps-extension": {
+    "name": "Extensión de tríceps de pie con barra sobre la cabeza",
+    "aliases": []
+  },
+  "standing-palm-in-one-arm-dumbbell-press": {
+    "name": "Press a un brazo de pie agarre neutro",
+    "aliases": []
+  },
+  "standing-palms-in-dumbbell-press": {
+    "name": "Press de pie con mancuernas agarre neutro",
+    "aliases": []
+  },
+  "standing-palms-up-barbell-behind-the-back-wrist-curl": {
+    "name": "Curl de muñeca con barra por detrás",
+    "aliases": []
+  },
+  "standing-rope-crunch": {
+    "name": "Crunch de pie con cuerda",
+    "aliases": []
+  },
+  "standing-towel-triceps-extension": {
+    "name": "Extensión de tríceps con toalla",
+    "aliases": []
+  },
+  "step-up-with-knee-raise": {
+    "name": "Subida al cajón con elevación de rodilla",
+    "aliases": []
+  },
+  "stiff-leg-barbell-good-morning": {
+    "name": "Buenos días con piernas rígidas",
+    "aliases": []
+  },
+  "stiff-legged-barbell-deadlift": {
+    "name": "Peso muerto con piernas rígidas con barra",
+    "aliases": [
+      "peso muerto rígido"
+    ]
+  },
+  "stiff-legged-dumbbell-deadlift": {
+    "name": "Peso muerto con piernas rígidas con mancuernas",
+    "aliases": [
+      "peso muerto rígido"
+    ]
+  },
+  "straight-bar-bench-mid-rows": {
+    "name": "Remo en banco con barra recta",
+    "aliases": []
+  },
+  "straight-raises-on-incline-bench": {
+    "name": "Elevaciones rectas en banco inclinado",
+    "aliases": []
+  },
+  "straight-arm-dumbbell-pullover": {
+    "name": "Pullover con brazos rectos con mancuerna",
+    "aliases": [
+      "pullover"
+    ]
+  },
+  "straight-arm-pulldown": {
+    "name": "Jalón con brazos rectos",
+    "aliases": [
+      "pullover en polea"
+    ]
+  },
+  "sumo-deadlift": {
+    "name": "Peso muerto sumo",
+    "aliases": [
+      "sumo"
+    ]
+  },
+  "sumo-deadlift-with-bands": {
+    "name": "Peso muerto sumo con bandas",
+    "aliases": []
+  },
+  "sumo-deadlift-with-chains": {
+    "name": "Peso muerto sumo con cadenas",
+    "aliases": []
+  },
+  "suspended-fallout": {
+    "name": "Fallout suspendido",
+    "aliases": []
+  },
+  "suspended-push-up": {
+    "name": "Flexiones suspendidas",
+    "aliases": [
+      "flexiones en trx"
+    ]
+  },
+  "suspended-reverse-crunch": {
+    "name": "Crunch inverso suspendido",
+    "aliases": []
+  },
+  "suspended-row": {
+    "name": "Remo suspendido",
+    "aliases": [
+      "remo en trx"
+    ]
+  },
+  "suspended-split-squat": {
+    "name": "Sentadilla dividida suspendida",
+    "aliases": []
+  },
+  "svend-press": {
+    "name": "Press Svend",
+    "aliases": []
+  },
+  "t-bar-row-with-handle": {
+    "name": "Remo en T con agarre",
+    "aliases": [
+      "remo en t"
+    ]
+  },
+  "tate-press": {
+    "name": "Press Tate",
+    "aliases": []
+  },
+  "thigh-abductor": {
+    "name": "Abductores en máquina",
+    "aliases": [
+      "abductores"
+    ]
+  },
+  "thigh-adductor": {
+    "name": "Aductores en máquina",
+    "aliases": [
+      "aductores"
+    ]
+  },
+  "trap-bar-deadlift": {
+    "name": "Peso muerto con barra hexagonal",
+    "aliases": [
+      "peso muerto con trap bar"
+    ]
+  },
+  "tricep-dumbbell-kickback": {
+    "name": "Patada de tríceps con mancuerna",
+    "aliases": []
+  },
+  "triceps-overhead-extension-with-rope": {
+    "name": "Extensión de tríceps sobre la cabeza con cuerda",
+    "aliases": []
+  },
+  "triceps-pushdown": {
+    "name": "Extensión de tríceps en polea",
+    "aliases": [
+      "jalón de tríceps",
+      "tríceps en polea"
+    ]
+  },
+  "triceps-pushdown-rope-attachment": {
+    "name": "Extensión de tríceps en polea con cuerda",
+    "aliases": [
+      "tríceps con cuerda"
+    ]
+  },
+  "triceps-pushdown-v-bar-attachment": {
+    "name": "Extensión de tríceps en polea con barra V",
+    "aliases": []
+  },
+  "tuck-crunch": {
+    "name": "Crunch con rodillas al pecho",
+    "aliases": []
+  },
+  "two-arm-dumbbell-preacher-curl": {
+    "name": "Curl predicador con dos mancuernas",
+    "aliases": []
+  },
+  "two-arm-kettlebell-clean": {
+    "name": "Cargada con dos kettlebells",
+    "aliases": []
+  },
+  "two-arm-kettlebell-jerk": {
+    "name": "Envión con dos kettlebells",
+    "aliases": []
+  },
+  "two-arm-kettlebell-military-press": {
+    "name": "Press militar con dos kettlebells",
+    "aliases": []
+  },
+  "two-arm-kettlebell-row": {
+    "name": "Remo con dos kettlebells",
+    "aliases": []
+  },
+  "underhand-cable-pulldowns": {
+    "name": "Jalón al pecho agarre supino",
+    "aliases": [
+      "jalón supino"
+    ]
+  },
+  "upright-barbell-row": {
+    "name": "Remo al mentón con barra",
+    "aliases": [
+      "remo al mentón"
+    ]
+  },
+  "upright-cable-row": {
+    "name": "Remo al mentón en polea",
+    "aliases": []
+  },
+  "upright-row-with-bands": {
+    "name": "Remo al mentón con bandas",
+    "aliases": []
+  },
+  "v-bar-pulldown": {
+    "name": "Jalón con barra V",
+    "aliases": []
+  },
+  "v-bar-pullup": {
+    "name": "Dominadas con barra V",
+    "aliases": []
+  },
+  "weighted-ball-hyperextension": {
+    "name": "Hiperextensión con balón con peso",
+    "aliases": []
+  },
+  "weighted-ball-side-bend": {
+    "name": "Flexión lateral con balón con peso",
+    "aliases": []
+  },
+  "weighted-bench-dip": {
+    "name": "Fondos en banco con peso",
+    "aliases": []
+  },
+  "weighted-crunches": {
+    "name": "Crunch con peso",
+    "aliases": []
+  },
+  "weighted-jump-squat": {
+    "name": "Sentadilla con salto con peso",
+    "aliases": []
+  },
+  "weighted-pull-ups": {
+    "name": "Dominadas con peso",
+    "aliases": [
+      "dominadas lastradas"
+    ]
+  },
+  "weighted-sissy-squat": {
+    "name": "Sentadilla sissy con peso",
+    "aliases": []
+  },
+  "weighted-sit-ups-with-bands": {
+    "name": "Abdominales con peso y bandas",
+    "aliases": []
+  },
+  "weighted-squat": {
+    "name": "Sentadilla con peso",
+    "aliases": []
+  },
+  "wide-stance-barbell-squat": {
+    "name": "Sentadilla con barra pies anchos",
+    "aliases": []
+  },
+  "wide-grip-barbell-bench-press": {
+    "name": "Press de banca agarre ancho",
+    "aliases": []
+  },
+  "wide-grip-decline-barbell-bench-press": {
+    "name": "Press declinado con barra agarre ancho",
+    "aliases": []
+  },
+  "wide-grip-decline-barbell-pullover": {
+    "name": "Pullover declinado con barra agarre ancho",
+    "aliases": []
+  },
+  "wide-grip-lat-pulldown": {
+    "name": "Jalón al pecho agarre ancho",
+    "aliases": [
+      "jalón al pecho",
+      "polea al pecho"
+    ]
+  },
+  "wide-grip-pulldown-behind-the-neck": {
+    "name": "Jalón tras nuca agarre ancho",
+    "aliases": [
+      "jalón tras nuca"
+    ]
+  },
+  "wide-grip-rear-pull-up": {
+    "name": "Dominadas tras nuca agarre ancho",
+    "aliases": []
+  },
+  "wide-grip-standing-barbell-curl": {
+    "name": "Curl de pie con barra agarre ancho",
+    "aliases": []
+  },
+  "wind-sprints": {
+    "name": "Sprints",
+    "aliases": []
+  },
+  "wrist-roller": {
+    "name": "Rodillo de muñeca",
+    "aliases": []
+  },
+  "wrist-rotations-with-straight-bar": {
+    "name": "Rotaciones de muñeca con barra recta",
+    "aliases": []
+  },
+  "zercher-squats": {
+    "name": "Sentadilla Zercher",
+    "aliases": []
+  },
+  "zottman-curl": {
+    "name": "Curl Zottman",
+    "aliases": []
+  },
+  "zottman-preacher-curl": {
+    "name": "Curl Zottman predicador",
+    "aliases": []
+  }
+}
