@@ -3,7 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, StyleSheet } from 'react-native';
 import { attemptMutation } from '../../src/db/attempt-mutation';
-import { useQuery } from '../../src/db/use-query';
+import { useQuery, useQueryByDeps } from '../../src/db/use-query';
 import { ExercisePickerModal } from '../../src/features/exercises/components/exercise-picker-modal';
 import { getPreviousSets } from '../../src/features/exercises/exercise-history';
 import { listExercises } from '../../src/features/exercises/exercise-repository';
@@ -39,24 +39,22 @@ import { showError } from '../../src/ui/show-error';
 export default function WorkoutScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const workout = useQuery((ctx) => getWorkoutDetail(ctx, id), [id]);
-  const exercises = useQuery((ctx) => listExercises(ctx), []);
   const defaultRestSeconds = useQuery(getDefaultRestSeconds, []);
-  const previousByExercise = useQuery(
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [reordering, setReordering] = useState(false);
+  const exercises = useQuery((ctx) => (pickerOpen ? listExercises(ctx) : []), [pickerOpen]);
+  const exerciseIdsKey = workout?.exercises.map((exercise) => exercise.exerciseId).join(',') ?? '';
+  const previousByExercise = useQueryByDeps(
     (ctx) =>
       new Map<string, PreviousSet[]>(
         (workout?.exercises ?? []).map((exercise) => [
           exercise.exerciseId,
-          getPreviousSets(ctx, exercise.exerciseId, {
-            workoutId: workout!.id,
-            startedAt: workout!.startedAt,
-          }),
+          getPreviousSets(ctx, exercise.exerciseId, { workoutId: workout!.id, startedAt: workout!.startedAt }),
         ]),
       ),
-    [workout],
+    [workout?.id, exerciseIdsKey],
   );
   const restTimer = useRestTimer();
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const [reordering, setReordering] = useState(false);
 
   if (!workout) return <EmptyState message="Workout not found." />;
 
