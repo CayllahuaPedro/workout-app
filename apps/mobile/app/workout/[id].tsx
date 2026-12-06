@@ -9,6 +9,7 @@ import { getPreviousSets } from '../../src/features/exercises/exercise-history';
 import { listExercises } from '../../src/features/exercises/exercise-repository';
 import { useRestTimer } from '../../src/features/rest-timer/use-rest-timer';
 import { getDefaultRestSeconds } from '../../src/features/settings/settings-repository';
+import { ExerciseReorderList } from '../../src/features/workouts/components/exercise-reorder-list';
 import { ElapsedTime } from '../../src/features/workouts/components/elapsed-time';
 import { RestTimerBar } from '../../src/features/workouts/components/rest-timer-bar';
 import { WorkoutEditor } from '../../src/features/workouts/components/workout-editor';
@@ -23,6 +24,7 @@ import {
   getWorkoutDetail,
   removeSet,
   removeWorkoutExercise,
+  reorderWorkoutExercises,
   uncompleteSet,
   updateSet,
   type SetRow,
@@ -44,13 +46,17 @@ export default function WorkoutScreen() {
       new Map<string, PreviousSet[]>(
         (workout?.exercises ?? []).map((exercise) => [
           exercise.exerciseId,
-          getPreviousSets(ctx, exercise.exerciseId, { workoutId: workout!.id, startedAt: workout!.startedAt }),
+          getPreviousSets(ctx, exercise.exerciseId, {
+            workoutId: workout!.id,
+            startedAt: workout!.startedAt,
+          }),
         ]),
       ),
     [workout],
   );
   const restTimer = useRestTimer();
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [reordering, setReordering] = useState(false);
 
   if (!workout) return <EmptyState message="Workout not found." />;
 
@@ -79,6 +85,11 @@ export default function WorkoutScreen() {
       { text: 'Cancel', style: 'cancel' },
       { text: 'Remove', style: 'destructive', onPress: remove },
     ]);
+  }
+
+  function startReorder() {
+    haptics.light();
+    setReordering(true);
   }
 
   function finish() {
@@ -118,27 +129,39 @@ export default function WorkoutScreen() {
           title: isActive ? '' : workout.name,
           headerTitleAlign: 'center',
           headerTitle: isActive ? () => <ElapsedTime startedAt={workout.startedAt} /> : undefined,
-          headerRight: isActive ? () => <Button label="Finish" variant="secondary" onPress={finish} /> : undefined,
+          headerRight: reordering
+            ? () => <Button label="Done" variant="secondary" onPress={() => setReordering(false)} />
+            : isActive
+              ? () => <Button label="Finish" variant="secondary" onPress={finish} />
+              : undefined,
         }}
       />
-      <WorkoutEditor
-        workout={workout}
-        previousByExercise={previousByExercise}
-        onUpdateSet={(setId, patch) => attemptMutation((ctx) => updateSet(ctx, setId, patch))}
-        onToggleSet={toggleSet}
-        onAddSet={(workoutExerciseId) => attemptMutation((ctx) => addSet(ctx, workoutExerciseId))}
-        onRemoveSet={(setId) => attemptMutation((ctx) => removeSet(ctx, setId))}
-        onRemoveExercise={removeExercise}
-        onAddExercise={() => setPickerOpen(true)}
-        header={isActive ? <AppText variant="display">{workout.name}</AppText> : undefined}
-        footer={
-          isActive ? (
-            <Button label="Discard workout" variant="danger" onPress={() => remove('Discard workout?')} />
-          ) : (
-            <Button label="Delete workout" variant="danger" onPress={() => remove('Delete workout?')} />
-          )
-        }
-      />
+      {reordering ? (
+        <ExerciseReorderList
+          exercises={workout.exercises}
+          onReorder={(orderedIds) => attemptMutation((ctx) => reorderWorkoutExercises(ctx, workoutId, orderedIds))}
+        />
+      ) : (
+        <WorkoutEditor
+          onStartReorder={startReorder}
+          workout={workout}
+          previousByExercise={previousByExercise}
+          onUpdateSet={(setId, patch) => attemptMutation((ctx) => updateSet(ctx, setId, patch))}
+          onToggleSet={toggleSet}
+          onAddSet={(workoutExerciseId) => attemptMutation((ctx) => addSet(ctx, workoutExerciseId))}
+          onRemoveSet={(setId) => attemptMutation((ctx) => removeSet(ctx, setId))}
+          onRemoveExercise={removeExercise}
+          onAddExercise={() => setPickerOpen(true)}
+          header={isActive ? <AppText variant="display">{workout.name}</AppText> : undefined}
+          footer={
+            isActive ? (
+              <Button label="Discard workout" variant="danger" onPress={() => remove('Discard workout?')} />
+            ) : (
+              <Button label="Delete workout" variant="danger" onPress={() => remove('Delete workout?')} />
+            )
+          }
+        />
+      )}
       {isActive && restTimer.timer && (
         <RestTimerBar timer={restTimer.timer} remainingSeconds={restTimer.remaining} onAdjust={restTimer.adjust} onSkip={restTimer.skip} />
       )}

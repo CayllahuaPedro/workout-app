@@ -220,6 +220,24 @@ export function addExerciseToWorkout(ctx: RepoContext, workoutId: string, exerci
   return id;
 }
 
+export function reorderWorkoutExercises(ctx: RepoContext, workoutId: string, orderedIds: string[]): void {
+  const current = ctx.db
+    .select({ id: workoutExercises.id })
+    .from(workoutExercises)
+    .where(and(eq(workoutExercises.workoutId, workoutId), isNull(workoutExercises.deletedAt)))
+    .all()
+    .map((row) => row.id);
+  const sameMembers = current.length === orderedIds.length && new Set(orderedIds).size === orderedIds.length && orderedIds.every((id) => current.includes(id));
+  if (!sameMembers) throw new Error('Reorder must list every exercise of the workout');
+
+  const now = ctx.now();
+  ctx.db.transaction((tx) => {
+    orderedIds.forEach((id, position) => {
+      tx.update(workoutExercises).set({ position, updatedAt: now }).where(eq(workoutExercises.id, id)).run();
+    });
+  });
+}
+
 export function removeWorkoutExercise(ctx: RepoContext, workoutExerciseId: string): void {
   const now = ctx.now();
   ctx.db.transaction((tx) => {

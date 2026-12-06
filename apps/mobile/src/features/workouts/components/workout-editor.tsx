@@ -19,6 +19,7 @@ interface WorkoutEditorProps {
   onRemoveSet(setId: string): void;
   onRemoveExercise(workoutExerciseId: string): void;
   onAddExercise(): void;
+  onStartReorder(): void;
   header?: ReactNode;
   footer: ReactNode;
 }
@@ -32,6 +33,7 @@ export function WorkoutEditor({
   onRemoveSet,
   onRemoveExercise,
   onAddExercise,
+  onStartReorder,
   header,
   footer,
 }: WorkoutEditorProps) {
@@ -49,6 +51,7 @@ export function WorkoutEditor({
             onAddSet={() => onAddSet(exercise.id)}
             onRemoveSet={onRemoveSet}
             onRemove={() => onRemoveExercise(exercise.id)}
+            onStartReorder={onStartReorder}
           />
         </Animated.View>
       ))}

@@ -19,18 +19,21 @@ interface WorkoutExerciseCardProps {
   onAddSet(): void;
   onRemoveSet(setId: string): void;
   onRemove(): void;
+  onStartReorder(): void;
 }
 
-export function WorkoutExerciseCard({ exercise, previous, onUpdateSet, onToggleSet, onAddSet, onRemoveSet, onRemove }: WorkoutExerciseCardProps) {
+export function WorkoutExerciseCard({ exercise, previous, onUpdateSet, onToggleSet, onAddSet, onRemoveSet, onRemove, onStartReorder }: WorkoutExerciseCardProps) {
   const labels = setLabels(exercise.sets);
   const entrance = useEntrance(true);
 
   return (
     <Card style={styles.card}>
       <View style={styles.header}>
-        <AppText variant="title" style={styles.title} numberOfLines={1}>
-          {exercise.exerciseName}
-        </AppText>
+        <Pressable style={styles.titleButton} onLongPress={onStartReorder} delayLongPress={300} accessibilityHint="Hold to reorder exercises">
+          <AppText variant="title" style={styles.title} numberOfLines={1}>
+            {exercise.exerciseName}
+          </AppText>
+        </Pressable>
         <Pressable accessibilityLabel={`Remove ${exercise.exerciseName}`} onPress={onRemove} hitSlop={8}>
           <Ionicons name="trash-outline" size={20} color={colors.textMuted} />
         </Pressable>
@@ -66,7 +69,8 @@ export function WorkoutExerciseCard({ exercise, previous, onUpdateSet, onToggleS
 const styles = StyleSheet.create({
   card: { gap: spacing.xs },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xs, marginBottom: spacing.xs },
-  title: { flex: 1 },
+  titleButton: { flex: 1, marginRight: spacing.sm },
+  title: { color: colors.accent },
   column: { color: colors.textMuted, fontWeight: '600', fontSize: 11, textAlign: 'center' },
   addSet: { paddingVertical: spacing.sm, alignItems: 'center', backgroundColor: colors.surfaceAlt, borderRadius: radii.md, marginTop: spacing.xs },
   addSetText: { color: colors.text, fontWeight: '600', fontSize: 14 },
