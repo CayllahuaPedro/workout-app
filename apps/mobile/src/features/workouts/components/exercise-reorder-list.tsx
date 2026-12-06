@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet } from 'react-native';
 import ReorderableList, { reorderItems, useIsActive, useReorderableDrag, type ReorderableListReorderEvent } from 'react-native-reorderable-list';
+import { scheduleOnRN } from 'react-native-worklets';
 import { haptics } from '../../../ui/haptics';
 import { AppText } from '../../../ui/app-text';
 import { colors, radii, spacing } from '../../../ui/theme';
@@ -22,7 +23,10 @@ export function ExerciseReorderList({ exercises, onReorder }: ExerciseReorderLis
       keyExtractor={(exercise) => exercise.id}
       renderItem={({ item }) => <ReorderRow name={item.exerciseName} />}
       onReorder={reorder}
-      onDragStart={() => haptics.light()}
+      onDragStart={() => {
+        'worklet';
+        scheduleOnRN(haptics.light);
+      }}
       contentContainerStyle={styles.content}
     />
   );

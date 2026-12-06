@@ -11,7 +11,6 @@ export async function setupRestTimerNotifications(): Promise<boolean> {
     name: 'Rest timer',
     importance: Notifications.AndroidImportance.HIGH,
     vibrationPattern: [0, 400, 200, 400],
-    sound: 'default',
   });
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) return true;
