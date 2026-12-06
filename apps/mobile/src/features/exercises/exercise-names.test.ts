@@ -34,4 +34,9 @@ describe('exerciseSearchNames', () => {
       'pecho plano',
     ]);
   });
+
+  it('translates exercises kept under their legacy names', () => {
+    expect(localizedExerciseName('Bench Press', 'es')).toBe('Press de banca plano con barra');
+    expect(exerciseSearchNames('Bench Press', { exerciseLanguage: 'en', bilingualSearch: true })).toContain('banco plano');
+  });
 });
