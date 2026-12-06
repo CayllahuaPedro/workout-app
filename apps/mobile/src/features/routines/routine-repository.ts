@@ -190,3 +190,9 @@ export function deleteRoutine(ctx: RepoContext, id: string): void {
     tx.update(routines).set({ deletedAt: now, updatedAt: now }).where(eq(routines.id, id)).run();
   });
 }
+
+export function renameRoutine(ctx: RepoContext, id: string, name: string): void {
+  const trimmed = name.trim();
+  if (!trimmed) throw new Error('Routine name is required');
+  ctx.db.update(routines).set({ name: trimmed, updatedAt: ctx.now() }).where(eq(routines.id, id)).run();
+}

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { FlatList, Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Equipment, MuscleGroup } from '../../../db/schema';
 import { Button } from '../../../ui/button';
 import { useEntrance } from '../../../ui/motion/use-entrance';
@@ -94,9 +95,11 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
 
 function ExerciseOptionList({ options, onPick, onCreate }: { options: Exercise[]; onPick(id: string): void; onCreate(): void }) {
   const entrance = useEntrance(false);
+  const insets = useSafeAreaInsets();
   return (
     <FlatList
       data={options}
+      contentContainerStyle={{ paddingBottom: insets.bottom + spacing.lg }}
       keyExtractor={(exercise) => exercise.id}
       keyboardShouldPersistTaps="handled"
       renderItem={({ item, index }) => (

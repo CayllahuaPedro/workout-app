@@ -4,7 +4,7 @@ import { addExercise, blankSets } from '../../../test/fixtures';
 import { createTestContext, type TestContext } from '../../../test/test-context';
 import { routineExercises, routineSets, routines } from '../../db/schema';
 import { finishWorkout, startWorkout } from '../workouts/workout-repository';
-import { deleteRoutine, getRoutineDetail, listRoutines, saveRoutine } from './routine-repository';
+import { deleteRoutine, getRoutineDetail, listRoutines, renameRoutine, saveRoutine } from './routine-repository';
 
 describe('routine repository', () => {
   let ctx: TestContext;
@@ -84,6 +84,19 @@ describe('routine repository', () => {
     ctx.db.update(routineExercises).set({ targetSets: 3 }).run();
 
     expect(getRoutineDetail(ctx, id)!.exercises[0]!.sets).toEqual(blankSets(3));
+  });
+
+  it('renames a routine without touching its exercises', () => {
+    const id = saveRoutine(ctx, { name: 'A', notes: null, exercises: [{ exerciseId: bench, sets: blankSets(2), restSeconds: null }] });
+
+    renameRoutine(ctx, id, '  Upper  ');
+
+    expect(getRoutineDetail(ctx, id)).toMatchObject({ name: 'Upper', exercises: [{ exerciseId: bench, targetSets: 2 }] });
+  });
+
+  it('refuses an empty routine name', () => {
+    const id = saveRoutine(ctx, { name: 'A', notes: null, exercises: [] });
+    expect(() => renameRoutine(ctx, id, '   ')).toThrow('Routine name is required');
   });
 
   it('replaces exercises when editing and stamps updated_at', () => {
