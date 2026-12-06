@@ -2,26 +2,30 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet } from 'react-native';
 import ReorderableList, { reorderItems, useIsActive, useReorderableDrag, type ReorderableListReorderEvent } from 'react-native-reorderable-list';
 import { scheduleOnRN } from 'react-native-worklets';
-import { haptics } from '../../../ui/haptics';
-import { AppText } from '../../../ui/app-text';
-import { colors, radii, spacing } from '../../../ui/theme';
-import type { WorkoutExerciseDetail } from '../workout-repository';
+import { AppText } from './app-text';
+import { haptics } from './haptics';
+import { colors, radii, spacing } from './theme';
 
-interface ExerciseReorderListProps {
-  exercises: WorkoutExerciseDetail[];
+export interface ReorderItem {
+  id: string;
+  name: string;
+}
+
+interface ReorderListProps {
+  items: ReorderItem[];
   onReorder(orderedIds: string[]): void;
 }
 
-export function ExerciseReorderList({ exercises, onReorder }: ExerciseReorderListProps) {
+export function ReorderList({ items, onReorder }: ReorderListProps) {
   function reorder({ from, to }: ReorderableListReorderEvent) {
-    onReorder(reorderItems(exercises, from, to).map((exercise) => exercise.id));
+    onReorder(reorderItems(items, from, to).map((item) => item.id));
   }
 
   return (
     <ReorderableList
-      data={exercises}
-      keyExtractor={(exercise) => exercise.id}
-      renderItem={({ item }) => <ReorderRow name={item.exerciseName} />}
+      data={items}
+      keyExtractor={(item) => item.id}
+      renderItem={({ item }) => <ReorderRow name={item.name} />}
       onReorder={reorder}
       onDragStart={() => {
         'worklet';

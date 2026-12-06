@@ -9,7 +9,6 @@ import { getPreviousSets } from '../../src/features/exercises/exercise-history';
 import { listExercises } from '../../src/features/exercises/exercise-repository';
 import { useRestTimer } from '../../src/features/rest-timer/use-rest-timer';
 import { getDefaultRestSeconds } from '../../src/features/settings/settings-repository';
-import { ExerciseReorderList } from '../../src/features/workouts/components/exercise-reorder-list';
 import { ElapsedTime } from '../../src/features/workouts/components/elapsed-time';
 import { RestTimerBar } from '../../src/features/workouts/components/rest-timer-bar';
 import { WorkoutEditor } from '../../src/features/workouts/components/workout-editor';
@@ -34,6 +33,7 @@ import { AppText } from '../../src/ui/app-text';
 import { Button } from '../../src/ui/button';
 import { EmptyState } from '../../src/ui/empty-state';
 import { haptics } from '../../src/ui/haptics';
+import { ReorderList } from '../../src/ui/reorder-list';
 import { showError } from '../../src/ui/show-error';
 
 export default function WorkoutScreen() {
@@ -137,8 +137,8 @@ export default function WorkoutScreen() {
         }}
       />
       {reordering ? (
-        <ExerciseReorderList
-          exercises={workout.exercises}
+        <ReorderList
+          items={workout.exercises.map((exercise) => ({ id: exercise.id, name: exercise.exerciseName }))}
           onReorder={(orderedIds) => attemptMutation((ctx) => reorderWorkoutExercises(ctx, workoutId, orderedIds))}
         />
       ) : (
