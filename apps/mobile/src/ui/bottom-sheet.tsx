@@ -9,16 +9,15 @@ interface BottomSheetProps {
   visible: boolean;
   title: string;
   onClose(): void;
-  avoidKeyboard?: boolean;
   children: ReactNode;
 }
 
-export function BottomSheet({ visible, title, onClose, avoidKeyboard = false, children }: BottomSheetProps) {
+export function BottomSheet({ visible, title, onClose, children }: BottomSheetProps) {
   const insets = useSafeAreaInsets();
   const t = useT();
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
-      <KeyboardAvoidingView style={styles.root} behavior="padding" enabled={avoidKeyboard}>
+      <KeyboardAvoidingView style={styles.root} behavior="padding">
         <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel={t('common.close')} />
         <Animated.View entering={SlideInDown.duration(220)} style={[styles.sheet, { paddingBottom: insets.bottom + spacing.md }]}>
           <View style={styles.handle} />

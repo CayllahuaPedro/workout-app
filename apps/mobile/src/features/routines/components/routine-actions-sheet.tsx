@@ -29,7 +29,7 @@ export function RoutineActionsSheet({ routineName, onClose, onEdit, onRename, on
   }
 
   return (
-    <BottomSheet avoidKeyboard={draftName !== null} visible={routineName !== undefined} title={draftName === null ? (routineName ?? '') : t('routines.renameTitle')} onClose={close}>
+    <BottomSheet visible={routineName !== undefined} title={draftName === null ? (routineName ?? '') : t('routines.renameTitle')} onClose={close}>
       {draftName === null ? (
         <View>
           <Action icon="create-outline" label={t('routines.edit')} onPress={onEdit} />
