@@ -54,6 +54,15 @@ export const routineExercises = sqliteTable('routine_exercises', {
   ...timestamps,
 });
 
+export const routineSets = sqliteTable('routine_sets', {
+  id: text('id').primaryKey(),
+  routineExerciseId: text('routine_exercise_id').notNull().references(() => routineExercises.id),
+  position: integer('position').notNull(),
+  weightKg: real('weight_kg'),
+  reps: integer('reps'),
+  ...timestamps,
+});
+
 export const workouts = sqliteTable('workouts', {
   id: text('id').primaryKey(),
   routineId: text('routine_id').references(() => routines.id),

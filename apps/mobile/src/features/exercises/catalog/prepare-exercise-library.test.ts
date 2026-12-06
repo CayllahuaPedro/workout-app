@@ -1,6 +1,6 @@
 import { eq, isNull } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { logWorkout } from '../../../../test/fixtures';
+import { blankSets, logWorkout } from '../../../../test/fixtures';
 import { LEGACY_SEEDS } from '../../../../test/legacy-seeds';
 import { createTestContext, type TestContext } from '../../../../test/test-context';
 import { exercises, type MuscleGroup } from '../../../db/schema';
@@ -106,7 +106,7 @@ describe('prepareExerciseLibrary', () => {
       const routineId = saveRoutine(ctx, {
         name: 'Push',
         notes: null,
-        exercises: [{ exerciseId: BENCH_PRESS_ID, targetSets: 3, restSeconds: null }],
+        exercises: [{ exerciseId: BENCH_PRESS_ID, sets: blankSets(3), restSeconds: null }],
       });
       logWorkout(ctx, [{ exerciseId: BENCH_PRESS_ID, sets: [{ weightKg: 80, reps: 5 }] }]);
       const sessionsBefore = getExerciseSessions(ctx, BENCH_PRESS_ID);

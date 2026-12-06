@@ -1,24 +1,26 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AppText } from '../../../ui/app-text';
 import { Button } from '../../../ui/button';
-import { Card } from '../../../ui/card';
 import { formatClock } from '../../../ui/format';
 import { Stepper } from '../../../ui/stepper';
-import { TextField } from '../../../ui/text-field';
 import { colors, spacing } from '../../../ui/theme';
-import { ExerciseThumbnail } from '../../exercises/components/exercise-thumbnail';
 import { ExercisePickerModal } from '../../exercises/components/exercise-picker-modal';
 import type { Exercise } from '../../exercises/exercise-repository';
 import { MAX_REST_SECONDS, MIN_REST_SECONDS } from '../../settings/settings-repository';
-import type { RoutineDetail, RoutineExerciseInput } from '../routine-repository';
+import type { RoutineDetail, RoutineExerciseInput, RoutineSetInput } from '../routine-repository';
+import { appendTemplateSet } from '../template-sets';
+import { templateColumns, TemplateSetRow } from './template-set-row';
 
 export interface RoutineDraft {
   name: string;
   notes: string | null;
   exercises: RoutineExerciseInput[];
+}
+
+interface EditorItem extends RoutineExerciseInput {
+  setKeys: number[];
 }
 
 interface RoutineEditorProps {
@@ -30,16 +32,35 @@ interface RoutineEditorProps {
 }
 
 export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, onDelete }: RoutineEditorProps) {
+  const nextKey = useRef(0);
+  const keys = (count: number) => Array.from({ length: count }, () => nextKey.current++);
   const [name, setName] = useState(initial?.name ?? '');
-  const [items, setItems] = useState<RoutineExerciseInput[]>(
-    initial?.exercises.map(({ exerciseId, targetSets, restSeconds }) => ({ exerciseId, targetSets, restSeconds })) ?? [],
+  const [items, setItems] = useState<EditorItem[]>(
+    () =>
+      initial?.exercises.map(({ exerciseId, restSeconds, sets }) => ({ exerciseId, restSeconds, sets, setKeys: keys(sets.length) })) ?? [],
   );
   const [pickerOpen, setPickerOpen] = useState(false);
   const insets = useSafeAreaInsets();
-  const exercisesById = useMemo(() => new Map(exercises.map((exercise) => [exercise.id, exercise])), [exercises]);
+  const namesById = new Map(exercises.map((exercise) => [exercise.id, exercise.name]));
 
-  function update(index: number, patch: Partial<RoutineExerciseInput>) {
-    setItems((current) => current.map((item, i) => (i === index ? { ...item, ...patch } : item)));
+  function update(index: number, change: (item: EditorItem) => EditorItem) {
+    setItems((current) => current.map((item, i) => (i === index ? change(item) : item)));
+  }
+
+  function updateSet(index: number, setIndex: number, set: RoutineSetInput) {
+    update(index, (item) => ({ ...item, sets: item.sets.map((current, i) => (i === setIndex ? set : current)) }));
+  }
+
+  function addSet(index: number) {
+    update(index, (item) => ({ ...item, sets: appendTemplateSet(item.sets), setKeys: [...item.setKeys, ...keys(1)] }));
+  }
+
+  function removeSet(index: number, setIndex: number) {
+    update(index, (item) => ({
+      ...item,
+      sets: item.sets.filter((_, i) => i !== setIndex),
+      setKeys: item.setKeys.filter((_, i) => i !== setIndex),
+    }));
   }
 
   function move(index: number, delta: number) {
@@ -52,19 +73,29 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
     });
   }
 
+  function save() {
+    onSave({ name, notes: initial?.notes ?? null, exercises: items.map(({ exerciseId, restSeconds, sets }) => ({ exerciseId, restSeconds, sets })) });
+  }
+
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <TextField placeholder="Routine name" value={name} onChangeText={setName} />
+        <TextInput
+          style={styles.name}
+          placeholder="Routine name"
+          placeholderTextColor={colors.textMuted}
+          value={name}
+          onChangeText={setName}
+          accessibilityLabel="Routine name"
+        />
         {items.map((item, index) => {
-          const exercise = exercisesById.get(item.exerciseId);
+          const rest = formatClock(item.restSeconds ?? defaultRestSeconds);
           return (
-            <Card key={item.exerciseId} style={styles.card}>
-              <View style={styles.cardHeader}>
-                {exercise && <ExerciseThumbnail exercise={exercise} size={40} />}
-                <AppText style={styles.exerciseName} numberOfLines={1}>
-                  {exercise?.name ?? 'Unknown exercise'}
-                </AppText>
+            <View key={item.exerciseId} style={styles.exercise}>
+              <View style={styles.exerciseHeader}>
+                <Text style={styles.exerciseName} numberOfLines={1}>
+                  {namesById.get(item.exerciseId) ?? 'Unknown exercise'}
+                </Text>
                 <Pressable accessibilityLabel="Move up" onPress={() => move(index, -1)} hitSlop={8}>
                   <Ionicons name="chevron-up" size={20} color={colors.textMuted} />
                 </Pressable>
@@ -79,31 +110,56 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
                   <Ionicons name="trash-outline" size={20} color={colors.danger} />
                 </Pressable>
               </View>
-              <Stepper label="Sets" value={item.targetSets} min={1} max={20} onChange={(targetSets) => update(index, { targetSets })} />
+              <View style={templateColumns.row}>
+                <Text style={[templateColumns.set, styles.column]}>SET</Text>
+                <Text style={[templateColumns.input, styles.column]}>KG</Text>
+                <Text style={[templateColumns.input, styles.column]}>REPS</Text>
+                <View style={templateColumns.action} />
+              </View>
+              {item.sets.map((set, setIndex) => (
+                <View key={item.setKeys[setIndex]}>
+                  <TemplateSetRow
+                    label={String(setIndex + 1)}
+                    set={set}
+                    canRemove={item.sets.length > 1}
+                    onChange={(next) => updateSet(index, setIndex, next)}
+                    onRemove={() => removeSet(index, setIndex)}
+                  />
+                  <View style={styles.rest}>
+                    <View style={styles.restLine} />
+                    <Text style={styles.restText}>{rest}</Text>
+                    <View style={styles.restLine} />
+                  </View>
+                </View>
+              ))}
+              <Button label={`Add set (${rest})`} variant="secondary" onPress={() => addSet(index)} />
               <Stepper
-                label="Rest"
+                label="Rest timer"
                 value={item.restSeconds ?? defaultRestSeconds}
                 step={15}
                 min={MIN_REST_SECONDS}
                 max={MAX_REST_SECONDS}
                 format={formatClock}
-                onChange={(restSeconds) => update(index, { restSeconds })}
+                onChange={(restSeconds) => update(index, (current) => ({ ...current, restSeconds }))}
               />
-            </Card>
+            </View>
           );
         })}
         <Button label="Add exercise" variant="secondary" onPress={() => setPickerOpen(true)} />
         {onDelete && <Button label="Delete routine" variant="danger" onPress={onDelete} />}
       </ScrollView>
       <View style={[styles.footer, { paddingBottom: spacing.lg + insets.bottom }]}>
-        <Button label="Save" onPress={() => onSave({ name, notes: initial?.notes ?? null, exercises: items })} />
+        <Button label="Save" onPress={save} />
       </View>
       <ExercisePickerModal
         visible={pickerOpen}
         exercises={exercises}
         excludeIds={items.map((item) => item.exerciseId)}
         onPick={(exerciseId) => {
-          setItems((current) => [...current, { exerciseId, targetSets: 3, restSeconds: null }]);
+          setItems((current) => [
+            ...current,
+            { exerciseId, restSeconds: null, sets: [{ weightKg: null, reps: null }], setKeys: keys(1) },
+          ]);
           setPickerOpen(false);
         }}
         onClose={() => setPickerOpen(false)}
@@ -114,9 +170,14 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  content: { padding: spacing.lg, gap: spacing.md },
-  card: { gap: spacing.sm },
-  cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  exerciseName: { flex: 1, fontWeight: '700' },
-  footer: { padding: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.background },
+  content: { padding: spacing.lg, gap: spacing.xl },
+  name: { color: colors.text, fontSize: 26, fontWeight: '700', paddingVertical: spacing.xs },
+  exercise: { gap: spacing.xs },
+  exerciseHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.sm },
+  exerciseName: { flex: 1, color: colors.accent, fontSize: 19, fontWeight: '600' },
+  column: { color: colors.text, fontSize: 13, fontWeight: '600', letterSpacing: 1.5, textAlign: 'center' },
+  rest: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
+  restLine: { flex: 1, height: 3, borderRadius: 2, backgroundColor: colors.accentTint },
+  restText: { color: colors.accent, fontSize: 17, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  footer: { padding: spacing.lg, backgroundColor: colors.background },
 });

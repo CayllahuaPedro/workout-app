@@ -1,10 +1,15 @@
-import { and, asc, eq, isNotNull, isNull, max } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNotNull, isNull, max } from 'drizzle-orm';
 import type { Db, RepoContext } from '../../db/context';
-import { exercises, routineExercises, routines, workouts } from '../../db/schema';
+import { exercises, routineExercises, routineSets, routines, workouts } from '../../db/schema';
+
+export interface RoutineSetInput {
+  weightKg: number | null;
+  reps: number | null;
+}
 
 export interface RoutineExerciseInput {
   exerciseId: string;
-  targetSets: number;
+  sets: RoutineSetInput[];
   restSeconds: number | null;
 }
 
@@ -29,6 +34,7 @@ export interface RoutineExerciseDetail {
   position: number;
   targetSets: number;
   restSeconds: number | null;
+  sets: RoutineSetInput[];
 }
 
 export interface RoutineDetail {
@@ -43,9 +49,7 @@ function validate(input: SaveRoutineInput): string {
   if (!name) throw new Error('Routine name is required');
   const ids = input.exercises.map((item) => item.exerciseId);
   if (new Set(ids).size !== ids.length) throw new Error('A routine cannot repeat an exercise');
-  if (input.exercises.some((item) => !Number.isInteger(item.targetSets) || item.targetSets < 1)) {
-    throw new Error('Target sets must be at least 1');
-  }
+  if (input.exercises.some((item) => item.sets.length < 1)) throw new Error('Each exercise needs at least one set');
   return name;
 }
 
@@ -72,22 +76,34 @@ export function saveRoutine(ctx: RepoContext, input: SaveRoutineInput): string {
         .run();
     }
 
-    if (input.exercises.length > 0) {
+    input.exercises.forEach((item, position) => {
+      const routineExerciseId = ctx.newId();
       tx.insert(routineExercises)
+        .values({
+          id: routineExerciseId,
+          routineId,
+          exerciseId: item.exerciseId,
+          position,
+          targetSets: item.sets.length,
+          restSeconds: item.restSeconds,
+          createdAt: now,
+          updatedAt: now,
+        })
+        .run();
+      tx.insert(routineSets)
         .values(
-          input.exercises.map((item, position) => ({
+          item.sets.map((set, setPosition) => ({
             id: ctx.newId(),
-            routineId,
-            exerciseId: item.exerciseId,
-            position,
-            targetSets: item.targetSets,
-            restSeconds: item.restSeconds,
+            routineExerciseId,
+            position: setPosition,
+            weightKg: set.weightKg,
+            reps: set.reps,
             createdAt: now,
             updatedAt: now,
           })),
         )
         .run();
-    }
+    });
   });
 
   return routineId;
@@ -140,7 +156,28 @@ export function getRoutineDetail({ db }: RepoContext, id: string): RoutineDetail
     .orderBy(asc(routineExercises.position))
     .all();
 
-  return { id: routine.id, name: routine.name, notes: routine.notes, exercises: items };
+  const setsByExercise = new Map<string, RoutineSetInput[]>();
+  if (items.length > 0) {
+    const rows = db
+      .select({ routineExerciseId: routineSets.routineExerciseId, weightKg: routineSets.weightKg, reps: routineSets.reps })
+      .from(routineSets)
+      .where(and(inArray(routineSets.routineExerciseId, items.map((item) => item.id)), isNull(routineSets.deletedAt)))
+      .orderBy(asc(routineSets.position))
+      .all();
+    for (const { routineExerciseId, weightKg, reps } of rows) {
+      setsByExercise.set(routineExerciseId, [...(setsByExercise.get(routineExerciseId) ?? []), { weightKg, reps }]);
+    }
+  }
+
+  return {
+    id: routine.id,
+    name: routine.name,
+    notes: routine.notes,
+    exercises: items.map((item) => {
+      const sets = setsByExercise.get(item.id) ?? Array.from({ length: item.targetSets }, () => ({ weightKg: null, reps: null }));
+      return { ...item, targetSets: sets.length, sets };
+    }),
+  };
 }
 
 export function deleteRoutine(ctx: RepoContext, id: string): void {

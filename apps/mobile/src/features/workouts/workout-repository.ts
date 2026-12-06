@@ -139,7 +139,7 @@ export function startWorkout(ctx: RepoContext, options: { routineId?: string } =
         })
         .run();
       tx.insert(sets)
-        .values(Array.from({ length: item.targetSets }, (_, setPosition) => emptySet(ctx.newId(), workoutExerciseId, setPosition, now)))
+        .values(item.sets.map((target, setPosition) => ({ ...emptySet(ctx.newId(), workoutExerciseId, setPosition, now), ...target })))
         .run();
     });
   });

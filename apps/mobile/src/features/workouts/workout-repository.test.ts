@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addExercise } from '../../../test/fixtures';
+import { addExercise, blankSets } from '../../../test/fixtures';
 import { createTestContext, type TestContext } from '../../../test/test-context';
 import { saveRoutine } from '../routines/routine-repository';
 import {
@@ -44,7 +44,7 @@ describe('workout repository', () => {
   });
 
   it('copies the routine into the workout with empty sets', () => {
-    const routineId = saveRoutine(ctx, { name: 'Push', notes: null, exercises: [{ exerciseId: bench, targetSets: 3, restSeconds: 90 }] });
+    const routineId = saveRoutine(ctx, { name: 'Push', notes: null, exercises: [{ exerciseId: bench, sets: blankSets(3), restSeconds: 90 }] });
 
     const id = startWorkout(ctx, { routineId });
 
@@ -59,13 +59,28 @@ describe('workout repository', () => {
     ]);
   });
 
+  it('fills the workout sets with the routine targets', () => {
+    const routineId = saveRoutine(ctx, {
+      name: 'Push',
+      notes: null,
+      exercises: [{ exerciseId: bench, sets: [{ weightKg: 60, reps: 10 }, { weightKg: 65, reps: null }], restSeconds: null }],
+    });
+
+    const id = startWorkout(ctx, { routineId });
+
+    expect(getWorkoutDetail(ctx, id)!.exercises[0]!.sets.map((set) => [set.weightKg, set.reps])).toEqual([
+      [60, 10],
+      [65, null],
+    ]);
+  });
+
   it('keeps workout history when the routine changes later', () => {
-    const routineId = saveRoutine(ctx, { name: 'Push', notes: null, exercises: [{ exerciseId: bench, targetSets: 1, restSeconds: null }] });
+    const routineId = saveRoutine(ctx, { name: 'Push', notes: null, exercises: [{ exerciseId: bench, sets: blankSets(1), restSeconds: null }] });
     const id = startWorkout(ctx, { routineId });
     completeSet(ctx, firstSetId(id), { weightKg: 80, reps: 8 });
     finishWorkout(ctx, id);
 
-    saveRoutine(ctx, { id: routineId, name: 'Push', notes: null, exercises: [{ exerciseId: squat, targetSets: 1, restSeconds: null }] });
+    saveRoutine(ctx, { id: routineId, name: 'Push', notes: null, exercises: [{ exerciseId: squat, sets: blankSets(1), restSeconds: null }] });
 
     expect(getWorkoutDetail(ctx, id)!.exercises.map((exercise) => exercise.exerciseName)).toEqual(['Bench Press']);
   });

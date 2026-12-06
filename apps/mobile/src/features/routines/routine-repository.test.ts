@@ -1,8 +1,8 @@
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addExercise } from '../../../test/fixtures';
+import { addExercise, blankSets } from '../../../test/fixtures';
 import { createTestContext, type TestContext } from '../../../test/test-context';
-import { routineExercises, routines } from '../../db/schema';
+import { routineExercises, routineSets, routines } from '../../db/schema';
 import { finishWorkout, startWorkout } from '../workouts/workout-repository';
 import { deleteRoutine, getRoutineDetail, listRoutines, saveRoutine } from './routine-repository';
 
@@ -22,8 +22,8 @@ describe('routine repository', () => {
       name: ' Push Day ',
       notes: null,
       exercises: [
-        { exerciseId: squat, targetSets: 5, restSeconds: 180 },
-        { exerciseId: bench, targetSets: 3, restSeconds: null },
+        { exerciseId: squat, sets: blankSets(5), restSeconds: 180 },
+        { exerciseId: bench, sets: blankSets(3), restSeconds: null },
       ],
     });
 
@@ -39,7 +39,7 @@ describe('routine repository', () => {
   });
 
   it('lists routines in creation order with exercise names', () => {
-    saveRoutine(ctx, { name: 'A', notes: null, exercises: [{ exerciseId: bench, targetSets: 3, restSeconds: null }] });
+    saveRoutine(ctx, { name: 'A', notes: null, exercises: [{ exerciseId: bench, sets: blankSets(3), restSeconds: null }] });
     saveRoutine(ctx, { name: 'B', notes: null, exercises: [] });
     expect(listRoutines(ctx)).toEqual([
       expect.objectContaining({ name: 'A', exercises: [{ name: 'Bench Press', targetSets: 3 }] }),
@@ -48,7 +48,7 @@ describe('routine repository', () => {
   });
 
   it('reports when each routine was last finished', () => {
-    const done = saveRoutine(ctx, { name: 'Done', notes: null, exercises: [{ exerciseId: bench, targetSets: 1, restSeconds: null }] });
+    const done = saveRoutine(ctx, { name: 'Done', notes: null, exercises: [{ exerciseId: bench, sets: blankSets(1), restSeconds: null }] });
     saveRoutine(ctx, { name: 'Never', notes: null, exercises: [] });
     const first = startWorkout(ctx, { routineId: done });
     finishWorkout(ctx, first);
@@ -62,11 +62,35 @@ describe('routine repository', () => {
     expect(listRoutines(ctx).map((routine) => routine.lastPerformedAt)).toEqual([finishedAt, null]);
   });
 
+  it('stores the target weight and reps of each set', () => {
+    const id = saveRoutine(ctx, {
+      name: 'A',
+      notes: null,
+      exercises: [{ exerciseId: bench, sets: [{ weightKg: 25, reps: 12 }, { weightKg: 27.5, reps: 10 }], restSeconds: null }],
+    });
+
+    expect(getRoutineDetail(ctx, id)!.exercises[0]).toMatchObject({
+      targetSets: 2,
+      sets: [
+        { weightKg: 25, reps: 12 },
+        { weightKg: 27.5, reps: 10 },
+      ],
+    });
+  });
+
+  it('gives older routines blank sets matching their target count', () => {
+    const id = saveRoutine(ctx, { name: 'Old', notes: null, exercises: [{ exerciseId: bench, sets: blankSets(1), restSeconds: null }] });
+    ctx.db.delete(routineSets).run();
+    ctx.db.update(routineExercises).set({ targetSets: 3 }).run();
+
+    expect(getRoutineDetail(ctx, id)!.exercises[0]!.sets).toEqual(blankSets(3));
+  });
+
   it('replaces exercises when editing and stamps updated_at', () => {
-    const id = saveRoutine(ctx, { name: 'A', notes: null, exercises: [{ exerciseId: bench, targetSets: 3, restSeconds: null }] });
+    const id = saveRoutine(ctx, { name: 'A', notes: null, exercises: [{ exerciseId: bench, sets: blankSets(3), restSeconds: null }] });
     ctx.advance();
 
-    saveRoutine(ctx, { id, name: 'A2', notes: 'heavy', exercises: [{ exerciseId: squat, targetSets: 4, restSeconds: 120 }] });
+    saveRoutine(ctx, { id, name: 'A2', notes: 'heavy', exercises: [{ exerciseId: squat, sets: blankSets(4), restSeconds: 120 }] });
 
     expect(getRoutineDetail(ctx, id)).toMatchObject({ name: 'A2', notes: 'heavy', exercises: [{ exerciseId: squat, targetSets: 4 }] });
     expect(ctx.db.select().from(routines).where(eq(routines.id, id)).get()?.updatedAt).toBe(ctx.now());
@@ -79,20 +103,20 @@ describe('routine repository', () => {
   });
 
   it('rejects repeated exercises', () => {
-    const repeated = { exerciseId: bench, targetSets: 3, restSeconds: null };
+    const repeated = { exerciseId: bench, sets: blankSets(3), restSeconds: null };
     expect(() => saveRoutine(ctx, { name: 'A', notes: null, exercises: [repeated, repeated] })).toThrow(
       'A routine cannot repeat an exercise',
     );
   });
 
-  it('rejects target sets below one', () => {
+  it('rejects an exercise without sets', () => {
     expect(() =>
-      saveRoutine(ctx, { name: 'A', notes: null, exercises: [{ exerciseId: bench, targetSets: 0, restSeconds: null }] }),
-    ).toThrow('Target sets must be at least 1');
+      saveRoutine(ctx, { name: 'A', notes: null, exercises: [{ exerciseId: bench, sets: [], restSeconds: null }] }),
+    ).toThrow('Each exercise needs at least one set');
   });
 
   it('soft-deletes a routine and its exercises', () => {
-    const id = saveRoutine(ctx, { name: 'A', notes: null, exercises: [{ exerciseId: bench, targetSets: 3, restSeconds: null }] });
+    const id = saveRoutine(ctx, { name: 'A', notes: null, exercises: [{ exerciseId: bench, sets: blankSets(3), restSeconds: null }] });
     ctx.advance();
 
     deleteRoutine(ctx, id);

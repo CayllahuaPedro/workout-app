@@ -43,3 +43,7 @@ export function logWorkout(ctx: TestContext, entries: LoggedEntry[]): string {
   ctx.advance(86_400_000);
   return workoutId;
 }
+
+export function blankSets(count: number): { weightKg: number | null; reps: number | null }[] {
+  return Array.from({ length: count }, () => ({ weightKg: null, reps: null }));
+}
