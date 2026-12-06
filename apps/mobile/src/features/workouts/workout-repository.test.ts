@@ -217,9 +217,28 @@ describe('workout repository', () => {
     finishWorkout(ctx, second);
     startWorkout(ctx);
 
-    expect(listFinishedWorkouts(ctx).map((item) => [item.id, item.exerciseNames])).toEqual([
+    expect(listFinishedWorkouts(ctx).map((item) => [item.id, item.exercises.map((exercise) => exercise.exerciseName)])).toEqual([
       [second, ['Squat']],
       [first, ['Bench Press']],
     ]);
+  });
+
+  it('lists finished workouts with the sets of each exercise in order', () => {
+    const id = startWorkout(ctx);
+    addExerciseToWorkout(ctx, id, bench);
+    completeSet(ctx, firstSetId(id), { weightKg: 80, reps: 8 });
+    const workoutExerciseId = getWorkoutDetail(ctx, id)!.exercises[0]!.id;
+    const second = addSet(ctx, workoutExerciseId);
+    completeSet(ctx, second, { weightKg: 85, reps: 6 });
+    addExerciseToWorkout(ctx, id, squat);
+    completeSet(ctx, firstSetId(id, 1), { weightKg: 100, reps: 5 });
+    finishWorkout(ctx, id);
+
+    const [item] = listFinishedWorkouts(ctx);
+    expect(item!.exercises.map((exercise) => [exercise.exerciseId, exercise.sets.map((set) => [set.weightKg, set.reps])])).toEqual([
+      [bench, [[80, 8], [85, 6]]],
+      [squat, [[100, 5]]],
+    ]);
+    expect(item!.exercises[0]!.sets.every((set) => set.completedAt !== null)).toBe(true);
   });
 });

@@ -26,3 +26,23 @@ export function formatDate(ms: number, language: Language = 'en'): string {
 export function formatShortDate(ms: number, language: Language = 'en'): string {
   return new Date(ms).toLocaleDateString(DATE_LOCALES[language], { day: 'numeric', month: 'short', year: 'numeric' });
 }
+
+export function formatDateTime(ms: number, language: Language = 'en'): string {
+  const locale = DATE_LOCALES[language];
+  const date = new Date(ms);
+  const weekday = date.toLocaleDateString(locale, { weekday: 'long' });
+  const day = date.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+  const time = date.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', hour12: false });
+  return `${weekday}, ${day}, ${time}`;
+}
+
+export function formatMonthTitle(ms: number, language: Language = 'en', now: number = Date.now()): string {
+  const date = new Date(ms);
+  const month = date.toLocaleDateString(DATE_LOCALES[language], { month: 'long' });
+  const title = month.charAt(0).toLocaleUpperCase(DATE_LOCALES[language]) + month.slice(1);
+  return date.getFullYear() === new Date(now).getFullYear() ? title : `${title} ${date.getFullYear()}`;
+}
+
+export function formatSetResult({ weightKg, reps }: { weightKg: number | null; reps: number }): string {
+  return weightKg ? `${formatKg(weightKg)} × ${reps}` : `× ${reps}`;
+}

@@ -1,4 +1,4 @@
-import type { SetType } from '@workout/domain';
+import type { LoggedSet, SetType } from '@workout/domain';
 import { and, asc, desc, eq, inArray, isNotNull, isNull, max } from 'drizzle-orm';
 import type { Db, RepoContext } from '../../db/context';
 import { exercises, sets, workoutExercises, workouts, type Equipment } from '../../db/schema';
@@ -26,12 +26,19 @@ export interface WorkoutDetail {
   exercises: WorkoutExerciseDetail[];
 }
 
+export interface WorkoutListExercise {
+  id: string;
+  exerciseId: string;
+  exerciseName: string;
+  sets: LoggedSet[];
+}
+
 export interface WorkoutListItem {
   id: string;
   name: string;
   startedAt: number;
   finishedAt: number;
-  exerciseNames: string[];
+  exercises: WorkoutListExercise[];
 }
 
 export interface SetPatch {
@@ -346,26 +353,44 @@ export function listFinishedWorkouts({ db }: RepoContext): WorkoutListItem[] {
       name: workouts.name,
       startedAt: workouts.startedAt,
       finishedAt: workouts.finishedAt,
+      workoutExerciseId: workoutExercises.id,
+      exerciseId: workoutExercises.exerciseId,
       exerciseName: exercises.name,
+      position: sets.position,
+      weightKg: sets.weightKg,
+      reps: sets.reps,
+      type: sets.type,
+      completedAt: sets.completedAt,
     })
     .from(workouts)
     .leftJoin(workoutExercises, and(eq(workoutExercises.workoutId, workouts.id), isNull(workoutExercises.deletedAt)))
     .leftJoin(exercises, eq(exercises.id, workoutExercises.exerciseId))
+    .leftJoin(sets, and(eq(sets.workoutExerciseId, workoutExercises.id), isNull(sets.deletedAt)))
     .where(and(isNotNull(workouts.finishedAt), isNull(workouts.deletedAt)))
-    .orderBy(desc(workouts.startedAt), asc(workoutExercises.position))
+    .orderBy(desc(workouts.startedAt), asc(workoutExercises.position), asc(sets.position))
     .all();
 
   const byId = new Map<string, WorkoutListItem>();
+  const exercisesById = new Map<string, WorkoutListExercise>();
   for (const row of rows) {
     const item = byId.get(row.id) ?? {
       id: row.id,
       name: row.name,
       startedAt: row.startedAt,
       finishedAt: row.finishedAt ?? row.startedAt,
-      exerciseNames: [],
+      exercises: [],
     };
-    if (row.exerciseName) item.exerciseNames.push(row.exerciseName);
     byId.set(row.id, item);
+    if (row.workoutExerciseId === null || row.exerciseId === null || row.exerciseName === null) continue;
+    let exercise = exercisesById.get(row.workoutExerciseId);
+    if (!exercise) {
+      exercise = { id: row.workoutExerciseId, exerciseId: row.exerciseId, exerciseName: row.exerciseName, sets: [] };
+      exercisesById.set(row.workoutExerciseId, exercise);
+      item.exercises.push(exercise);
+    }
+    if (row.position !== null && row.type !== null) {
+      exercise.sets.push({ position: row.position, weightKg: row.weightKg, reps: row.reps, type: row.type, completedAt: row.completedAt });
+    }
   }
   return [...byId.values()];
 }
