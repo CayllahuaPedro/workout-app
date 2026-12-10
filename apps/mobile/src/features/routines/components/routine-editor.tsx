@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -37,9 +37,13 @@ interface RoutineEditorProps {
   onDelete?: () => void;
 }
 
+let nextSetKey = 0;
+
+function keys(count: number): number[] {
+  return Array.from({ length: count }, () => nextSetKey++);
+}
+
 export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, onDelete }: RoutineEditorProps) {
-  const nextKey = useRef(0);
-  const keys = (count: number) => Array.from({ length: count }, () => nextKey.current++);
   const [name, setName] = useState(initial?.name ?? '');
   const [items, setItems] = useState<EditorItem[]>(
     () =>

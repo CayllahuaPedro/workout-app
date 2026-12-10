@@ -33,6 +33,9 @@
         "projectId": "e74cd5b9-ded9-4ff9-b74e-34d4d6ce95a8"
       }
     },
-    "icon": "./assets/icon.png"
+    "icon": "./assets/icon.png",
+    "experiments": {
+      "reactCompiler": true
+    }
   }
 }

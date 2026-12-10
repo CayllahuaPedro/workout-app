@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
 import { colors } from '../theme';
 import { keypadStore, type KeypadField as KeypadFieldHandle } from './keypad-store';
@@ -20,8 +20,11 @@ export function KeypadField({ fieldId, kind, order, value, onChangeText, format,
   const fresh = useRef(false);
   const [focused, setFocused] = useState(false);
   const reveal = useKeypadReveal();
-  text.current = value;
-  change.current = onChangeText;
+
+  useLayoutEffect(() => {
+    text.current = value;
+    change.current = onChangeText;
+  });
   const orderKey = order.join(',');
 
   useEffect(

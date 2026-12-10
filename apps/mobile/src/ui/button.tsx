@@ -18,12 +18,12 @@ export function Button({ label, variant = 'primary', disabled, onPressIn, onPres
   const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
   function pressIn(event: GestureResponderEvent) {
-    scale.value = withSpring(0.96, SPRING);
+    scale.set(withSpring(0.96, SPRING));
     onPressIn?.(event);
   }
 
   function pressOut(event: GestureResponderEvent) {
-    scale.value = withSpring(1, SPRING);
+    scale.set(withSpring(1, SPRING));
     onPressOut?.(event);
   }
 

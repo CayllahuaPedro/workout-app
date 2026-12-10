@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Gesture, GestureDetector, type PanGesture } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
@@ -22,20 +22,12 @@ interface ExerciseSetsCardProps {
 
 export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, onRemove, onOpen, reorderGesture }: ExerciseSetsCardProps) {
   const t = useT();
-  const openRef = useRef(onOpen);
-  useEffect(() => {
-    openRef.current = onOpen;
-  });
-  const openGesture = useMemo(
-    () =>
-      Gesture.Tap()
-        .runOnJS(true)
-        .requireExternalGestureToFail(reorderGesture)
-        .onEnd((_event, success) => {
-          if (success) openRef.current();
-        }),
-    [reorderGesture],
-  );
+  const openGesture = Gesture.Tap()
+    .runOnJS(true)
+    .requireExternalGestureToFail(reorderGesture)
+    .onEnd((_event, success) => {
+      if (success) onOpen();
+    });
   return (
     <Card style={styles.card}>
       <GestureDetector gesture={reorderGesture}>
