@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { ReactNode } from 'react';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { GestureDetector, type PanGesture } from 'react-native-gesture-handler';
+import { Gesture, GestureDetector, type PanGesture } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import { AppText } from './app-text';
 import { Card } from './card';
@@ -16,20 +16,43 @@ interface ExerciseSetsCardProps {
   footer?: ReactNode;
   onAddSet(): void;
   onRemove(): void;
+  onOpen(): void;
   reorderGesture: PanGesture;
 }
 
-export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, onRemove, reorderGesture }: ExerciseSetsCardProps) {
+export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, onRemove, onOpen, reorderGesture }: ExerciseSetsCardProps) {
   const t = useT();
+  const openRef = useRef(onOpen);
+  useEffect(() => {
+    openRef.current = onOpen;
+  });
+  const openGesture = useMemo(
+    () =>
+      Gesture.Tap()
+        .runOnJS(true)
+        .requireExternalGestureToFail(reorderGesture)
+        .onEnd((_event, success) => {
+          if (success) openRef.current();
+        }),
+    [reorderGesture],
+  );
   return (
     <Card style={styles.card}>
       <GestureDetector gesture={reorderGesture}>
         <View style={styles.header}>
-          <View style={styles.titleButton} accessible accessibilityHint={t('workout.holdToReorder')}>
-            <AppText variant="title" style={styles.title} numberOfLines={1}>
-              {name}
-            </AppText>
-          </View>
+          <GestureDetector gesture={openGesture}>
+            <View
+              style={styles.titleButton}
+              accessible
+              accessibilityRole="button"
+              accessibilityHint={t('workout.holdToReorder')}
+              onAccessibilityTap={onOpen}
+            >
+              <AppText variant="title" style={styles.title} numberOfLines={1}>
+                {name}
+              </AppText>
+            </View>
+          </GestureDetector>
           <Pressable accessibilityLabel={t('workout.removeExercise', { name })} onPress={onRemove} hitSlop={8}>
             <Ionicons name="trash-outline" size={20} color={colors.textMuted} />
           </Pressable>

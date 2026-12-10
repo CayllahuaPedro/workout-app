@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { textStyles } from '../../../ui/app-text';
 import { Button } from '../../../ui/button';
 import { ReorderOverlay } from '../../../ui/drag-reorder/reorder-overlay';
@@ -107,6 +107,7 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
               name={namesById.get(item.exerciseId) ?? unknownExercise}
               onAddSet={() => addSet(index)}
               onRemove={() => setItems((current) => current.filter((_, i) => i !== index))}
+              onOpen={() => router.push(`/exercise/${item.exerciseId}`)}
               reorderGesture={reorder.gesture(item.exerciseId)}
               columns={
                 <View style={columnStyles.row}>

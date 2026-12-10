@@ -1,4 +1,5 @@
 import type { PreviousSet } from '@workout/domain';
+import { router } from 'expo-router';
 import type { PanGesture } from 'react-native-gesture-handler';
 import { Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -43,6 +44,7 @@ export function WorkoutExerciseCard({
       name={exerciseName(exercise.exerciseName)}
       onAddSet={onAddSet}
       onRemove={onRemove}
+      onOpen={() => router.push(`/exercise/${exercise.exerciseId}`)}
       reorderGesture={reorderGesture}
       columns={
         <View style={columnStyles.row}>
