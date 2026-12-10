@@ -77,8 +77,19 @@ export default function TrainScreen() {
     if (id) resume(id);
   }
 
+  function confirmStart(routine: RoutineSummary) {
+    if (activeWorkoutId) {
+      start(routine.id);
+      return;
+    }
+    showDialog(t('train.startTitle', { name: routine.name }), undefined, [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('train.start'), onPress: () => start(routine.id) },
+    ]);
+  }
+
   function renderCard(routine: RoutineSummary) {
-    return <RoutineCard routine={routine} onStart={() => start(routine.id)} onMenu={() => setMenuRoutine(routine)} />;
+    return <RoutineCard routine={routine} onStart={() => confirmStart(routine)} onMenu={() => setMenuRoutine(routine)} />;
   }
 
   return (
