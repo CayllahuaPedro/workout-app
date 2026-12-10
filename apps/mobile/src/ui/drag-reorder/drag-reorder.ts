@@ -18,6 +18,12 @@ export function moveItem<T>(items: readonly T[], from: number, to: number): T[] 
   return next;
 }
 
+export function gesturesById<T>(cache: Map<string, T>, ids: readonly string[], create: (id: string) => T): Map<string, T> {
+  for (const id of cache.keys()) if (!ids.includes(id)) cache.delete(id);
+  for (const id of ids) if (!cache.has(id)) cache.set(id, create(id));
+  return cache;
+}
+
 export function rowOffset(index: number, from: number, to: number, rowHeight: number) {
   'worklet';
   if (from < to && index > from && index <= to) return -rowHeight;

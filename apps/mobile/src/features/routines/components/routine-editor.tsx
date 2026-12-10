@@ -107,7 +107,7 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
               name={namesById.get(item.exerciseId) ?? unknownExercise}
               onAddSet={() => addSet(index)}
               onRemove={() => setItems((current) => current.filter((_, i) => i !== index))}
-              reorderGesture={reorder.gesture(index)}
+              reorderGesture={reorder.gesture(item.exerciseId)}
               columns={
                 <View style={columnStyles.row}>
                   <Text style={[columnStyles.set, columnHeaderStyle]}>{t('workout.columnSet')}</Text>

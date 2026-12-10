@@ -22,7 +22,7 @@ interface WorkoutEditorProps {
   onRemoveSet(setId: string): void;
   onRemoveExercise(workoutExerciseId: string): void;
   onAddExercise(): void;
-  reorderGesture(index: number): PanGesture;
+  reorderGesture(id: string): PanGesture;
   scrollEnabled: boolean;
   header?: ReactNode;
   footer: ReactNode;
@@ -58,7 +58,7 @@ export function WorkoutEditor({
             onAddSet={() => onAddSet(exercise.id)}
             onRemoveSet={onRemoveSet}
             onRemove={() => onRemoveExercise(exercise.id)}
-            reorderGesture={reorderGesture(index)}
+            reorderGesture={reorderGesture(exercise.id)}
           />
         </Animated.View>
       ))}

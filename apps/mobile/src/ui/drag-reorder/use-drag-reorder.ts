@@ -13,7 +13,7 @@ import {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { haptics } from '../haptics';
-import { initialListTop, MOVE_MS, moveItem, ROW_HEIGHT, targetIndex } from './drag-reorder';
+import { gesturesById, initialListTop, MOVE_MS, moveItem, ROW_HEIGHT, targetIndex } from './drag-reorder';
 
 const ACTIVATE_AFTER_MS = 250;
 const IDLE = 0;
@@ -49,13 +49,20 @@ export function useDragReorder(items: ReorderItem[], onReorder: (orderedIds: str
   const fingerY = useSharedValue(0);
   const listTop = useSharedValue(0);
   const target = useSharedValue(0);
-  const count = items.length;
+  const origin = useSharedValue(0);
+  const order = useSharedValue<string[]>([]);
+  const cache = useRef(new Map<string, PanGesture>());
+  const idsKey = items.map((item) => item.id).join('|');
 
   useEffect(() => {
     latest.current = { items, onReorder };
   });
 
-  const gestures = useMemo(() => {
+  useEffect(() => {
+    order.value = idsKey ? idsKey.split('|') : [];
+  }, [idsKey, order]);
+
+  const createGesture = useMemo(() => {
     function begin(from: number) {
       haptics.light();
       setSession({ from, names: latest.current.items.map((item) => item.name) });
@@ -70,17 +77,19 @@ export function useDragReorder(items: ReorderItem[], onReorder: (orderedIds: str
       setSession(null);
     }
 
-    return Array.from({ length: count }, (_, index): PanGesture =>
+    return (id: string): PanGesture =>
       Gesture.Pan()
         .activateAfterLongPress(ACTIVATE_AFTER_MS)
         .onStart((event) => {
           'worklet';
           const area = measure(areaRef);
-          if (phase.value !== IDLE || !area) return;
+          const index = order.value.indexOf(id);
+          if (phase.value !== IDLE || !area || index < 0) return;
           phase.value = DRAGGING;
+          origin.value = index;
           areaY.value = area.pageY;
           fingerY.value = event.absoluteY - area.pageY;
-          listTop.value = initialListTop(fingerY.value, index, ROW_HEIGHT, count, area.height);
+          listTop.value = initialListTop(fingerY.value, index, ROW_HEIGHT, order.value.length, area.height);
           target.value = index;
           progress.value = withTiming(1, { duration: MOVE_MS });
           scheduleOnRN(begin, index);
@@ -89,7 +98,7 @@ export function useDragReorder(items: ReorderItem[], onReorder: (orderedIds: str
           'worklet';
           if (phase.value !== DRAGGING) return;
           fingerY.value = event.absoluteY - areaY.value;
-          const next = targetIndex(fingerY.value, listTop.value, ROW_HEIGHT, count);
+          const next = targetIndex(fingerY.value, listTop.value, ROW_HEIGHT, order.value.length);
           if (next === target.value) return;
           target.value = next;
           scheduleOnRN(haptics.light);
@@ -98,10 +107,11 @@ export function useDragReorder(items: ReorderItem[], onReorder: (orderedIds: str
           'worklet';
           if (phase.value !== DRAGGING) return;
           phase.value = SETTLING;
-          const to = success ? target.value : index;
+          const from = origin.value;
+          const to = success ? target.value : from;
           target.value = to;
           fingerY.value = withTiming(listTop.value + (to + 0.5) * ROW_HEIGHT, { duration: MOVE_MS });
-          scheduleOnRN(drop, index, to);
+          scheduleOnRN(drop, from, to);
           progress.value = withDelay(
             MOVE_MS,
             withTiming(0, { duration: MOVE_MS }, () => {
@@ -109,14 +119,14 @@ export function useDragReorder(items: ReorderItem[], onReorder: (orderedIds: str
               scheduleOnRN(finish);
             }),
           );
-        }),
-    );
-  }, [count, areaRef, phase, progress, areaY, fingerY, listTop, target]);
+        });
+  }, [areaRef, order, phase, origin, progress, areaY, fingerY, listTop, target]);
 
+  const gestures = gesturesById(cache.current, idsKey ? idsKey.split('|') : [], createGesture);
   const contentStyle = useAnimatedStyle(() => ({ opacity: 1 - progress.value }));
 
   return {
-    gesture: (index: number) => gestures[index]!,
+    gesture: (id: string) => gestures.get(id)!,
     dragging: session !== null,
     contentStyle,
     overlay: { areaRef, session, progress, fingerY, listTop, target } satisfies ReorderOverlayProps,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initialListTop, moveItem, rowOffset, targetIndex } from './drag-reorder';
+import { gesturesById, initialListTop, moveItem, rowOffset, targetIndex } from './drag-reorder';
 
 describe('targetIndex', () => {
   it('maps the finger to the row under it', () => {
@@ -60,5 +60,24 @@ describe('initialListTop', () => {
   it('keeps a list taller than the area covering it', () => {
     expect(initialListTop(400, 0, 56, 20, 800)).toBe(0);
     expect(initialListTop(100, 19, 56, 20, 800)).toBe(800 - 20 * 56);
+  });
+});
+
+describe('gesturesById', () => {
+  it('keeps the same gesture for an id when the order changes', () => {
+    const cache = new Map<string, object>();
+    const create = (id: string) => ({ id });
+    const before = gesturesById(cache, ['a', 'b', 'c'], create);
+    const after = gesturesById(cache, ['c', 'a', 'b'], create);
+    expect(after.get('a')).toBe(before.get('a'));
+    expect(after.get('c')).toBe(before.get('c'));
+  });
+
+  it('forgets gestures of removed ids', () => {
+    const cache = new Map<string, object>();
+    const create = (id: string) => ({ id });
+    gesturesById(cache, ['a', 'b'], create);
+    gesturesById(cache, ['b'], create);
+    expect([...cache.keys()]).toEqual(['b']);
   });
 });

@@ -23,18 +23,18 @@ export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, on
   const t = useT();
   return (
     <Card style={styles.card}>
-      <View style={styles.header}>
-        <GestureDetector gesture={reorderGesture}>
+      <GestureDetector gesture={reorderGesture}>
+        <View style={styles.header}>
           <View style={styles.titleButton} accessible accessibilityHint={t('workout.holdToReorder')}>
             <AppText variant="title" style={styles.title} numberOfLines={1}>
               {name}
             </AppText>
           </View>
-        </GestureDetector>
-        <Pressable accessibilityLabel={t('workout.removeExercise', { name })} onPress={onRemove} hitSlop={8}>
-          <Ionicons name="trash-outline" size={20} color={colors.textMuted} />
-        </Pressable>
-      </View>
+          <Pressable accessibilityLabel={t('workout.removeExercise', { name })} onPress={onRemove} hitSlop={8}>
+            <Ionicons name="trash-outline" size={20} color={colors.textMuted} />
+          </Pressable>
+        </View>
+      </GestureDetector>
       {columns}
       {children}
       <Animated.View layout={layoutSpring}>
@@ -53,7 +53,15 @@ export const columnHeaderStyle = StyleSheet.create({
 
 const styles = StyleSheet.create({
   card: { gap: spacing.xs },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xs, marginBottom: spacing.xs },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.xs,
+    marginTop: -spacing.md,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.sm,
+  },
   titleButton: { flex: 1, marginRight: spacing.sm },
   title: { color: colors.accent },
   addSet: { paddingVertical: spacing.sm, alignItems: 'center', backgroundColor: colors.surfaceAlt, borderRadius: radii.md, marginTop: spacing.xs },
