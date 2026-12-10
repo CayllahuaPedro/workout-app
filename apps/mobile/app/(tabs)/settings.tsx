@@ -1,14 +1,14 @@
 import { StyleSheet, Switch, Text, View } from 'react-native';
 import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery } from '../../src/db/use-query';
-import { updateLanguageSettings, type Language, type LanguageSettings } from '../../src/features/settings/language-settings';
+import type { Language, LanguageSettings } from '../../src/features/settings/language-settings';
 import {
   getDefaultRestSeconds,
   MAX_REST_SECONDS,
   MIN_REST_SECONDS,
   setDefaultRestSeconds,
 } from '../../src/features/settings/settings-repository';
-import { useLanguageSettings, useT } from '../../src/i18n/use-language';
+import { languageStore, useLanguageSettings, useT } from '../../src/i18n/use-language';
 import { formatClock } from '../../src/ui/format';
 import { SegmentedControl } from '../../src/ui/segmented-control';
 import { Stepper } from '../../src/ui/stepper';
@@ -21,7 +21,7 @@ export default function SettingsScreen() {
   const languageOptions = (['en', 'es'] as const).map((value) => ({ value, label: t(`language.${value}`) }));
 
   function update(patch: Partial<LanguageSettings>) {
-    attemptMutation((ctx) => updateLanguageSettings(ctx, patch));
+    attemptMutation(() => languageStore.update(patch));
   }
 
   return (
