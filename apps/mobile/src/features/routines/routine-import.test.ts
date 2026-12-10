@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildImportedRoutines, parseRoutineImport } from './routine-import';
+import { buildImportedRoutines, importedExerciseNames, importKey, parseRoutineImport, suggestExerciseMatch } from './routine-import';
 
 const TEXT = `
 # Day 1 - Quads
@@ -33,25 +33,45 @@ describe('parseRoutineImport', () => {
   });
 });
 
-describe('buildImportedRoutines', () => {
+describe('importedExerciseNames', () => {
+  it('lists each imported exercise once, ignoring case and accents', () => {
+    const { routines } = parseRoutineImport('# A\nPress Banca | 3 | 8\npress banca | 2 | 10\n# B\nSentadilla | 3 | 5\nPréss banca | 1 | 1');
+    expect(importedExerciseNames(routines)).toEqual(['Press Banca', 'Sentadilla']);
+  });
+});
+
+describe('suggestExerciseMatch', () => {
   const library = [
-    { id: 'sq', name: 'Smith Machine Squat' },
-    { id: 'lr', name: 'Lateral Raise' },
+    { id: 'bench', names: ['Bench Press', 'Press de banca'] },
+    { id: 'incline', names: ['Incline Bench Press', 'Press de banca inclinado'] },
+    { id: 'lr', names: ['Lateral Raise', 'Elevaciones laterales'] },
   ];
 
-  it('matches exercise names ignoring case and builds sets with the target reps', () => {
-    const { routines, missing } = buildImportedRoutines(parseRoutineImport('# A\nsmith machine squat | 2 | 10 | 150').routines, library);
-    expect(missing).toEqual([]);
-    expect(routines).toEqual([
+  it('prefers an exact match in any language, ignoring case and accents', () => {
+    expect(suggestExerciseMatch('press de BANCA', library)).toBe('bench');
+    expect(suggestExerciseMatch('bench press', library)).toBe('bench');
+  });
+
+  it('falls back to the closest fuzzy match', () => {
+    expect(suggestExerciseMatch('Elevacion lateral', library)).toBe('lr');
+    expect(suggestExerciseMatch('Incline Bench', library)).toBe('incline');
+  });
+
+  it('suggests nothing when no exercise is close', () => {
+    expect(suggestExerciseMatch('Hip Thrust', library)).toBeNull();
+  });
+});
+
+describe('buildImportedRoutines', () => {
+  it('builds routines from the confirmed exercise of each imported name', () => {
+    const { routines } = parseRoutineImport('# A\nsmith machine squat | 2 | 10 | 150');
+    const exerciseIds = new Map([[importKey('Smith Machine Squat'), 'sq']]);
+    expect(buildImportedRoutines(routines, exerciseIds)).toEqual([
       {
         name: 'A',
         notes: null,
         exercises: [{ exerciseId: 'sq', restSeconds: 150, sets: [{ weightKg: null, reps: 10 }, { weightKg: null, reps: 10 }] }],
       },
     ]);
-  });
-
-  it('lists exercises that are not in the library', () => {
-    expect(buildImportedRoutines(parseRoutineImport(TEXT).routines, library).missing).toEqual(['Lat Pulldown']);
   });
 });

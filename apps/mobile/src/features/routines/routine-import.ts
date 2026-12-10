@@ -1,3 +1,4 @@
+import { fuzzyScore, normalizeSearch } from '../exercises/fuzzy-search';
 import type { SaveRoutineInput } from './routine-repository';
 
 export interface ImportedItem {
@@ -40,23 +41,48 @@ export function parseRoutineImport(text: string): { routines: ImportedRoutine[];
   return { routines, errors };
 }
 
-export function buildImportedRoutines(
-  routines: readonly ImportedRoutine[],
-  library: readonly { id: string; name: string }[],
-): { routines: SaveRoutineInput[]; missing: string[] } {
-  const idByName = new Map(library.map((exercise) => [exercise.name.toLowerCase(), exercise.id]));
-  const missing = new Set<string>();
-  const built = routines.map((routine) => ({
+const MAX_FUZZY_SCORE = 3;
+
+export interface MatchCandidate {
+  id: string;
+  names: readonly string[];
+}
+
+export function importKey(name: string): string {
+  return normalizeSearch(name);
+}
+
+export function importedExerciseNames(routines: readonly ImportedRoutine[]): string[] {
+  const byKey = new Map<string, string>();
+  for (const routine of routines) {
+    for (const item of routine.items) if (!byKey.has(importKey(item.exercise))) byKey.set(importKey(item.exercise), item.exercise);
+  }
+  return [...byKey.values()];
+}
+
+export function suggestExerciseMatch(name: string, library: readonly MatchCandidate[]): string | null {
+  const key = importKey(name);
+  const exact = library.find((exercise) => exercise.names.some((candidate) => importKey(candidate) === key));
+  if (exact) return exact.id;
+
+  let best: { id: string; score: number; extra: number } | null = null;
+  for (const exercise of library) {
+    const score = fuzzyScore(name, exercise.names);
+    if (score === null || score > MAX_FUZZY_SCORE) continue;
+    const extra = Math.min(...exercise.names.map((candidate) => Math.abs(importKey(candidate).length - key.length)));
+    if (!best || score < best.score || (score === best.score && extra < best.extra)) best = { id: exercise.id, score, extra };
+  }
+  return best?.id ?? null;
+}
+
+export function buildImportedRoutines(routines: readonly ImportedRoutine[], exerciseIds: ReadonlyMap<string, string>): SaveRoutineInput[] {
+  return routines.map((routine) => ({
     name: routine.name,
     notes: null,
-    exercises: routine.items.flatMap((item) => {
-      const exerciseId = idByName.get(item.exercise.toLowerCase());
-      if (!exerciseId) {
-        missing.add(item.exercise);
-        return [];
-      }
-      return [{ exerciseId, restSeconds: item.restSeconds, sets: Array.from({ length: item.sets }, () => ({ weightKg: null, reps: item.reps })) }];
+    exercises: routine.items.map((item) => {
+      const exerciseId = exerciseIds.get(importKey(item.exercise));
+      if (!exerciseId) throw new Error(`No exercise chosen for ${item.exercise}`);
+      return { exerciseId, restSeconds: item.restSeconds, sets: Array.from({ length: item.sets }, () => ({ weightKg: null, reps: item.reps })) };
     }),
   }));
-  return { routines: built, missing: [...missing] };
 }
