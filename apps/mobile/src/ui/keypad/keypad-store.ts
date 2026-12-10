@@ -37,6 +37,11 @@ export function createKeypadStore() {
     return activeId ? fields.get(activeId) : undefined;
   }
 
+  function hide() {
+    active()?.blur();
+    setActive(null);
+  }
+
   return {
     subscribe(listener: () => void) {
       listeners.add(listener);
@@ -82,9 +87,11 @@ export function createKeypadStore() {
       setActive(following.id);
       following.focus();
     },
-    hide() {
-      active()?.blur();
-      setActive(null);
+    hide,
+    back() {
+      if (!active()) return false;
+      hide();
+      return true;
     },
   };
 }

@@ -118,4 +118,18 @@ describe('keypad store', () => {
     unregister();
     expect(store.activeKind()).toBeNull();
   });
+
+  it('consumes the back action by hiding an open keypad', () => {
+    const reps = field('r', [0, 0, 0]);
+    store.register(reps);
+    store.focused('r');
+
+    expect(store.back()).toBe(true);
+    expect(reps.blur).toHaveBeenCalled();
+    expect(store.activeKind()).toBeNull();
+  });
+
+  it('lets the back action through when the keypad is closed', () => {
+    expect(store.back()).toBe(false);
+  });
 });

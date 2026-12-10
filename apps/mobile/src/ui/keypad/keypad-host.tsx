@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useEffect, type ReactNode } from 'react';
+import { BackHandler, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, radii } from '../theme';
@@ -27,6 +27,14 @@ export function KeypadHost() {
   const kind = useKeypadKind();
   const insets = useSafeAreaInsets();
   const t = useT();
+  const open = kind !== null;
+
+  useEffect(() => {
+    if (!open) return;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', keypadStore.back);
+    return () => subscription.remove();
+  }, [open]);
+
   if (kind === null) return null;
 
   return (
