@@ -9,7 +9,8 @@ import { RoutineActionsSheet } from '../../src/features/routines/components/rout
 import { RoutineCard } from '../../src/features/routines/components/routine-card';
 import { deleteRoutine, listRoutines, renameRoutine, type RoutineSummary } from '../../src/features/routines/routine-repository';
 import { ActiveWorkoutBanner } from '../../src/features/workouts/components/active-workout-banner';
-import { getActiveWorkoutId, startWorkout } from '../../src/features/workouts/workout-repository';
+import { beginWorkout } from '../../src/features/workouts/begin-workout';
+import { getActiveWorkoutId } from '../../src/features/workouts/workout-repository';
 import { AppText } from '../../src/ui/app-text';
 import { Button } from '../../src/ui/button';
 import { EmptyState } from '../../src/ui/empty-state';
@@ -62,35 +63,12 @@ export default function TrainScreen() {
     ]);
   }
 
-  function resume(id: string) {
-    router.push(`/workout/${id}`);
-  }
-
-  function start(routineId?: string) {
-    if (activeWorkoutId) {
-      showDialog(t('train.inProgressTitle'), t('train.inProgressMessage'), [
-        { text: t('common.cancel'), style: 'cancel' },
-        { text: t('train.resume'), onPress: () => resume(activeWorkoutId) },
-      ]);
-      return;
-    }
-    const id = attemptMutation((ctx) => startWorkout(ctx, { routineId }));
-    if (id) resume(id);
-  }
-
-  function confirmStart(routine: RoutineSummary) {
-    if (activeWorkoutId) {
-      start(routine.id);
-      return;
-    }
-    showDialog(t('train.startTitle', { name: routine.name }), undefined, [
-      { text: t('common.cancel'), style: 'cancel' },
-      { text: t('train.start'), onPress: () => start(routine.id) },
-    ]);
+  function startEmpty() {
+    beginWorkout(t, undefined, (id) => router.push(`/workout/${id}`));
   }
 
   function renderCard(routine: RoutineSummary) {
-    return <RoutineCard routine={routine} onStart={() => confirmStart(routine)} onMenu={() => setMenuRoutine(routine)} />;
+    return <RoutineCard routine={routine} onOpen={() => router.push(`/template/${routine.id}`)} onMenu={() => setMenuRoutine(routine)} />;
   }
 
   return (
@@ -99,7 +77,7 @@ export default function TrainScreen() {
         <AppText variant="title" style={styles.quickStart}>
           {t('train.quickStart')}
         </AppText>
-        <Button label={t('train.startEmpty')} onPress={() => start()} />
+        <Button label={t('train.startEmpty')} onPress={startEmpty} />
         <View style={styles.routinesHeader}>
           <AppText variant="display">{t('train.routines')}</AppText>
           <View style={styles.headerActions}>

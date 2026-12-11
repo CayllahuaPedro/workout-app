@@ -4,7 +4,7 @@ import { addExercise, blankSets } from '../../../test/fixtures';
 import { createTestContext, type TestContext } from '../../../test/test-context';
 import { routineExercises, routineSets, routines } from '../../db/schema';
 import { finishWorkout, startWorkout } from '../workouts/workout-repository';
-import { deleteRoutine, getRoutineDetail, listRoutines, renameRoutine, saveRoutine } from './routine-repository';
+import { deleteRoutine, getRoutineDetail, getRoutinePreview, listRoutines, renameRoutine, saveRoutine } from './routine-repository';
 
 describe('routine repository', () => {
   let ctx: TestContext;
@@ -138,5 +138,35 @@ describe('routine repository', () => {
     expect(getRoutineDetail(ctx, id)).toBeUndefined();
     const rows = ctx.db.select().from(routineExercises).where(eq(routineExercises.routineId, id)).all();
     expect(rows.every((row) => row.deletedAt === ctx.now() && row.updatedAt === ctx.now())).toBe(true);
+  });
+
+  it('previews a routine with its exercises and when it was last finished', () => {
+    const row = addExercise(ctx, 'Seated Row', 'cable', 'back');
+    const id = saveRoutine(ctx, {
+      name: 'Pull',
+      notes: null,
+      exercises: [
+        { exerciseId: row, sets: blankSets(4), restSeconds: null },
+        { exerciseId: bench, sets: blankSets(3), restSeconds: null },
+      ],
+    });
+    finishWorkout(ctx, startWorkout(ctx, { routineId: id }));
+
+    expect(getRoutinePreview(ctx, id)).toEqual({
+      id,
+      name: 'Pull',
+      lastPerformedAt: ctx.now(),
+      exercises: [
+        { exerciseId: row, name: 'Seated Row', targetSets: 4, muscleGroup: 'back', equipment: 'cable', imageKey: null },
+        { exerciseId: bench, name: 'Bench Press', targetSets: 3, muscleGroup: 'other', equipment: 'barbell', imageKey: null },
+      ],
+    });
+  });
+
+  it('previews a routine that was never finished', () => {
+    const id = saveRoutine(ctx, { name: 'New', notes: null, exercises: [] });
+
+    expect(getRoutinePreview(ctx, id)).toMatchObject({ lastPerformedAt: null, exercises: [] });
+    expect(getRoutinePreview(ctx, 'missing')).toBeUndefined();
   });
 });

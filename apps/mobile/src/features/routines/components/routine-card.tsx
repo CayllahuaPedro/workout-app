@@ -9,20 +9,20 @@ import { useExerciseName, useLanguageSettings, useT } from '../../../i18n/use-la
 
 interface RoutineCardProps {
   routine: RoutineSummary;
-  onStart(): void;
+  onOpen(): void;
   onMenu(): void;
 }
 
-export function RoutineCard({ routine, onStart, onMenu }: RoutineCardProps) {
+export function RoutineCard({ routine, onOpen, onMenu }: RoutineCardProps) {
   const t = useT();
   const exerciseName = useExerciseName();
   const { appLanguage } = useLanguageSettings();
   return (
     <Pressable
-      onPress={onStart}
+      onPress={onOpen}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
       accessibilityRole="button"
-      accessibilityLabel={t('routines.start', { name: routine.name })}
+      accessibilityLabel={t('routines.open', { name: routine.name })}
     >
       <View style={styles.header}>
         <AppText variant="title" style={styles.name} numberOfLines={2}>

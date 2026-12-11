@@ -1,6 +1,7 @@
 import { and, asc, eq, inArray, isNotNull, isNull, max } from 'drizzle-orm';
 import type { Db, RepoContext } from '../../db/context';
 import { exercises, routineExercises, routineSets, routines, workouts } from '../../db/schema';
+import type { Exercise } from '../exercises/exercise-repository';
 
 export interface RoutineSetInput {
   weightKg: number | null;
@@ -25,6 +26,22 @@ export interface RoutineSummary {
   name: string;
   exercises: { name: string; targetSets: number }[];
   lastPerformedAt: number | null;
+}
+
+export interface RoutinePreviewExercise {
+  exerciseId: string;
+  name: string;
+  targetSets: number;
+  muscleGroup: Exercise['muscleGroup'];
+  equipment: Exercise['equipment'];
+  imageKey: string | null;
+}
+
+export interface RoutinePreview {
+  id: string;
+  name: string;
+  lastPerformedAt: number | null;
+  exercises: RoutinePreviewExercise[];
 }
 
 export interface RoutineExerciseDetail {
@@ -109,16 +126,20 @@ export function saveRoutine(ctx: RepoContext, input: SaveRoutineInput): string {
   return routineId;
 }
 
-export function listRoutines({ db }: RepoContext): RoutineSummary[] {
-  const lastPerformed = new Map(
+function lastPerformedByRoutine(db: Db, routineId?: string): Map<string | null, number | null> {
+  return new Map(
     db
       .select({ routineId: workouts.routineId, finishedAt: max(workouts.finishedAt) })
       .from(workouts)
-      .where(and(isNotNull(workouts.routineId), isNull(workouts.deletedAt)))
+      .where(and(routineId ? eq(workouts.routineId, routineId) : isNotNull(workouts.routineId), isNull(workouts.deletedAt)))
       .groupBy(workouts.routineId)
       .all()
       .map((row) => [row.routineId, row.finishedAt]),
   );
+}
+
+export function listRoutines({ db }: RepoContext): RoutineSummary[] {
+  const lastPerformed = lastPerformedByRoutine(db);
   const rows = db
     .select({ id: routines.id, name: routines.name, exerciseName: exercises.name, targetSets: routineExercises.targetSets })
     .from(routines)
@@ -135,6 +156,26 @@ export function listRoutines({ db }: RepoContext): RoutineSummary[] {
     byId.set(row.id, summary);
   }
   return [...byId.values()];
+}
+
+export function getRoutinePreview({ db }: RepoContext, id: string): RoutinePreview | undefined {
+  const routine = db.select({ id: routines.id, name: routines.name }).from(routines).where(and(eq(routines.id, id), isNull(routines.deletedAt))).get();
+  if (!routine) return undefined;
+  const exerciseRows = db
+    .select({
+      exerciseId: routineExercises.exerciseId,
+      name: exercises.name,
+      targetSets: routineExercises.targetSets,
+      muscleGroup: exercises.muscleGroup,
+      equipment: exercises.equipment,
+      imageKey: exercises.imageKey,
+    })
+    .from(routineExercises)
+    .innerJoin(exercises, eq(exercises.id, routineExercises.exerciseId))
+    .where(and(eq(routineExercises.routineId, id), isNull(routineExercises.deletedAt)))
+    .orderBy(asc(routineExercises.position))
+    .all();
+  return { ...routine, lastPerformedAt: lastPerformedByRoutine(db, id).get(id) ?? null, exercises: exerciseRows };
 }
 
 export function getRoutineDetail({ db }: RepoContext, id: string): RoutineDetail | undefined {
