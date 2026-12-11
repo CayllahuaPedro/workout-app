@@ -132,4 +132,19 @@ describe('keypad store', () => {
   it('lets the back action through when the keypad is closed', () => {
     expect(store.back()).toBe(false);
   });
+
+  it('tells each field whether it is the active one as focus moves', () => {
+    store.register(field('a', [0, 0, 0]));
+    store.register(field('b', [0, 0, 1]));
+    const listener = vi.fn();
+    store.subscribe(listener);
+
+    store.focused('a');
+    expect(store.isActive('a')).toBe(true);
+
+    store.next();
+    expect(store.isActive('a')).toBe(false);
+    expect(store.isActive('b')).toBe(true);
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
 });

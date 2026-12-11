@@ -1,31 +1,64 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
+import { StyleSheet, Text, type ColorValue, type StyleProp, type TextStyle } from 'react-native';
+import { haptics } from '../haptics';
 import { colors } from '../theme';
 import { keypadStore, type KeypadField as KeypadFieldHandle } from './keypad-store';
 import { useKeypadReveal } from './use-keypad';
 
-interface KeypadFieldProps extends Omit<TextInputProps, 'value' | 'onChangeText'> {
+interface KeypadFieldProps {
   fieldId: string;
   kind: KeypadFieldHandle['kind'];
   order: number[];
   value: string;
   onChangeText(text: string): void;
+  onBlur?(): void;
   format?(text: string): string;
+  placeholder?: string;
+  placeholderTextColor?: ColorValue;
+  style?: StyleProp<TextStyle>;
+  accessibilityLabel?: string;
 }
 
-export function KeypadField({ fieldId, kind, order, value, onChangeText, format, onFocus, onBlur, style, ...rest }: KeypadFieldProps) {
-  const ref = useRef<TextInput>(null);
+export function KeypadField({
+  fieldId,
+  kind,
+  order,
+  value,
+  onChangeText,
+  onBlur,
+  format,
+  placeholder,
+  placeholderTextColor,
+  style,
+  accessibilityLabel,
+}: KeypadFieldProps) {
+  const ref = useRef<Text>(null);
   const text = useRef(value);
   const change = useRef(onChangeText);
+  const blur = useRef(onBlur);
   const fresh = useRef(false);
-  const [focused, setFocused] = useState(false);
+  const wasFocused = useRef(false);
   const reveal = useKeypadReveal();
+  const revealRef = useRef(reveal);
+  const focused = useSyncExternalStore(keypadStore.subscribe, () => keypadStore.isActive(fieldId));
+  const orderKey = order.join(',');
 
   useLayoutEffect(() => {
     text.current = value;
     change.current = onChangeText;
+    blur.current = onBlur;
+    revealRef.current = reveal;
   });
-  const orderKey = order.join(',');
+
+  useEffect(() => {
+    if (wasFocused.current && !focused) blur.current?.();
+    wasFocused.current = focused;
+  }, [focused]);
+
+  function focus() {
+    fresh.current = true;
+    ref.current?.measureInWindow((_x, y, _width, height) => revealRef.current(y + height));
+  }
 
   useEffect(
     () =>
@@ -39,8 +72,8 @@ export function KeypadField({ fieldId, kind, order, value, onChangeText, format,
           fresh.current = false;
           change.current(next);
         },
-        focus: () => ref.current?.focus(),
-        blur: () => ref.current?.blur(),
+        focus,
+        blur: () => {},
         takeFreshInput: () => {
           const wasFresh = fresh.current;
           fresh.current = false;
@@ -50,27 +83,26 @@ export function KeypadField({ fieldId, kind, order, value, onChangeText, format,
     [fieldId, kind, orderKey],
   );
 
+  const display = format ? format(value) : value;
+  const empty = display === '';
+
   return (
-    <TextInput
+    <Text
       ref={ref}
-      value={format ? format(value) : value}
-      showSoftInputOnFocus={false}
-      caretHidden
-      style={[style, styles.field, focused && styles.focused]}
-      onFocus={(event) => {
-        fresh.current = true;
-        setFocused(true);
+      style={[style, styles.field, focused && styles.focused, empty && placeholderTextColor !== undefined && { color: placeholderTextColor }]}
+      onPress={() => {
+        haptics.tick();
+        focus();
         keypadStore.focused(fieldId);
-        ref.current?.measureInWindow((_x, y, _width, height) => reveal(y + height));
-        onFocus?.(event);
       }}
-      onBlur={(event) => {
-        setFocused(false);
-        keypadStore.blurred(fieldId);
-        onBlur?.(event);
-      }}
-      {...rest}
-    />
+      suppressHighlighting
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityValue={{ text: empty ? placeholder : display }}
+      accessibilityState={{ selected: focused }}
+    >
+      {empty ? (placeholder ?? '') : display}
+    </Text>
   );
 }
 

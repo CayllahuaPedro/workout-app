@@ -50,6 +50,7 @@ export function createKeypadStore() {
       };
     },
     activeKind: () => active()?.kind ?? null,
+    isActive: (id: string) => activeId === id,
     register(field: KeypadField) {
       fields.set(field.id, field);
       return () => {
