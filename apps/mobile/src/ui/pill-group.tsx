@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { haptics } from './haptics';
+import { StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing } from './theme';
+import { Tappable } from './tappable';
 
 interface PillGroupProps<T extends string> {
   options: readonly T[];
@@ -15,18 +15,15 @@ export function PillGroup<T extends string>({ options, selected, formatLabel, on
       {options.map((option) => {
         const active = selected.includes(option);
         return (
-          <Pressable
+          <Tappable haptic="tick"
             key={option}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: active }}
-            onPress={() => {
-              haptics.light();
-              onToggle(option);
-            }}
+            onPress={() => onToggle(option)}
             style={[styles.pill, active && styles.active]}
           >
             <Text style={[styles.label, active && styles.activeLabel]}>{formatLabel(option)}</Text>
-          </Pressable>
+          </Tappable>
         );
       })}
     </View>

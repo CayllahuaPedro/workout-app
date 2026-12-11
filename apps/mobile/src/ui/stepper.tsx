@@ -1,6 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing } from './theme';
 import { useT } from '../i18n/use-language';
+import { Tappable } from './tappable';
 
 interface StepperProps {
   label: string;
@@ -17,13 +18,13 @@ export function Stepper({ label, value, step = 1, min, max, format = String, onC
   return (
     <View style={styles.row}>
       <Text style={styles.label}>{label}</Text>
-      <Pressable accessibilityLabel={t('common.decrease', { label })} onPress={() => onChange(Math.max(min, value - step))} style={styles.button}>
+      <Tappable haptic="tick" accessibilityLabel={t('common.decrease', { label })} onPress={() => onChange(Math.max(min, value - step))} style={styles.button}>
         <Text style={styles.buttonText}>−</Text>
-      </Pressable>
+      </Tappable>
       <Text style={styles.value}>{format(value)}</Text>
-      <Pressable accessibilityLabel={t('common.increase', { label })} onPress={() => onChange(Math.min(max, value + step))} style={styles.button}>
+      <Tappable haptic="tick" accessibilityLabel={t('common.increase', { label })} onPress={() => onChange(Math.min(max, value + step))} style={styles.button}>
         <Text style={styles.buttonText}>+</Text>
-      </Pressable>
+      </Tappable>
     </View>
   );
 }

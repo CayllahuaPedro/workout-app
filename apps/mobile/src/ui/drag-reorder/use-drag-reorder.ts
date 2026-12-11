@@ -64,7 +64,7 @@ export function useDragReorder(items: ReorderItem[], onReorder: (orderedIds: str
 
   const createGesture = useMemo(() => {
     function begin(from: number) {
-      haptics.light();
+      haptics.dragStart();
       setSession({ from, names: latest.current.items.map((item) => item.name) });
     }
 
@@ -101,7 +101,7 @@ export function useDragReorder(items: ReorderItem[], onReorder: (orderedIds: str
           const next = targetIndex(fingerY.value, listTop.value, ROW_HEIGHT, order.value.length);
           if (next === target.value) return;
           target.value = next;
-          scheduleOnRN(haptics.light);
+          scheduleOnRN(haptics.tick);
         })
         .onFinalize((_event, success) => {
           'worklet';

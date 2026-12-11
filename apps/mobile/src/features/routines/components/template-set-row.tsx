@@ -1,12 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { KeypadField } from '../../../ui/keypad/keypad-field';
 import { colors } from '../../../ui/theme';
 import { columnStyles, setCellStyles } from '../../workouts/components/set-row-view';
 import { formatInput, parseReps, parseWeight } from '../../workouts/set-input';
 import type { RoutineSetInput } from '../routine-repository';
 import { useT } from '../../../i18n/use-language';
+import { Tappable } from '../../../ui/tappable';
 
 interface TemplateSetRowProps {
   fieldKey: string;
@@ -54,7 +55,7 @@ export function TemplateSetRow({ fieldKey, order, label, set, canRemove, onChang
         placeholderTextColor={colors.textMuted}
         accessibilityLabel={t('workout.setReps', { label })}
       />
-      <Pressable
+      <Tappable haptic="tick"
         style={columnStyles.check}
         onPress={onRemove}
         disabled={!canRemove}
@@ -63,7 +64,7 @@ export function TemplateSetRow({ fieldKey, order, label, set, canRemove, onChang
         accessibilityLabel={t('workout.removeSet', { label })}
       >
         <Ionicons name="remove-circle-outline" size={22} color={canRemove ? colors.textMuted : colors.surfaceAlt} />
-      </Pressable>
+      </Tappable>
     </View>
   );
 }

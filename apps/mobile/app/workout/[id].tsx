@@ -74,12 +74,16 @@ export default function WorkoutScreen() {
 
   function toggleSet(exercise: WorkoutExerciseDetail, set: SetRow, draft: SetDraft, previous: PreviousSet | undefined) {
     if (set.completedAt !== null) {
+      haptics.tick();
       attemptMutation((ctx) => uncompleteSet(ctx, set.id));
       return;
     }
     const completed = attemptMutation((ctx) => checkSet(ctx, set.id, draft, previous));
-    if (completed === false) showError(new Error(t('workout.enterReps')));
-    if (completed) haptics.success();
+    if (completed === false) {
+      haptics.reject();
+      showError(new Error(t('workout.enterReps')));
+    }
+    if (completed) haptics.confirm();
     if (completed && isActive) void restTimer.start(exercise.restSeconds ?? defaultRestSeconds);
   }
 
@@ -103,7 +107,7 @@ export default function WorkoutScreen() {
         text: t('workout.finish'),
         onPress: () => {
           attemptMutation((ctx) => finishWorkout(ctx, workoutId));
-          haptics.success();
+          haptics.confirm();
           void restTimer.skip();
           router.replace(`/workout/summary/${workoutId}`);
         },

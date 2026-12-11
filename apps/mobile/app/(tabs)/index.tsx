@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery } from '../../src/db/use-query';
@@ -18,6 +18,7 @@ import { useEntrance } from '../../src/ui/motion/use-entrance';
 import { colors, spacing } from '../../src/ui/theme';
 import { showDialog } from '../../src/ui/dialog/dialog-store';
 import { useT } from '../../src/i18n/use-language';
+import { Tappable } from '../../src/ui/tappable';
 
 function pairs<T>(items: T[]): T[][] {
   const rows: T[][] = [];
@@ -102,22 +103,22 @@ export default function TrainScreen() {
         <View style={styles.routinesHeader}>
           <AppText variant="display">{t('train.routines')}</AppText>
           <View style={styles.headerActions}>
-            <Pressable
+            <Tappable haptic="press"
               onPress={() => router.push('/routine/import')}
               hitSlop={12}
               accessibilityRole="button"
               accessibilityLabel={t('routines.importTitle')}
             >
               <Ionicons name="clipboard-outline" size={24} color={colors.text} />
-            </Pressable>
-            <Pressable
+            </Tappable>
+            <Tappable haptic="press"
               onPress={() => router.push('/routine/new')}
               hitSlop={12}
               accessibilityRole="button"
               accessibilityLabel={t('train.newRoutine')}
             >
               <Ionicons name="add" size={30} color={colors.text} />
-            </Pressable>
+            </Tappable>
           </View>
         </View>
         {routines.length === 0 && <EmptyState message={t('train.noRoutines')} />}

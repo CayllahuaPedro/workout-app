@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, type ReactNode } from 'react';
-import { BackHandler, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { BackHandler, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, radii } from '../theme';
@@ -8,6 +8,7 @@ import type { KeypadKey } from './keypad-input';
 import { KEY_GAP, KEY_HEIGHT, KEYPAD_PADDING } from './keypad-layout';
 import { keypadStore } from './keypad-store';
 import { useKeypadKind } from './use-keypad';
+import { Tappable } from '../tappable';
 import { useT } from '../../i18n/use-language';
 
 const ROWS: KeypadKey[][] = [
@@ -87,14 +88,17 @@ interface KeyProps {
 
 function Key({ label, style, onPress, children }: KeyProps) {
   return (
-    <Pressable
+    <Tappable
+      haptic="key"
+      hapticOnPressIn
+      pressedScale={0.94}
       onPress={onPress}
-      style={({ pressed }) => [styles.key, style, pressed && styles.pressed]}
+      style={[styles.key, style]}
       accessibilityRole="button"
       accessibilityLabel={label}
     >
       {children}
-    </Pressable>
+    </Tappable>
   );
 }
 
@@ -114,7 +118,6 @@ const styles = StyleSheet.create({
   digits: { flex: 3, gap: KEY_GAP },
   row: { flexDirection: 'row', gap: KEY_GAP },
   key: { flex: 1, height: KEY_HEIGHT, alignItems: 'center', justifyContent: 'center', borderRadius: radii.md },
-  pressed: { backgroundColor: colors.surfaceAlt },
   digit: { color: colors.text, fontSize: 26, fontWeight: '500' },
   side: { flex: 1.2, gap: KEY_GAP },
   stepCell: { flexDirection: 'row', height: KEY_HEIGHT, borderRadius: radii.md, backgroundColor: colors.surface, overflow: 'hidden' },

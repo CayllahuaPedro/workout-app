@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useEffect } from 'react';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,6 +10,7 @@ import { remainingFraction, type RestTimer } from '../../rest-timer/rest-timer';
 import { fadeOut, springIn } from '../../../ui/motion/presets';
 import { colors, radii, spacing } from '../../../ui/theme';
 import { useT } from '../../../i18n/use-language';
+import { Tappable } from '../../../ui/tappable';
 
 interface RestTimerBarProps {
   timer: RestTimer;
@@ -36,15 +37,15 @@ export function RestTimerBar({ timer, remainingSeconds, onAdjust, onSkip }: Rest
     <Animated.View entering={springIn()} exiting={fadeOut} style={[styles.bar, { bottom }]}>
       <Ionicons name="timer-outline" size={22} color={colors.onAccent} />
       <Text style={styles.time}>{formatClock(remainingSeconds)}</Text>
-      <Pressable style={styles.chip} onPress={() => onAdjust(-15)} accessibilityLabel={t('workout.subtract15')}>
+      <Tappable haptic="tick" style={styles.chip} onPress={() => onAdjust(-15)} accessibilityLabel={t('workout.subtract15')}>
         <Text style={styles.chipText}>−15</Text>
-      </Pressable>
-      <Pressable style={styles.chip} onPress={() => onAdjust(15)} accessibilityLabel={t('workout.add15')}>
+      </Tappable>
+      <Tappable haptic="tick" style={styles.chip} onPress={() => onAdjust(15)} accessibilityLabel={t('workout.add15')}>
         <Text style={styles.chipText}>+15</Text>
-      </Pressable>
-      <Pressable style={styles.chip} onPress={onSkip} accessibilityLabel={t('workout.skipRest')}>
+      </Tappable>
+      <Tappable haptic="press" style={styles.chip} onPress={onSkip} accessibilityLabel={t('workout.skipRest')}>
         <Text style={styles.chipText}>{t('common.skip')}</Text>
-      </Pressable>
+      </Tappable>
       <View style={styles.track}>
         <Animated.View style={[styles.fill, fillStyle]} />
       </View>

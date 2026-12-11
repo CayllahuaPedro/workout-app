@@ -28,7 +28,7 @@ export function Button({ label, variant = 'primary', disabled, onPressIn, onPres
   }
 
   function press(event: GestureResponderEvent) {
-    if (variant === 'primary') haptics.light();
+    haptics.press();
     onPress?.(event);
   }
 

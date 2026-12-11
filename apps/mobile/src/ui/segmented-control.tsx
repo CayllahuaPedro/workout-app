@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing } from './theme';
+import { Tappable } from './tappable';
 
 interface SegmentedControlProps<T extends string> {
   options: readonly { value: T; label: string }[];
@@ -11,7 +12,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
   return (
     <View style={styles.container}>
       {options.map((option) => (
-        <Pressable
+        <Tappable haptic="tick"
           key={option.value}
           accessibilityRole="tab"
           accessibilityState={{ selected: option.value === value }}
@@ -19,7 +20,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
           style={[styles.segment, option.value === value && styles.selected]}
         >
           <Text style={[styles.label, option.value === value && styles.selectedLabel]}>{option.label}</Text>
-        </Pressable>
+        </Tappable>
       ))}
     </View>
   );

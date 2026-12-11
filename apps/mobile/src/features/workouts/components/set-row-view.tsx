@@ -1,13 +1,14 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { PreviousSet } from '@workout/domain';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing } from '../../../ui/theme';
 import { CheckPop } from '../../../ui/check-pop';
 import { KeypadField } from '../../../ui/keypad/keypad-field';
 import { formatInput, nextSetType, parseReps, parseWeight, type SetDraft } from '../set-input';
 import type { SetPatch, SetRow } from '../workout-repository';
 import { useT } from '../../../i18n/use-language';
+import { Tappable } from '../../../ui/tappable';
 
 interface SetRowViewProps {
   order: [number, number];
@@ -33,14 +34,14 @@ export function SetRowView({ order, label, set, previous, onChange, onToggle, on
 
   return (
     <View style={[columnStyles.row, done && styles.done]}>
-      <Pressable
+      <Tappable haptic="tick"
         style={columnStyles.set}
         onPress={() => onChange({ type: nextSetType(set.type) })}
         onLongPress={onRemove}
         accessibilityLabel={t('workout.changeSetType')}
       >
         <Text style={[setCellStyles.label, set.type !== 'normal' && styles.special]}>{label}</Text>
-      </Pressable>
+      </Tappable>
       <Text style={[columnStyles.previous, styles.previous]}>{previous ? `${previous.weightKg} × ${previous.reps}` : '—'}</Text>
       <KeypadField
         fieldId={`${set.id}:weight`}
@@ -66,7 +67,7 @@ export function SetRowView({ order, label, set, previous, onChange, onToggle, on
         placeholderTextColor={colors.textMuted}
         accessibilityLabel={t('workout.reps')}
       />
-      <Pressable
+      <Tappable
         style={[columnStyles.check, styles.check, done && styles.checkDone]}
         onPress={() => onToggle({ weightKg: parseWeight(weight), reps: parseReps(reps) })}
         accessibilityLabel={done ? t('workout.markNotDone') : t('workout.markDone')}
@@ -74,7 +75,7 @@ export function SetRowView({ order, label, set, previous, onChange, onToggle, on
         <CheckPop active={done}>
           <Ionicons name="checkmark" size={18} color={done ? colors.onAccent : colors.textMuted} />
         </CheckPop>
-      </Pressable>
+      </Tappable>
     </View>
   );
 }

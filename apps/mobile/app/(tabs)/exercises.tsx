@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Tabs } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { EQUIPMENT, MUSCLE_GROUPS, type Equipment, type MuscleGroup } from '../../src/db/schema';
 import { useQuery } from '../../src/db/use-query';
 import { alphabetSections } from '../../src/features/exercises/alphabet-sections';
@@ -14,6 +14,7 @@ import { Button } from '../../src/ui/button';
 import { EmptyState } from '../../src/ui/empty-state';
 import { PillGroup } from '../../src/ui/pill-group';
 import { colors, radii, spacing } from '../../src/ui/theme';
+import { Tappable } from '../../src/ui/tappable';
 
 interface HeaderActionsProps {
   filtering: boolean;
@@ -34,9 +35,9 @@ function HeaderActions({ filtering, onSearch, onFilter }: HeaderActionsProps) {
 
 function HeaderIcon({ name, label, active, onPress }: { name: keyof typeof Ionicons.glyphMap; label: string; active?: boolean; onPress(): void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={spacing.sm} style={styles.headerIcon}>
+    <Tappable haptic="press" onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={spacing.sm} style={styles.headerIcon}>
       <Ionicons name={name} size={24} color={active ? colors.accent : colors.text} />
-    </Pressable>
+    </Tappable>
   );
 }
 
@@ -83,9 +84,9 @@ export default function ExercisesScreen() {
             style={styles.searchInput}
             returnKeyType="search"
           />
-          <Pressable onPress={closeSearch} accessibilityRole="button" accessibilityLabel={t('exercises.closeSearch')} hitSlop={spacing.sm}>
+          <Tappable haptic="press" onPress={closeSearch} accessibilityRole="button" accessibilityLabel={t('exercises.closeSearch')} hitSlop={spacing.sm}>
             <Ionicons name="close" size={20} color={colors.textMuted} />
-          </Pressable>
+          </Tappable>
         </View>
       )}
       {query ? (

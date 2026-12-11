@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Gesture, GestureDetector, type PanGesture } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import { AppText } from './app-text';
@@ -8,6 +8,7 @@ import { Card } from './card';
 import { layoutSpring } from './motion/presets';
 import { colors, radii, spacing } from './theme';
 import { useT } from '../i18n/use-language';
+import { Tappable } from './tappable';
 
 interface ExerciseSetsCardProps {
   name: string;
@@ -45,17 +46,17 @@ export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, on
               </AppText>
             </View>
           </GestureDetector>
-          <Pressable accessibilityLabel={t('workout.removeExercise', { name })} onPress={onRemove} hitSlop={8}>
+          <Tappable haptic="press" accessibilityLabel={t('workout.removeExercise', { name })} onPress={onRemove} hitSlop={8}>
             <Ionicons name="trash-outline" size={20} color={colors.textMuted} />
-          </Pressable>
+          </Tappable>
         </View>
       </GestureDetector>
       {columns}
       {children}
       <Animated.View layout={layoutSpring}>
-        <Pressable onPress={onAddSet} style={styles.addSet} accessibilityRole="button">
+        <Tappable haptic="press" onPress={onAddSet} style={styles.addSet} accessibilityRole="button">
           <Text style={styles.addSetText}>{t('workout.addSet')}</Text>
-        </Pressable>
+        </Tappable>
       </Animated.View>
       {footer}
     </Card>
