@@ -10,7 +10,8 @@ import { TextField } from '../../../ui/text-field';
 import { colors, radii, spacing } from '../../../ui/theme';
 import { emptyDraft, resumeDraft, type ExerciseDraft } from '../exercise-draft';
 import { filterExercises } from '../exercise-filter';
-import type { Exercise } from '../exercise-repository';
+import { listExercises, type Exercise } from '../exercise-repository';
+import { useQuery } from '../../../db/use-query';
 import { EquipmentSelect } from './equipment-select';
 import { ExerciseForm } from './exercise-form';
 import { ExerciseRow } from './exercise-row';
@@ -18,15 +19,15 @@ import { MuscleGroupSelect } from './muscle-group-select';
 
 interface ExercisePickerModalProps {
   visible: boolean;
-  exercises: Exercise[];
   excludeIds: string[];
-  onPick(exerciseId: string): void;
+  onPick(exercise: Exercise): void;
   onClose(): void;
 }
 
 type PickerView = 'list' | 'create';
 
-export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, onClose }: ExercisePickerModalProps) {
+export function ExercisePickerModal({ visible, excludeIds, onPick, onClose }: ExercisePickerModalProps) {
+  const exercises = useQuery((ctx) => (visible ? listExercises(ctx) : []), [visible]);
   const insets = useSafeAreaInsets();
   const t = useT();
   const [view, setView] = useState<PickerView>('list');
@@ -53,9 +54,9 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
     setView('create');
   }
 
-  function pick(exerciseId: string) {
+  function pick(exercise: Exercise) {
     reset();
-    onPick(exerciseId);
+    onPick(exercise);
   }
 
   function close() {
@@ -79,7 +80,7 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
               <Button label={t('common.back')} variant="secondary" onPress={() => setView('list')} />
             </View>
             <View style={styles.form}>
-              <ExerciseForm draft={draft ?? emptyDraft(search.trim())} onDraftChange={setDraft} onSaved={(created) => pick(created.id)} />
+              <ExerciseForm draft={draft ?? emptyDraft(search.trim())} onDraftChange={setDraft} onSaved={pick} />
             </View>
           </ScrollView>
         ) : (
@@ -103,7 +104,7 @@ export function ExercisePickerModal({ visible, exercises, excludeIds, onPick, on
   );
 }
 
-function ExerciseOptionList({ options, onPick, onCreate }: { options: Exercise[]; onPick(id: string): void; onCreate(): void }) {
+function ExerciseOptionList({ options, onPick, onCreate }: { options: Exercise[]; onPick(exercise: Exercise): void; onCreate(): void }) {
   const entrance = useEntrance(false);
   const insets = useSafeAreaInsets();
   const t = useT();
@@ -115,7 +116,7 @@ function ExerciseOptionList({ options, onPick, onCreate }: { options: Exercise[]
       keyboardShouldPersistTaps="handled"
       renderItem={({ item, index }) => (
         <Animated.View entering={entrance(index)}>
-          <ExerciseRow exercise={item} onPress={() => onPick(item.id)} />
+          <ExerciseRow exercise={item} onPress={() => onPick(item)} />
         </Animated.View>
       )}
       ListEmptyComponent={

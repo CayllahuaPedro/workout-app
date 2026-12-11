@@ -1,7 +1,6 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery } from '../../src/db/use-query';
-import { listExercises } from '../../src/features/exercises/exercise-repository';
 import { RoutineEditor, type RoutineDraft } from '../../src/features/routines/components/routine-editor';
 import { deleteRoutine, getRoutineDetail, saveRoutine } from '../../src/features/routines/routine-repository';
 import { getDefaultRestSeconds } from '../../src/features/settings/settings-repository';
@@ -13,7 +12,6 @@ export default function RoutineScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const isNew = id === 'new';
   const existing = useQuery((ctx) => (isNew ? undefined : getRoutineDetail(ctx, id)), [id, isNew]);
-  const exercises = useQuery((ctx) => listExercises(ctx), []);
   const defaultRestSeconds = useQuery(getDefaultRestSeconds, []);
   const t = useT();
 
@@ -44,7 +42,6 @@ export default function RoutineScreen() {
       <RoutineEditor
         key={existing?.id ?? 'new'}
         initial={existing}
-        exercises={exercises}
         defaultRestSeconds={defaultRestSeconds}
         onSave={save}
         onDelete={isNew ? undefined : remove}

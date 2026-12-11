@@ -80,10 +80,9 @@ export default function ImportRoutinesScreen() {
         <Button label={t('routines.importEditText')} variant="secondary" onPress={() => setChoices(null)} />
         <ExercisePickerModal
           visible={picking !== null}
-          exercises={library}
           excludeIds={[]}
-          onPick={(exerciseId) => {
-            if (picking) choose(picking, exerciseId);
+          onPick={(exercise) => {
+            if (picking) choose(picking, exercise.id);
             setPicking(null);
           }}
           onClose={() => setPicking(null)}

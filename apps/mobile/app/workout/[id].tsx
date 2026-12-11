@@ -7,7 +7,6 @@ import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery, useQueryByDeps } from '../../src/db/use-query';
 import { ExercisePickerModal } from '../../src/features/exercises/components/exercise-picker-modal';
 import { getPreviousSets } from '../../src/features/exercises/exercise-history';
-import { listExercises } from '../../src/features/exercises/exercise-repository';
 import { useRestTimer } from '../../src/features/rest-timer/use-rest-timer';
 import { getDefaultRestSeconds } from '../../src/features/settings/settings-repository';
 import { ElapsedTime } from '../../src/features/workouts/components/elapsed-time';
@@ -45,7 +44,6 @@ export default function WorkoutScreen() {
   const workout = useQuery((ctx) => getWorkoutDetail(ctx, id), [id]);
   const defaultRestSeconds = useQuery(getDefaultRestSeconds, []);
   const [pickerOpen, setPickerOpen] = useState(false);
-  const exercises = useQuery((ctx) => (pickerOpen ? listExercises(ctx) : []), [pickerOpen]);
   const exerciseIdsKey = workout?.exercises.map((exercise) => exercise.exerciseId).join(',') ?? '';
   const previousByExercise = useQueryByDeps(
     (ctx) =>
@@ -168,10 +166,9 @@ export default function WorkoutScreen() {
       )}
       <ExercisePickerModal
         visible={pickerOpen}
-        exercises={exercises}
         excludeIds={workout.exercises.map((exercise) => exercise.exerciseId)}
-        onPick={(exerciseId) => {
-          attemptMutation((ctx) => addExerciseToWorkout(ctx, workout.id, exerciseId));
+        onPick={(exercise) => {
+          attemptMutation((ctx) => addExerciseToWorkout(ctx, workout.id, exercise.id));
           setPickerOpen(false);
         }}
         onClose={() => setPickerOpen(false)}

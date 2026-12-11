@@ -1,3 +1,4 @@
+import { useProgressiveCount } from '../../../ui/use-progressive-count';
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -11,7 +12,6 @@ import { columnHeaderStyle, ExerciseSetsCard } from '../../../ui/exercise-sets-c
 import { KeypadScrollView } from '../../../ui/keypad/keypad-scroll-view';
 import { colors, spacing } from '../../../ui/theme';
 import { ExercisePickerModal } from '../../exercises/components/exercise-picker-modal';
-import type { Exercise } from '../../exercises/exercise-repository';
 import { columnStyles } from '../../workouts/components/set-row-view';
 import type { RoutineDetail, RoutineExerciseInput, RoutineSetInput } from '../routine-repository';
 import { appendTemplateSet } from '../template-sets';
@@ -26,16 +26,18 @@ export interface RoutineDraft {
 }
 
 interface EditorItem extends RoutineExerciseInput {
+  exerciseName: string;
   setKeys: number[];
 }
 
 interface RoutineEditorProps {
   initial?: RoutineDetail;
-  exercises: Exercise[];
   defaultRestSeconds: number;
   onSave(draft: RoutineDraft): void;
   onDelete?: () => void;
 }
+
+const INITIAL_CARDS = 2;
 
 let nextSetKey = 0;
 
@@ -43,20 +45,20 @@ function keys(count: number): number[] {
   return Array.from({ length: count }, () => nextSetKey++);
 }
 
-export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, onDelete }: RoutineEditorProps) {
+export function RoutineEditor({ initial, defaultRestSeconds, onSave, onDelete }: RoutineEditorProps) {
   const [name, setName] = useState(initial?.name ?? '');
   const [items, setItems] = useState<EditorItem[]>(
     () =>
-      initial?.exercises.map(({ exerciseId, restSeconds, sets }) => ({ exerciseId, restSeconds, sets, setKeys: keys(sets.length) })) ?? [],
+      initial?.exercises.map(({ exerciseId, exerciseName, restSeconds, sets }) => ({ exerciseId, exerciseName, restSeconds, sets, setKeys: keys(sets.length) })) ??
+      [],
   );
   const [pickerOpen, setPickerOpen] = useState(false);
+  const visibleCount = useProgressiveCount(items.length, INITIAL_CARDS);
   const insets = useSafeAreaInsets();
   const t = useT();
   const exerciseName = useExerciseName();
-  const namesById = new Map(exercises.map((exercise) => [exercise.id, exerciseName(exercise.name)]));
-  const unknownExercise = t('routines.unknownExercise');
   const reorder = useDragReorder(
-    items.map((item) => ({ id: item.exerciseId, name: namesById.get(item.exerciseId) ?? unknownExercise })),
+    items.map((item) => ({ id: item.exerciseId, name: exerciseName(item.exerciseName) })),
     (orderedIds) => setItems((current) => orderedIds.map((id) => current.find((item) => item.exerciseId === id)!)),
   );
 
@@ -105,10 +107,10 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
             onChangeText={setName}
             accessibilityLabel={t('routines.name')}
           />
-          {items.map((item, index) => (
+          {items.slice(0, visibleCount).map((item, index) => (
             <ExerciseSetsCard
               key={item.exerciseId}
-              name={namesById.get(item.exerciseId) ?? unknownExercise}
+              name={exerciseName(item.exerciseName)}
               onAddSet={() => addSet(index)}
               onRemove={() => setItems((current) => current.filter((_, i) => i !== index))}
               onOpen={() => router.push(`/exercise/${item.exerciseId}`)}
@@ -155,10 +157,12 @@ export function RoutineEditor({ initial, exercises, defaultRestSeconds, onSave, 
       <ReorderOverlay {...reorder.overlay} />
       <ExercisePickerModal
         visible={pickerOpen}
-        exercises={exercises}
         excludeIds={items.map((item) => item.exerciseId)}
-        onPick={(exerciseId) => {
-          setItems((current) => [...current, { exerciseId, restSeconds: null, sets: [{ weightKg: null, reps: null }], setKeys: keys(1) }]);
+        onPick={(exercise) => {
+          setItems((current) => [
+            ...current,
+            { exerciseId: exercise.id, exerciseName: exercise.name, restSeconds: null, sets: [{ weightKg: null, reps: null }], setKeys: keys(1) },
+          ]);
           setPickerOpen(false);
         }}
         onClose={() => setPickerOpen(false)}
