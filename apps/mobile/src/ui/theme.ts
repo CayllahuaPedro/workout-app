@@ -9,6 +9,7 @@ export const colors = {
   accent: '#3d9df0',
   onAccent: '#ffffff',
   accentTint: 'rgba(61, 157, 240, 0.14)',
+  restLine: '#2b4256',
   success: '#3ddc84',
   danger: '#ef5a5f',
   warning: '#ffb020',

@@ -16,6 +16,7 @@ import { useT } from '../../../i18n/use-language';
 interface WorkoutEditorProps {
   workout: WorkoutDetail;
   previousByExercise: Map<string, PreviousSet[]>;
+  defaultRestSeconds: number;
   onUpdateSet(setId: string, patch: SetPatch): void;
   onToggleSet(exercise: WorkoutExerciseDetail, set: SetRow, draft: SetDraft, previous: PreviousSet | undefined): void;
   onAddSet(workoutExerciseId: string): void;
@@ -31,6 +32,7 @@ interface WorkoutEditorProps {
 export function WorkoutEditor({
   workout,
   previousByExercise,
+  defaultRestSeconds,
   onUpdateSet,
   onToggleSet,
   onAddSet,
@@ -53,6 +55,7 @@ export function WorkoutEditor({
             exerciseIndex={index}
             exercise={exercise}
             previous={previousByExercise.get(exercise.exerciseId) ?? []}
+            restSeconds={exercise.restSeconds ?? defaultRestSeconds}
             onUpdateSet={onUpdateSet}
             onToggleSet={(set, draft, previous) => onToggleSet(exercise, set, draft, previous)}
             onAddSet={() => onAddSet(exercise.id)}
@@ -73,6 +76,6 @@ export function WorkoutEditor({
 }
 
 const styles = StyleSheet.create({
-  content: { padding: spacing.md, gap: spacing.md, paddingBottom: 120 },
+  content: { padding: spacing.lg, gap: spacing.xl, paddingBottom: 120 },
   footer: { gap: spacing.xs },
 });

@@ -42,7 +42,7 @@ export function SetRowView({ order, label, set, previous, onChange, onToggle, on
       >
         <Text style={[setCellStyles.label, set.type !== 'normal' && styles.special]}>{label}</Text>
       </Tappable>
-      <Text style={[columnStyles.previous, styles.previous]}>{previous ? `${previous.weightKg} × ${previous.reps}` : '—'}</Text>
+      <Text style={[columnStyles.previous, styles.previous]}>{previous ? `${previous.weightKg} kg × ${previous.reps}` : '—'}</Text>
       <KeypadField
         fieldId={`${set.id}:weight`}
         kind="weight"
@@ -73,7 +73,7 @@ export function SetRowView({ order, label, set, previous, onChange, onToggle, on
         accessibilityLabel={done ? t('workout.markNotDone') : t('workout.markDone')}
       >
         <CheckPop active={done}>
-          <Ionicons name="checkmark" size={18} color={done ? colors.onAccent : colors.textMuted} />
+          <Ionicons name="checkmark" size={26} color={done ? colors.onAccent : colors.textMuted} />
         </CheckPop>
       </Tappable>
     </View>
@@ -81,22 +81,22 @@ export function SetRowView({ order, label, set, previous, onChange, onToggle, on
 }
 
 export const columnStyles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xs, paddingHorizontal: spacing.xs },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
   set: { flex: 0.6, alignItems: 'center' },
   previous: { flex: 1.4, textAlign: 'center' },
   input: { flex: 1 },
-  check: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  check: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });
 
 export const setCellStyles = StyleSheet.create({
-  label: { color: colors.accent, fontWeight: '900', fontSize: 16, fontVariant: ['tabular-nums'] },
-  input: { backgroundColor: colors.surfaceAlt, color: colors.text, borderRadius: radii.sm, paddingVertical: spacing.sm, textAlign: 'center', fontSize: 17, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  label: { color: colors.text, fontWeight: '500', fontSize: 18, fontVariant: ['tabular-nums'] },
+  input: { backgroundColor: colors.surfaceAlt, color: colors.text, borderRadius: radii.lg, paddingVertical: spacing.sm, textAlign: 'center', fontSize: 21, fontWeight: '500', fontVariant: ['tabular-nums'] },
 });
 
 const styles = StyleSheet.create({
   done: { backgroundColor: colors.accentTint, borderRadius: radii.sm },
   special: { color: colors.warning },
-  previous: { color: colors.textMuted, fontSize: 13 },
-  check: { borderRadius: radii.sm, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },
+  previous: { color: colors.text, fontSize: 16 },
+  check: { borderRadius: radii.lg, backgroundColor: colors.surfaceAlt },
   checkDone: { backgroundColor: colors.accent, borderColor: colors.accent },
 });

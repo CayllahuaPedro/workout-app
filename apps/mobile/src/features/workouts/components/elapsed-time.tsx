@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, type StyleProp, type TextStyle } from 'react-native';
 import { formatClock } from '../../../ui/format';
 import { colors } from '../../../ui/theme';
 
-export function ElapsedTime({ startedAt }: { startedAt: number }) {
+export function ElapsedTime({ startedAt, style }: { startedAt: number; style?: StyleProp<TextStyle> }) {
   const [now, setNow] = useState(Date.now);
 
   useEffect(() => {
@@ -11,7 +11,7 @@ export function ElapsedTime({ startedAt }: { startedAt: number }) {
     return () => clearInterval(interval);
   }, []);
 
-  return <Text style={styles.text}>{formatClock(Math.max(0, Math.floor((now - startedAt) / 1_000)))}</Text>;
+  return <Text style={[styles.text, style]}>{formatClock(Math.max(0, Math.floor((now - startedAt) / 1_000)))}</Text>;
 }
 
 const styles = StyleSheet.create({

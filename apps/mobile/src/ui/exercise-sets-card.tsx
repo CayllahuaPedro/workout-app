@@ -4,9 +4,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Gesture, GestureDetector, type PanGesture } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import { AppText } from './app-text';
-import { Card } from './card';
 import { layoutSpring } from './motion/presets';
-import { colors, radii, spacing } from './theme';
+import { colors, spacing } from './theme';
 import { useT } from '../i18n/use-language';
 import { Tappable } from './tappable';
 
@@ -15,13 +14,14 @@ interface ExerciseSetsCardProps {
   columns: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
+  addSetLabel?: string;
   onAddSet(): void;
   onRemove(): void;
   onOpen(): void;
   reorderGesture: PanGesture;
 }
 
-export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, onRemove, onOpen, reorderGesture }: ExerciseSetsCardProps) {
+export function ExerciseSetsCard({ name, columns, children, footer, addSetLabel, onAddSet, onRemove, onOpen, reorderGesture }: ExerciseSetsCardProps) {
   const t = useT();
   const openGesture = Gesture.Tap()
     .runOnJS(true)
@@ -30,7 +30,7 @@ export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, on
       if (success) onOpen();
     });
   return (
-    <Card style={styles.card}>
+    <View style={styles.card}>
       <GestureDetector gesture={reorderGesture}>
         <View style={styles.header}>
           <GestureDetector gesture={openGesture}>
@@ -55,16 +55,16 @@ export function ExerciseSetsCard({ name, columns, children, footer, onAddSet, on
       {children}
       <Animated.View layout={layoutSpring}>
         <Tappable haptic="press" onPress={onAddSet} style={styles.addSet} accessibilityRole="button">
-          <Text style={styles.addSetText}>{t('workout.addSet')}</Text>
+          <Text style={styles.addSetText}>{addSetLabel ?? t('workout.addSet')}</Text>
         </Tappable>
       </Animated.View>
       {footer}
-    </Card>
+    </View>
   );
 }
 
 export const columnHeaderStyle = StyleSheet.create({
-  text: { color: colors.textMuted, fontWeight: '600', fontSize: 11, textAlign: 'center' },
+  text: { color: colors.text, fontWeight: '700', fontSize: 12, letterSpacing: 1.5, textAlign: 'center', textTransform: 'uppercase' },
 }).text;
 
 const styles = StyleSheet.create({
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.sm,
   },
   titleButton: { flex: 1, marginRight: spacing.sm },
-  title: { color: colors.accent },
-  addSet: { paddingVertical: spacing.sm, alignItems: 'center', backgroundColor: colors.surfaceAlt, borderRadius: radii.md, marginTop: spacing.xs },
-  addSetText: { color: colors.text, fontWeight: '600', fontSize: 14 },
+  title: { color: colors.accent, fontSize: 20, fontWeight: '500' },
+  addSet: { paddingVertical: spacing.md, alignItems: 'center' },
+  addSetText: { color: colors.accent, fontWeight: '700', fontSize: 15, letterSpacing: 1.5, textTransform: 'uppercase' },
 });

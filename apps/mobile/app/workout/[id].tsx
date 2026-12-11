@@ -1,7 +1,8 @@
 import type { PreviousSet } from '@workout/domain';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, StyleSheet } from 'react-native';
+import { KeyboardAvoidingView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { attemptMutation } from '../../src/db/attempt-mutation';
 import { useQuery, useQueryByDeps } from '../../src/db/use-query';
@@ -37,6 +38,8 @@ import { ReorderOverlay } from '../../src/ui/drag-reorder/reorder-overlay';
 import { useDragReorder } from '../../src/ui/drag-reorder/use-drag-reorder';
 import { showError } from '../../src/ui/show-error';
 import { showDialog } from '../../src/ui/dialog/dialog-store';
+import { Tappable } from '../../src/ui/tappable';
+import { colors, spacing } from '../../src/ui/theme';
 import { useExerciseName, useT } from '../../src/i18n/use-language';
 
 export default function WorkoutScreen() {
@@ -135,7 +138,20 @@ export default function WorkoutScreen() {
           title: isActive ? '' : workout.name,
           headerTitleAlign: 'center',
           headerTitle: isActive ? () => <ElapsedTime startedAt={workout.startedAt} /> : undefined,
-          headerRight: isActive ? () => <Button label={t('workout.finish')} variant="secondary" onPress={finish} /> : undefined,
+          headerLeft: isActive
+            ? () => (
+                <Tappable haptic="press" hitSlop={12} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('workout.minimize')}>
+                  <Ionicons name="chevron-down" size={28} color={colors.text} />
+                </Tappable>
+              )
+            : undefined,
+          headerRight: isActive
+            ? () => (
+                <Tappable haptic="press" hitSlop={12} onPress={finish} accessibilityRole="button">
+                  <Text style={styles.finish}>{t('workout.finish')}</Text>
+                </Tappable>
+              )
+            : undefined,
         }}
       />
       <Animated.View style={[styles.container, reorder.contentStyle]}>
@@ -144,13 +160,23 @@ export default function WorkoutScreen() {
           scrollEnabled={!reorder.dragging}
           workout={workout}
           previousByExercise={previousByExercise}
+          defaultRestSeconds={defaultRestSeconds}
           onUpdateSet={(setId, patch) => attemptMutation((ctx) => updateSet(ctx, setId, patch))}
           onToggleSet={toggleSet}
           onAddSet={(workoutExerciseId) => attemptMutation((ctx) => addSet(ctx, workoutExerciseId))}
           onRemoveSet={(setId) => attemptMutation((ctx) => removeSet(ctx, setId))}
           onRemoveExercise={removeExercise}
           onAddExercise={() => setPickerOpen(true)}
-          header={isActive ? <AppText variant="display">{workout.name}</AppText> : undefined}
+          header={
+            isActive ? (
+              <View style={styles.header}>
+                <AppText variant="display" style={styles.name}>
+                  {workout.name}
+                </AppText>
+                <ElapsedTime startedAt={workout.startedAt} style={styles.headerTime} />
+              </View>
+            ) : undefined
+          }
           footer={
             isActive ? (
               <Button label={t('workout.discard')} variant="danger" onPress={() => remove(t('workout.discardTitle'))} />
@@ -179,4 +205,8 @@ export default function WorkoutScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
+  header: { gap: spacing.sm },
+  name: { fontSize: 26, lineHeight: 32, fontWeight: '800' },
+  headerTime: { fontSize: 18 },
+  finish: { color: colors.accent, fontSize: 16, fontWeight: '700', letterSpacing: 1.5, textTransform: 'uppercase' },
 });
